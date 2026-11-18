@@ -30,6 +30,7 @@
             ];
             ignorePatterns = [
               ".obsidian"
+              ".git"
             ];
           };
           "${config.home.homeDirectory}/Projects" = {

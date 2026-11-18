@@ -9,6 +9,11 @@
         group = "caddy";
         mode = "0400";
       };
+      secrets.commonbudget_basic_auth = {
+        owner = "caddy";
+        group = "caddy";
+        mode = "0400";
+      };
     };
     services.caddy = {
       environmentFile = config.sops.secrets.cf_token.path;
@@ -26,6 +31,15 @@
         handle @actual {
           encode gzip zstd
           reverse_proxy localhost:3000
+        }
+
+        @commonbudget host commonbudget.hattivatt.fyi
+        handle @commonbudget {
+          basic_auth {
+            import ${config.sops.secrets.commonbudget_basic_auth.path}
+          }
+          encode gzip zstd
+          reverse_proxy localhost:3001
         }
 
         @syncthing host syncthing.hattivatt.fyi

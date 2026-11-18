@@ -12,6 +12,7 @@
       koinsight
       kinoboxd
       campaign-bot
+      commonbudget
     ];
     boot = {
       kernel.sysctl = {
