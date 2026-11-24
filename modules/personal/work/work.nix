@@ -20,14 +20,16 @@
       local.teleport16
       local.sofka
       local.lazyjira
+      local.vaultsearch
       openfortivpn
       fluxcd
       kubernetes-helm
       glab
+      kubectl
+      tenv
     ];
     home.shellAliases = {
       vlog = "vault login -method=oidc role='default_user'";
-      bkpw = "workbackup /home/hattivatt/.local/share/tombs/work.tomb /run/media/hattivatt/UD12/workbackups";
       wcn = "sudo openfortivpn --config /home/hattivatt/.config/openfortivpn/config --saml-login --pppd-use-peerdns=1";
       wcnr = "sudo openfortivpn --config /home/hattivatt/.config/openfortivpn/config-res --saml-login --pppd-use-peerdns=1";
     };

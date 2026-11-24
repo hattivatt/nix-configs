@@ -1,6 +1,10 @@
 {
   flake.modules.homeManager.obsidian =
+  { pkgs, ... }:
   {
+    home.packages = with pkgs; [
+      local.zkn
+    ];
     programs.obsidian = {
       enable = true;
       defaultSettings = {

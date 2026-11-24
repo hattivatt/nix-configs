@@ -2,6 +2,10 @@
   flake.modules.homeManager.accounts =
   { inputs, pkgs, ... }:
   {
+    home.packages = with pkgs; [
+      local.calnotif
+      local.contacts
+    ];
     accounts.email.maildirBasePath = ".local/share/mails";
     programs = {
       khal.enable = true;

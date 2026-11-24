@@ -15,6 +15,9 @@
     in
     {
       catppuccin.mpv.enable = false;
+      home.packages = with pkgs; [
+        local.medialist
+      ];
       programs.mpv = lib.mkMerge [
         {
           enable = true;

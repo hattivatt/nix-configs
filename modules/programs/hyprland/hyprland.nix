@@ -20,6 +20,7 @@
       hyprland-per-window-layout
       hyprpaper
       hyprsysteminfo
+      local.hide_all
     ];
     services.hyprpaper.enable = true;
     xdg.configFile."hypr/hyprpaper.conf".text = ''

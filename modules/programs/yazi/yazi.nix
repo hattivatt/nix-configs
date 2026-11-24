@@ -3,7 +3,17 @@
     { pkgs, ... }:
     {
       catppuccin.yazi.accent = "maroon";
-      home.packages = with pkgs; [ sshfs ];
+      home.packages = with pkgs; [
+        sshfs
+        chafa
+        ffmpegthumbnailer
+        ueberzugpp
+        unar
+        unrar
+        ouch
+        archivemount
+        libsixel
+      ];
       programs.yazi = {
         enable = true;
         enableNushellIntegration = false;

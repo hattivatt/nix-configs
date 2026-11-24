@@ -2,6 +2,9 @@
   flake.modules.homeManager.quickshell =
   { pkgs, lib, osConfig ? null, ... }:
   {
+    home.packages = with pkgs; [
+      local.phone_battery
+    ];
     programs.quickshell = lib.mkMerge [
       {
         enable = true;

@@ -14,6 +14,7 @@
       rebuild
       docker
       udisks
+      kdeconnect
     ];
   };
   flake.modules.homeManager.system-desktop = {
@@ -52,6 +53,7 @@
       mime
       qbittorrent
       ssh
+      portals
     ];
   };
 }

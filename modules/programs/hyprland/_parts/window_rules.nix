@@ -25,8 +25,7 @@
         {match = {class = "org.gnupg.pinentry-qt";}; float = true; stay_focused = true;}
         {match = {class = "imv";};float = true;}
         {match = {class = "org.kde.polkit-kde-authentication-agent-1";}; float = true;}
-        {match = {class = "com.gabm.satty ";}; float = true;}
-        {match = {class = "xdg-desktop-portal-gtk ";};float = true;}
+        {match = {class = "xdg-desktop-portal-gtk";};float = true;}
         {match = {class = "Windscribe ";};float = true;}
         {match = {class = "Spotify";}; workspace = "special:sp silent";}
         {match = {class = "spotify";}; workspace = "special:sp silent";}
@@ -42,6 +41,7 @@
         {match = {class = "vesktop";}; scrolling_width = 0.98;}
         {match = {class = "slack";}; scrolling_width = 0.98;}
         {match = {class = "FBReader";}; scrolling_width = 1;}
+        {match = {class = "termfilechooser";}; float = true; center = true; size = "1200 750";}
       ];
       monitor = {output = ""; mode = "preferred"; position = "auto"; scale = 1;};
   };

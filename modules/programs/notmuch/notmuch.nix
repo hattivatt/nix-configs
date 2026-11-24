@@ -4,6 +4,7 @@
   {
     home.packages = [
       pkgs.notmuch-mailmover
+      pkgs.local.mailnotif
     ];
     programs.notmuch = {
       enable = true;
