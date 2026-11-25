@@ -11,6 +11,9 @@
   globalOpts = {
     termguicolors = true;
   };
+  diagnostic.settings = {
+    virtual_lines.current_line = true;
+  };
   opts = {
     encoding = "utf-8";
     fileencodings = "utf-8,euc-kr";
@@ -29,37 +32,20 @@
   };
   globals.mapleader = " ";
   autoCmd = [
-  {
-    event = [
-      "BufWritePre"
-    ];
-    pattern = [
-      "*"
-    ];
-    callback = {
-      __raw = ''
-      function(ev)
-        save_cursor = vim.fn.getpos(".")
-        vim.cmd([[%s/\s\+$//e]])
-        vim.fn.setpos(".", save_cursor)
-      end
-      '';
-    };
-  }
-  {
-    event = [
-      "FileType"
-    ];
-    pattern = [
-      "hcl"
-    ];
-    callback = {
-      __raw = ''
-      function(args)
-        vim.opt_local.commentstring = "# %s"
-      end
-      '';
-    };
-  }
-];
+    {
+      event = [
+        "FileType"
+      ];
+      pattern = [
+        "hcl"
+      ];
+      callback = {
+        __raw = ''
+          function(args)
+            vim.opt_local.commentstring = "# %s"
+          end
+        '';
+      };
+    }
+  ];
 }

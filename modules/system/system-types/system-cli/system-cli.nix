@@ -4,6 +4,7 @@
     imports = with inputs.self.modules.nixos; [
       system-default
       shells
+      cli-tools
     ];
   };
   flake.modules.homeManager.system-cli = {

@@ -54,6 +54,7 @@
       qbittorrent
       ssh
       portals
+      wayland-tools
     ];
   };
 }

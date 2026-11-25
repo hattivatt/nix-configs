@@ -640,18 +640,18 @@
       ];
       prepend_keymap = [
         {
-          on   = [ "g" "i" ];
-          run  = "plugin lazygit";
+          on = [ "g" "i" ];
+          run = "plugin lazygit";
           desc = "run lazygit";
         }
         {
-          on   = [ "<C-s>" ];
-          run  = "plugin kdeconnect-send";
+          on = [ "<C-t>" ];
+          run = "plugin kdeconnect-send";
           desc = "Send selected files via KDE Connect";
         }
         {
-          on   = [ "c" "m" ];
-          run  = "plugin chmod";
+          on = [ "c" "m" ];
+          run = "plugin chmod";
           desc = "Chmod on selected files";
         }
         {
@@ -660,9 +660,9 @@
           desc = "Open SSHFS options";
         }
         {
-          on   = [ "<C-s>" ];
-          run  = "plugin kdeconnect-send";
-          desc = "Send selected files via KDE Connect";
+          on = [ "T" ];
+          run = "plugin toggle-pane max-preview";
+          desc = "Maximize or restore the preview pane";
         }
       ];
     };

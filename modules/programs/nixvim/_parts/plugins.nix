@@ -1,12 +1,14 @@
+{ pkgs, ... }:
 {
+  extraPackages = [ pkgs.nixpkgs-fmt ];
   plugins = {
     lualine.enable = true;
-    commentary.enable = true;
     web-devicons.enable = true;
     hop.enable = true;
     yazi.enable = true;
     gitsigns.enable = true;
     fugitive.enable = true;
+    # hmts.enable = true;
     friendly-snippets.enable = true;
     luasnip = {
       enable = true;
@@ -17,13 +19,6 @@
     blink-cmp = {
       enable = true;
       settings = {
-        # sources.providers = {
-        #   snippets.opts = {
-        #     extended_filetypes = {
-        #       jjdescription = [ "gitcommit" ];
-        #     };
-        #   };
-        # };
         snippets.preset = "luasnip";
         sources.default = [
           "path"
@@ -126,6 +121,13 @@
             zk_template.notes_subdir = "zettelkasten";
           };
         };
+      };
+    };
+    conform-nvim = {
+      enable = true;
+      settings = {
+        format_on_save = { timeout_ms = 1000; lsp_format = "fallback"; };
+        formatters_by_ft.nix = [ "nixpkgs-fmt" ];
       };
     };
   };

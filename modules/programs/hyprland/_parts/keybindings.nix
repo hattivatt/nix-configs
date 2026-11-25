@@ -1,23 +1,24 @@
 { pkgs, lib, ... }:
 let
-  mkMenu = menu: let
-    configFile = pkgs.writeText "config.yaml"
-      (lib.generators.toYAML {} {
-        font = "JetBrainsMono Nerd Font 28";
-        anchor = "center";
-        background = "#1E1E2D";
-        color = "#CDD6F4";
-        border = "#F38BA8";
-        separator = " ➜ ";
-        border_width = 2;
-        corner_r = 1;
-        padding = 15;
-        rows_per_column = 15;
-        column_padding = 25;
+  mkMenu = menu:
+    let
+      configFile = pkgs.writeText "config.yaml"
+        (lib.generators.toYAML { } {
+          font = "JetBrainsMono Nerd Font 28";
+          anchor = "center";
+          background = "#1E1E2D";
+          color = "#CDD6F4";
+          border = "#F38BA8";
+          separator = " ➜ ";
+          border_width = 2;
+          corner_r = 1;
+          padding = 15;
+          rows_per_column = 15;
+          column_padding = 25;
 
-        inherit menu;
-      });
-  in
+          inherit menu;
+        });
+    in
     pkgs.writeShellScriptBin "my-menu" ''
       exec ${lib.getExe pkgs.wlr-which-key} ${configFile}
     '';
@@ -55,7 +56,7 @@ in
         _args = [
           "XF86AudioPlay"
           (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"uwsm app -- playerctl -p spotify play-pause\")")
-          {locked = true;}
+          { locked = true; }
         ];
       }
       # (bind "XF86AudioPlay" (exec "uwsm app -- playerctl -p spotify play-pause") "{locked = true}")
@@ -100,7 +101,7 @@ in
         (bind "SHIFT + 0" (mvwd "10"))
         (bind "T" (exec "uwsm app -- foot"))
         (bind "T" (submap "reset"))
-        (bind "U" (exec ''wl-kbptr -o modes=bisect''))
+        (bind "U" (exec ''wl-kbptr -o modes=floating,click -o mode_floating.source=detect -o mode_click.button=right''))
         (bind "U" (submap "reset"))
         (bind "F" (exec ''wl-kbptr -o modes=floating,click -o mode_floating.source=detect''))
         (bind "F" (submap "reset"))
