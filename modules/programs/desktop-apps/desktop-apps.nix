@@ -30,26 +30,20 @@
       home.packages = with pkgs; [
         krita
         lxqt.lxqt-sudo
-        lxqt.pcmanfm-qt
         mkvtoolnix
         spotify
         steam
         playerctl
         brightnessctl
         dragon-drop
-        engrampa
         # exodus
         kitty
         lxqt.pavucontrol-qt
-        tumbler
         upscayl
-        webp-pixbuf-loader
         xdg-ninja
         yamlfmt
         yamllint
         cliphist
-        devenv
-        bubblewrap
         glow
         imagemagick
         local.autoskip
@@ -60,13 +54,6 @@
         local.callrec
         local.booktest
       ];
-      home.file.".gtk-bookmarks".text = ''
-        file:///home/hattivatt/Downloads/Temporary Temporary
-        file:///home/hattivatt/Downloads Downloads
-        file:///home/hattivatt/Documents Documents
-        file:///home/hattivatt/Projects Projects
-        file:///home/hattivatt/Yandex.Disk Yandex.Disk
-      '';
       xdg.configFile."autoskip/config.toml".text = ''
         title_words = ["remix", "cover", "mix"]
       '';

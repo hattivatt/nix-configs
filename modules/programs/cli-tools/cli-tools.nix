@@ -16,6 +16,7 @@
         ripgrep
         net-tools
         devenv
+        bubblewrap
       ];
     };
 }

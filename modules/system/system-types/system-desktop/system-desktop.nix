@@ -55,6 +55,7 @@
       ssh
       portals
       wayland-tools
+      pcmanfm-qt
     ];
   };
 }
