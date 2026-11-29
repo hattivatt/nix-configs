@@ -33,7 +33,7 @@
   lib,
 }:
 let
-  version = "0.67.5";
+  version = "0.72.2";
   platform = "x86_64-linux";
   release = "v${version}";
   releaseName = "${release}-${platform}";
@@ -46,7 +46,7 @@ let
 
     src = pkgs.fetchurl {
       url = "https://github.com/lambda-symbolics/autolith/releases/download/${release}/autolith-${release}-${platform}.tar.gz";
-      hash = "sha256-b+FIvh+UahRExjhaVNtp7WbSEoaAjDRQxayqzY0A0ro=";
+      hash = "sha256-nmgVNMUCGzhfg0Z4jlWF8UJbqajUPZPKpJabgT9adgQ=";
     };
 
     sourceRoot = "autolith-${release}-${platform}";

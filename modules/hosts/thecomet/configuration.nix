@@ -14,6 +14,7 @@
         commonbudget
         actualbudget
         mtproxy
+        mytracker
       ];
       boot = {
         kernel.sysctl = {
@@ -34,17 +35,20 @@
       };
       services.openssh = {
         enable = true;
+        ports = [ 30232 ];
         settings = {
           PasswordAuthentication = false;
           KbdInteractiveAuthentication = false;
           PermitRootLogin = "no";
+          LoginGraceTime = 20;
+          MaxStartups = "30:30:100";
         };
       };
       services.syncthing.openDefaultPorts = true;
       sops = {
         defaultSopsFile = "${inputs.secrets}/server.yaml";
       };
-      time.timeZone = "Asia/Ho_Chi_Minh";
+      time.timeZone = "Asia/Kuala_Lumpur";
       services.qemuGuest.enable = true;
       networking.nftables.enable = true;
       security.sudo = {
@@ -53,7 +57,7 @@
       networking = {
         hostName = "thecomet";
         useNetworkd = true;
-        usePredictableInterfaceNames = false; # оставить eth0, как сейчас на Debian
+        usePredictableInterfaceNames = false;
       };
       systemd.network.networks."10-eth0" = {
         matchConfig.Name = "eth0";

@@ -7,6 +7,7 @@
         thecomet = {
           hostName = "203.25.119.37";
           user = "hattivatt";
+          Port = 30232;
         };
         "*" = {
           AddKeysToAgent = "no";
