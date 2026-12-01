@@ -22,6 +22,7 @@
           model.default = "opencode-go/deepseek-v4.1-flash";
           mode.base_url = "https://opencode.ai/zen/go/v1/responses";
           timezone = "Asia/Kuala_Lumpur";
+          agent.image_input_mode = "native";
         };
         workingDirectory = "/var/lib/hermes/workspace";
         hermesHomeFiles."SOUL.md" = ./hermes/SOUL.md;

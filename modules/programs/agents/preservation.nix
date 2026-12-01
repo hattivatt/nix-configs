@@ -13,6 +13,7 @@
       ".config/t3code-v2"
       ".config/claude"
       ".t3"
+      ".gemini"
     ];
   };
   flake.modules.nixos.hermes = {

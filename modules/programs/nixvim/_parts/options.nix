@@ -47,5 +47,20 @@
         '';
       };
     }
+    {
+      event = [
+        "InsertLeave"
+        "CmdlineLeave"
+      ];
+      callback = {
+        __raw = ''
+          function()
+            if vim.env.HYPRLAND_INSTANCE_SIGNATURE then
+              vim.system({ "hyprctl", "switchxkblayout", "all", "0" })
+            end
+          end
+        '';
+      };
+    }
   ];
 }

@@ -37,7 +37,6 @@
         brightnessctl
         dragon-drop
         # exodus
-        kitty
         lxqt.pavucontrol-qt
         upscayl
         xdg-ninja

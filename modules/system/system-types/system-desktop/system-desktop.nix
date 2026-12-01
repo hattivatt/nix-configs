@@ -28,6 +28,7 @@
       flatpak
       flyctl
       foot
+      kitty
       fuzzel
       hyprland
       imv

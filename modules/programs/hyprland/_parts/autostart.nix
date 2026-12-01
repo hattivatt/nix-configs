@@ -15,7 +15,6 @@ in
       on "hyprland.start" ''
         ${exec "uwsm app -- dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"}
         ${exec "uwsm app -- quickshell --config /home/hattivatt/.config/quickshell/main"}
-        ${exec "uwsm app -- hyprland-autoname-workspaces"}
         ${exec "uwsm app -- nm-applet --indicator"}
         ${exec "uwsm app -- Telegram"}
         ${exec "uwsm app -- mattermost-desktop"}

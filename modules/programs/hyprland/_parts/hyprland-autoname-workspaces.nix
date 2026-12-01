@@ -1,11 +1,22 @@
 { pkgs, ... }:
 let
-  toml = pkgs.formats.toml {};
+  toml = pkgs.formats.toml { };
 in
 {
   home.packages = with pkgs; [
-    hyprland-autoname-workspaces
+    local.hyprland-autoname-workspaces
   ];
+  systemd.user.services.hyprland-autoname-workspaces = {
+    Unit = {
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.local.hyprland-autoname-workspaces}/bin/hyprland-autoname-workspaces";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
   xdg.configFile."hyprland-autoname-workspaces/config.toml".force = true;
   xdg.configFile."hyprland-autoname-workspaces/config.toml".source = toml.generate "config.toml" {
     version = "1.1.16";
@@ -21,7 +32,6 @@ in
       client_dup_fullscreen = "[{icon}]{delim}{icon}{counter_unfocused_sup}";
       client_fullscreen = "[{icon}]{delim}";
     };
-    class_active.DEFAULT = "{icon}";
     title_in_class = {
       "(firefox|chrom.*|zen)" = {
         "(?i)youtube" = "";
@@ -73,6 +83,7 @@ in
       "blueberry.py" = "󰂯";
       "Foundry Virtual Tabletop" = "󰢛";
       FBReader = "";
+      "luajit-2.1.1791890110" = "";
     };
     exclude = {
       "" = "^$";
