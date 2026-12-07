@@ -18,48 +18,49 @@ let
   # ca-certificates.crt без хэш-симлинков. Подкладываем в песочницу
   # правильный /etc/ssl: бандл как cert.pem + хэш-симлинки + openssl.cnf.
   etc-ssl = pkgs.runCommand "etc-ssl" { } ''
-    mkdir -p $out/certs
-    cp ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt $out/cert.pem
+        mkdir -p $out/certs
+        cp ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt $out/cert.pem
 
-    # бандл -> отдельные PEM-файлы (openssl rehash требует ровно один
-    # сертификат на файл)
-    ${pkgs.python3}/bin/python3 -c "
-import re
-data = open('${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt').read()
-blocks = re.findall(r'-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----', data, re.S)
-for i, b in enumerate(blocks):
-    open('$out/certs/%04d.pem' % i, 'w').write(b + '\n')
-"
+        # бандл -> отдельные PEM-файлы (openssl rehash требует ровно один
+        # сертификат на файл)
+        ${pkgs.python3}/bin/python3 -c "
+    import re
+    data = open('${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt').read()
+    blocks = re.findall(r'-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----', data, re.S)
+    for i, b in enumerate(blocks):
+        open('$out/certs/%04d.pem' % i, 'w').write(b + '\n')
+    "
 
-    ${pkgs.openssl}/bin/openssl rehash $out/certs
-    cp ${pkgs.openssl.out}/etc/ssl/openssl.cnf $out/openssl.cnf
+        ${pkgs.openssl}/bin/openssl rehash $out/certs
+        cp ${pkgs.openssl.out}/etc/ssl/openssl.cnf $out/openssl.cnf
   '';
 in
 pkgs.buildFHSEnv {
   name = "fbreader";
 
-  targetPkgs = pkgs: with pkgs; [
-    icu66
-    sqlite
-    zlib
-    qt6.qtbase
-    libsecret
-    glib
-    bzip2
-    xz
-    libGL
-    libglvnd
-    openssl
-    cacert
-    e2fsprogs
-    krb5
-    keyutils
-    fontconfig
-    freetype
-    libX11
-    libxcb
-    libgpg-error
-  ];
+  targetPkgs =
+    pkgs: with pkgs; [
+      icu66
+      sqlite
+      zlib
+      qt6.qtbase
+      libsecret
+      glib
+      bzip2
+      xz
+      libGL
+      libglvnd
+      openssl
+      cacert
+      e2fsprogs
+      krb5
+      keyutils
+      fontconfig
+      freetype
+      libX11
+      libxcb
+      libgpg-error
+    ];
 
   # --ro-bind добавляется в конец bwrap-аргументов, т.е. перекрывает
   # симлинк хостовой /etc/ssl/certs, который buildFHSEnv создаёт раньше.

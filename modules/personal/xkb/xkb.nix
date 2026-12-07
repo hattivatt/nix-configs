@@ -1,6 +1,5 @@
 {
-  flake.modules.homeManager.xkb =
-  {
+  flake.modules.homeManager.xkb = {
     xdg.configFile."xkb/symbols" = {
       source = ./layouts;
       recursive = true;

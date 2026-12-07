@@ -1,6 +1,5 @@
 {
-  flake.modules.nixos.cwa =
-  {
+  flake.modules.nixos.cwa = {
     my.persist.directories = [
       {
         directory = "/var/lib/calibre-web";

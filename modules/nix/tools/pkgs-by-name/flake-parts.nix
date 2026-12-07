@@ -12,10 +12,9 @@
     inputs.pkgs-by-name-for-flake-parts.flakeModule
   ];
 
-  perSystem =
-    {
-      pkgsDirectory = inputs.packages;
-    };
+  perSystem = {
+    pkgsDirectory = inputs.packages;
+  };
 
   flake = {
     overlays.default = _final: prev: {

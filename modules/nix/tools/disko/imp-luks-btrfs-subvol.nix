@@ -1,7 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.disko-imp-luks-btrfs-subvol =
-  {
+  flake.modules.nixos.disko-imp-luks-btrfs-subvol = {
     imports = with inputs.self.modules.nixos; [
       disko-common
     ];

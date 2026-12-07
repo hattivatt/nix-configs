@@ -59,7 +59,8 @@
         ];
       };
       xdg.configFile = {
-        "lazyjira/auth.json".source = config.lib.file.mkOutOfStoreSymlink config.sops.secrets.lazyjira_auth.path;
+        "lazyjira/auth.json".source =
+          config.lib.file.mkOutOfStoreSymlink config.sops.secrets.lazyjira_auth.path;
       };
       imports = [
         ./_parts/openfortivpn.nix

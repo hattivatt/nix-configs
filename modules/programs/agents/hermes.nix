@@ -30,7 +30,10 @@
         mcpServers = {
           actual-budget-mcp-usd = {
             command = "/usr/bin/npx";
-            args = [ "-y" "actual-budget-mcp" ];
+            args = [
+              "-y"
+              "actual-budget-mcp"
+            ];
             env = {
               ACTUAL_SERVER_URL = "http://localhost:3000";
               ACTUAL_PASSWORD = "\${ACTUAL_PASSWORD}";
@@ -40,7 +43,10 @@
           };
           actual-budget-mcp-rub = {
             command = "/usr/bin/npx";
-            args = [ "-y" "actual-budget-mcp" ];
+            args = [
+              "-y"
+              "actual-budget-mcp"
+            ];
             env = {
               ACTUAL_SERVER_URL = "http://localhost:3000";
               ACTUAL_PASSWORD = "\${ACTUAL_PASSWORD}";
@@ -50,7 +56,10 @@
           };
           actual-budget-mcp-vnd = {
             command = "/usr/bin/npx";
-            args = [ "-y" "actual-budget-mcp" ];
+            args = [
+              "-y"
+              "actual-budget-mcp"
+            ];
             env = {
               ACTUAL_SERVER_URL = "http://localhost:3000";
               ACTUAL_PASSWORD = "\${ACTUAL_PASSWORD}";
@@ -60,7 +69,10 @@
           };
           actual-budget-mcp-myr = {
             command = "/usr/bin/npx";
-            args = [ "-y" "actual-budget-mcp" ];
+            args = [
+              "-y"
+              "actual-budget-mcp"
+            ];
             env = {
               ACTUAL_SERVER_URL = "http://localhost:3000";
               ACTUAL_PASSWORD = "\${ACTUAL_PASSWORD}";

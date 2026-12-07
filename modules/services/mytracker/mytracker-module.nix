@@ -1,9 +1,10 @@
 {
   flake.modules.nixos.mytracker =
-    { config
-    , lib
-    , pkgs
-    , ...
+    {
+      config,
+      lib,
+      pkgs,
+      ...
     }:
     let
       cfg = config.services.mytracker;
@@ -178,10 +179,9 @@
             LoadCredential = [
               "token:${cfg.tokenFile}"
             ]
-            ++ lib.optional
-              (
-                cfg.dashboardPasswordFile != null
-              ) "dashboard-password:${cfg.dashboardPasswordFile}";
+            ++ lib.optional (
+              cfg.dashboardPasswordFile != null
+            ) "dashboard-password:${cfg.dashboardPasswordFile}";
             ExecStartPre = lib.optional cfg.importUsda importUsda;
             TimeoutStartSec = "10min";
             ExecStart = lib.escapeShellArgs (
@@ -189,12 +189,10 @@
                 "${runtime}/bin/mytracker"
                 "serve"
               ]
-              ++ lib.concatMap
-                (h: [
-                  "--allowed-host"
-                  h
-                ])
-                cfg.allowedHosts
+              ++ lib.concatMap (h: [
+                "--allowed-host"
+                h
+              ]) cfg.allowedHosts
             );
             Restart = "on-failure";
             RestartSec = "5s";

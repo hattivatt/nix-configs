@@ -1,6 +1,5 @@
 {
-  flake.modules.nixos.system-minimal =
-  {
+  flake.modules.nixos.system-minimal = {
     nixpkgs.config.allowUnfree = true;
     system.stateVersion = "26.05";
 
@@ -34,4 +33,3 @@
     '';
   };
 }
-

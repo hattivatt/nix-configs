@@ -6,9 +6,9 @@ let
 
     src = pkgs.fetchFromGitHub {
       owner = "catppuccin";
-      repo  = "obsidian";
-      rev   = "55aa9c9";    # commit или tag
-      hash  = "sha256-uB0a2nSZkHHf65xBYXyNh50vaAiqdEpKQVf3eXnCVlE=";
+      repo = "obsidian";
+      rev = "55aa9c9"; # commit или tag
+      hash = "sha256-uB0a2nSZkHHf65xBYXyNh50vaAiqdEpKQVf3eXnCVlE=";
     };
 
     installPhase = ''
@@ -69,7 +69,7 @@ in
                 openWhenEmpty = false;
                 refreshDataview = false;
                 pin = false;
-                commands = [];
+                commands = [ ];
                 alwaysApply = false;
                 hideReleaseNotes = false;
               };
@@ -144,7 +144,7 @@ in
         {
           pkg = pkgs.obsidianPlugins.obsidian-tasks-plugin;
           settings = {
-            includes = {};
+            includes = { };
             globalQuery = "";
             globalFilter = "";
             removeGlobalFilter = false;
@@ -158,7 +158,7 @@ in
             provideAccessKeys = true;
             useFilenameAsScheduledDate = false;
             filenameAsScheduledDateFormat = "";
-            filenameAsDateFolders = [];
+            filenameAsDateFolders = [ ];
             recurrenceOnNextLine = false;
             removeScheduledDateOnRecurrence = false;
             statusSettings = {
@@ -198,7 +198,7 @@ in
             features = {
               INTERNAL_TESTING_ENABLED_BY_DEFAULT = true;
             };
-            generalSettings = {};
+            generalSettings = { };
             headingOpened = {
               "Core Statuses" = true;
               "Custom Statuses" = true;

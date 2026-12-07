@@ -53,7 +53,7 @@
       ];
       command = "bash";
       background = false;
-      args =[
+      args = [
         "-c"
         ''
           flux

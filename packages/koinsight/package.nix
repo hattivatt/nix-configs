@@ -11,14 +11,14 @@
 # The build recipe mirrors the project's own flake.nix (which builds successfully
 # upstream) but is pinned against a GitHub release tag instead of a local path,
 # matching the user's `calibre-web-automated` package style.
-{ lib
-, stdenv
-, fetchFromGitHub
-, fetchNpmDeps
-, buildNpmPackage
-, nodejs_22
-, makeWrapper
-,
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  fetchNpmDeps,
+  buildNpmPackage,
+  nodejs_22,
+  makeWrapper,
 }:
 
 buildNpmPackage (finalAttrs: {

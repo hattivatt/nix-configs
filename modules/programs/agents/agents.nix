@@ -1,29 +1,30 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.agents =
-    {
-      nixpkgs.overlays = [ inputs.llm-agents.overlays.shared-nixpkgs ];
-      nix.settings = {
-        extra-substituters = [ "https://cache.numtide.com" ];
-        extra-trusted-public-keys = [
-          "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-        ];
-      };
+  flake.modules.nixos.agents = {
+    nixpkgs.overlays = [ inputs.llm-agents.overlays.shared-nixpkgs ];
+    nix.settings = {
+      extra-substituters = [ "https://cache.numtide.com" ];
+      extra-trusted-public-keys = [
+        "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      ];
     };
+  };
   flake.modules.homeManager.agents =
     { config, pkgs, ... }:
     let
       opencode2 = pkgs.llm-agents.opencode2;
 
-      opencode = pkgs.runCommand "opencode-${opencode2.version}"
-        {
-          meta = opencode2.meta // {
-            mainProgram = "opencode";
-          };
-        } ''
-        mkdir -p "$out/bin"
-        ln -s ${opencode2}/bin/opencode2 "$out/bin/opencode"
-      '';
+      opencode =
+        pkgs.runCommand "opencode-${opencode2.version}"
+          {
+            meta = opencode2.meta // {
+              mainProgram = "opencode";
+            };
+          }
+          ''
+            mkdir -p "$out/bin"
+            ln -s ${opencode2}/bin/opencode2 "$out/bin/opencode"
+          '';
       t3code = pkgs.llm-agents.t3code.override {
         providerPackages = [ ];
         t3code-unwrapped = pkgs.llm-agents.t3code.unwrapped.overrideAttrs (old: {
@@ -87,7 +88,13 @@
       ];
     };
   flake.modules.homeManager.agents-server =
-    { inputs, config, lib, pkgs, ... }:
+    {
+      inputs,
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       t3code = pkgs.llm-agents.t3code.override {
         providerPackages = [ ];

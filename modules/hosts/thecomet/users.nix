@@ -17,7 +17,10 @@
               "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG9KxAw6E4ZY82Hh83tQUBcomPanlJ6pvIURZnULzDK3"
             ];
             description = "Vladimir";
-            extraGroups = [ "wheel" "docker" ];
+            extraGroups = [
+              "wheel"
+              "docker"
+            ];
             shell = pkgs.bash;
           };
         };

@@ -1,15 +1,24 @@
 { pkgs, ... }:
 {
-  extraPackages = [ pkgs.nixpkgs-fmt ];
+  extraPackages = with pkgs; [
+    nixfmt
+    stylua
+    shfmt
+    prettierd
+  ];
   plugins = {
     lualine.enable = true;
     web-devicons.enable = true;
-    hop.enable = true;
     yazi.enable = true;
     gitsigns.enable = true;
-    fugitive.enable = true;
     # hmts.enable = true;
     friendly-snippets.enable = true;
+    flash.enable = true;
+    schemastore.enable = true;
+    treesitter-context.enable = true;
+    helm.enable = true;
+    nvim-autopairs.enable = true;
+    nvim-surround.enable = true;
     luasnip = {
       enable = true;
       filetypeExtend = {
@@ -19,6 +28,8 @@
     blink-cmp = {
       enable = true;
       settings = {
+        signature.enabled = true;
+        completion.documentation.auto_show = true;
         snippets.preset = "luasnip";
         sources.default = [
           "path"
@@ -81,6 +92,7 @@
       enable = true;
       extensions = {
         ui-select.enable = true;
+        fzf-native.enable = true;
       };
     };
     obsidian = {
@@ -126,8 +138,19 @@
     conform-nvim = {
       enable = true;
       settings = {
-        format_on_save = { timeout_ms = 1000; lsp_format = "fallback"; };
-        formatters_by_ft.nix = [ "nixpkgs-fmt" ];
+        format_on_save = {
+          timeout_ms = 1000;
+          lsp_format = "fallback";
+        };
+        formatters_by_ft = {
+          nix = [ "nixfmt" ];
+          lua = [ "stylua" ];
+          sh = [ "shfmt" ];
+          bash = [ "shfmt" ];
+          yaml = [ "prettierd" ];
+          json = [ "prettierd" ];
+          markdown = [ "prettierd" ];
+        };
       };
     };
   };

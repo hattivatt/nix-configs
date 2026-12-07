@@ -1,6 +1,5 @@
 {
-  flake.modules.nixos.desktop-envs =
-  {
+  flake.modules.nixos.desktop-envs = {
     i18n.defaultLocale = "en_US.UTF-8";
     i18n.extraLocaleSettings = {
       LC_ADDRESS = "ru_RU.UTF-8";
@@ -14,8 +13,7 @@
       LC_TIME = "ru_RU.UTF-8";
     };
   };
-  flake.modules.homeManager.desktop-envs =
-  {
+  flake.modules.homeManager.desktop-envs = {
     home.sessionVariables = {
       EDITOR = "nvim";
       VISUAL = "nvim";

@@ -1,15 +1,21 @@
 {
-  flake.modules.nixos.hyprland =
-    {
-      programs.hyprland = {
-        enable = true;
-        withUWSM = true;
-        xwayland.enable = true;
-      };
-      security.pam.services.hyprlock.enable = true;
+  flake.modules.nixos.hyprland = {
+    programs.hyprland = {
+      enable = true;
+      withUWSM = true;
+      xwayland.enable = true;
     };
+    security.pam.services.hyprlock.enable = true;
+  };
   flake.modules.homeManager.hyprland =
-    { osConfig ? null, pkgs, lib, config, ... }:
+    {
+      osConfig ? null,
+      pkgs,
+      lib,
+      config,
+      inputs,
+      ...
+    }:
     {
       xdg.configFile."uwsm/env" = lib.mkIf (osConfig != null) {
         source = "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
@@ -22,6 +28,17 @@
         wlr-which-key
         local.hide_all
       ];
+      systemd.user.services.hyprland-per-window-layout = {
+        Unit = {
+          After = [ "graphical-session.target" ];
+          PartOf = [ "graphical-session.target" ];
+        };
+        Service = {
+          ExecStart = "${pkgs.hyprland-per-window-layout}/bin/hyprland-per-window-layout";
+          Restart = "on-failure";
+        };
+        Install.WantedBy = [ "graphical-session.target" ];
+      };
       services.hyprpaper.enable = true;
       xdg.configFile."hypr/hyprpaper.conf".text = ''
         splash = false
@@ -130,7 +147,7 @@
         ./_parts/autostart.nix
         ./_parts/window_rules.nix
         ./_parts/keybindings.nix
-        ./_parts/hyprland-autoname-workspaces.nix
+        inputs.self.modules.homeManager.hyprland-autoname-workspaces
       ];
     };
 }

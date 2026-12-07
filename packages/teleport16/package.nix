@@ -1,7 +1,7 @@
 { pkgs, ... }:
 pkgs.stdenv.mkDerivation rec {
   pname = "teleport16";
-  version = "16.5.18";  # поставь ту, которую требует сервер
+  version = "16.5.18"; # поставь ту, которую требует сервер
 
   src = pkgs.fetchurl {
     url = "https://cdn.teleport.dev/teleport-v${version}-linux-amd64-bin.tar.gz";

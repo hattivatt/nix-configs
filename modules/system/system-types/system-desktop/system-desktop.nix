@@ -57,7 +57,8 @@
       portals
       wayland-tools
       pcmanfm-qt
+      cliphist
+      cleanup
     ];
   };
 }
-

@@ -93,12 +93,13 @@ pkgs.buildFHSEnv {
   pname = "autolith";
   inherit version;
 
-  targetPkgs = ps: with ps; [
-    coreutils
-    git
-    bubblewrap
-    openssl
-  ];
+  targetPkgs =
+    ps: with ps; [
+      coreutils
+      git
+      bubblewrap
+      openssl
+    ];
 
   runScript = "${runScript}";
 

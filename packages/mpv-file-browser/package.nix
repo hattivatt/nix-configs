@@ -1,7 +1,7 @@
 { pkgs }:
 pkgs.stdenvNoCC.mkDerivation {
   pname = "mpv-script-file-browser";
-  version = "v0.31";   # ветка mpv-v0.31, пинить по rev
+  version = "v0.31"; # ветка mpv-v0.31, пинить по rev
   src = pkgs.fetchFromGitHub {
     owner = "CogentRedTester";
     repo = "mpv-file-browser";

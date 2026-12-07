@@ -13,7 +13,8 @@ in
     };
     Service = {
       ExecStart = "${pkgs.local.hyprland-autoname-workspaces}/bin/hyprland-autoname-workspaces";
-      Restart = "on-failure";
+      Restart = "always";
+      RestartSec = 1;
     };
     Install.WantedBy = [ "graphical-session.target" ];
   };

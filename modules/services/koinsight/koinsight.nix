@@ -1,10 +1,10 @@
 {
   flake.modules.nixos.koinsight =
-  { ... }:
-  {
-    services.koinsight = {
-      enable = true;
-      port = 3228;
+    { ... }:
+    {
+      services.koinsight = {
+        enable = true;
+        port = 3228;
+      };
     };
-  };
 }

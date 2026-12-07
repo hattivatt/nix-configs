@@ -27,6 +27,7 @@
   flake.modules.homeManager.desktop-apps =
     { pkgs, ... }:
     {
+      services.network-manager-applet.enable = true;
       home.packages = with pkgs; [
         krita
         lxqt.lxqt-sudo
@@ -42,12 +43,10 @@
         xdg-ninja
         yamlfmt
         yamllint
-        cliphist
         glow
         imagemagick
         local.autoskip
         local.device-manager
-        local.downloads_clear
         local.mergesubs
         local.rpr
         local.callrec

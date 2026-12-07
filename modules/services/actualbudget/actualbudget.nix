@@ -1,6 +1,5 @@
 {
-  flake.modules.nixos.actualbudget =
-  {
+  flake.modules.nixos.actualbudget = {
     users.users.actual = {
       isSystemUser = true;
       group = "actual";
@@ -12,7 +11,7 @@
       "d /var/lib/actual/user-files 0700 actual actual -"
     ];
 
-    users.groups.actual = {};
+    users.groups.actual = { };
     services.actual = {
       enable = true;
       user = "actual";

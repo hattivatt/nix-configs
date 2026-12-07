@@ -93,7 +93,10 @@
           desc = "Move cursor down one page";
         }
         {
-          on = [ "g" "g" ];
+          on = [
+            "g"
+            "g"
+          ];
           run = "arrow top";
           desc = "Go to top";
         }
@@ -134,7 +137,10 @@
         }
         {
           on = "<Space>";
-          run = [ "toggle" "arrow next" ];
+          run = [
+            "toggle"
+            "arrow next"
+          ];
           desc = "Toggle the current selection state";
         }
         {
@@ -243,7 +249,10 @@
           desc = "Cancel the yank status";
         }
         {
-          on = [ "d" "d" ];
+          on = [
+            "d"
+            "d"
+          ];
           run = "remove";
           desc = "Trash selected files";
         }
@@ -303,57 +312,90 @@
           desc = "Jump to a directory via zoxide";
         }
         {
-          on = [ "d" "r" ];
+          on = [
+            "d"
+            "r"
+          ];
           run = ''shell 'if [ "$#" -gt 0 ]; then dragon-drop -a -x "$@"; else dragon-drop -x "$0"; fi' --confirm'';
           desc = "Drag&Drop files";
         }
         {
-          on = [ "m" "s" ];
+          on = [
+            "m"
+            "s"
+          ];
           run = "linemode size";
           desc = "Linemode: size";
         }
         {
-          on = [ "m" "p" ];
+          on = [
+            "m"
+            "p"
+          ];
           run = "linemode permissions";
           desc = "Linemode: permissions";
         }
         {
-          on = [ "m" "b" ];
+          on = [
+            "m"
+            "b"
+          ];
           run = "linemode btime";
           desc = "Linemode: btime";
         }
         {
-          on = [ "m" "m" ];
+          on = [
+            "m"
+            "m"
+          ];
           run = "linemode mtime";
           desc = "Linemode: mtime";
         }
         {
-          on = [ "m" "o" ];
+          on = [
+            "m"
+            "o"
+          ];
           run = "linemode owner";
           desc = "Linemode: owner";
         }
         {
-          on = [ "m" "n" ];
+          on = [
+            "m"
+            "n"
+          ];
           run = "linemode none";
           desc = "Linemode: none";
         }
         {
-          on = [ "c" "c" ];
+          on = [
+            "c"
+            "c"
+          ];
           run = "copy path";
           desc = "Copy the file path";
         }
         {
-          on = [ "c" "d" ];
+          on = [
+            "c"
+            "d"
+          ];
           run = "copy dirname";
           desc = "Copy the directory path";
         }
         {
-          on = [ "c" "f" ];
+          on = [
+            "c"
+            "f"
+          ];
           run = "copy filename";
           desc = "Copy the filename";
         }
         {
-          on = [ "c" "n" ];
+          on = [
+            "c"
+            "n"
+          ];
           run = "copy name_without_ext";
           desc = "Copy the filename without extension";
         }
@@ -383,67 +425,124 @@
           desc = "Previous found";
         }
         {
-          on = [ "," "m" ];
-          run = [ "sort mtime --reverse=no" "linemode mtime" ];
+          on = [
+            ","
+            "m"
+          ];
+          run = [
+            "sort mtime --reverse=no"
+            "linemode mtime"
+          ];
           desc = "Sort by modified time";
         }
         {
-          on = [ "," "M" ];
-          run = [ "sort mtime --reverse=yes" "linemode mtime" ];
+          on = [
+            ","
+            "M"
+          ];
+          run = [
+            "sort mtime --reverse=yes"
+            "linemode mtime"
+          ];
           desc = "Sort by modified time (reverse)";
         }
         {
-          on = [ "," "b" ];
-          run = [ "sort btime --reverse=no" "linemode btime" ];
+          on = [
+            ","
+            "b"
+          ];
+          run = [
+            "sort btime --reverse=no"
+            "linemode btime"
+          ];
           desc = "Sort by birth time";
         }
         {
-          on = [ "," "B" ];
-          run = [ "sort btime --reverse=yes" "linemode btime" ];
+          on = [
+            ","
+            "B"
+          ];
+          run = [
+            "sort btime --reverse=yes"
+            "linemode btime"
+          ];
           desc = "Sort by birth time (reverse)";
         }
         {
-          on = [ "," "e" ];
+          on = [
+            ","
+            "e"
+          ];
           run = "sort extension --reverse=no";
           desc = "Sort by extension";
         }
         {
-          on = [ "," "E" ];
+          on = [
+            ","
+            "E"
+          ];
           run = "sort extension --reverse=yes";
           desc = "Sort by extension (reverse)";
         }
         {
-          on = [ "," "a" ];
+          on = [
+            ","
+            "a"
+          ];
           run = "sort alphabetical --reverse=no";
           desc = "Sort alphabetically";
         }
         {
-          on = [ "," "A" ];
+          on = [
+            ","
+            "A"
+          ];
           run = "sort alphabetical --reverse=yes";
           desc = "Sort alphabetically (reverse)";
         }
         {
-          on = [ "," "n" ];
+          on = [
+            ","
+            "n"
+          ];
           run = "sort natural --reverse=no";
           desc = "Sort naturally";
         }
         {
-          on = [ "," "N" ];
+          on = [
+            ","
+            "N"
+          ];
           run = "sort natural --reverse=yes";
           desc = "Sort naturally (reverse)";
         }
         {
-          on = [ "," "s" ];
-          run = [ "sort size --reverse=no" "linemode size" ];
+          on = [
+            ","
+            "s"
+          ];
+          run = [
+            "sort size --reverse=no"
+            "linemode size"
+          ];
           desc = "Sort by size";
         }
         {
-          on = [ "," "S" ];
-          run = [ "sort size --reverse=yes" "linemode size" ];
+          on = [
+            ","
+            "S"
+          ];
+          run = [
+            "sort size --reverse=yes"
+            "linemode size"
+          ];
           desc = "Sort by size (reverse)";
         }
         {
-          on = [ "," "r" ];
+          on = [
+            ","
+            "r"
+          ];
           run = "sort random --reverse=no";
           desc = "Sort randomly";
         }
@@ -523,108 +622,184 @@
           desc = "Show task manager";
         }
         {
-          on = [ "'" "h" ];
+          on = [
+            "'"
+            "h"
+          ];
           run = "cd ~";
           desc = "Go to the home directory";
         }
         {
-          on = [ "'" "c" ];
+          on = [
+            "'"
+            "c"
+          ];
           run = "cd ~/.config";
           desc = "Go to the config directory";
         }
         {
-          on = [ "'" "d" "d" ];
+          on = [
+            "'"
+            "d"
+            "d"
+          ];
           run = "cd ~/Downloads";
           desc = "Go to the Downloads directory";
         }
         {
-          on = [ "'" "d" "c" ];
+          on = [
+            "'"
+            "d"
+            "c"
+          ];
           run = "cd ~/Documents";
           desc = "Go to the Documents directory";
         }
         {
-          on = [ "'" "d" "m" ];
+          on = [
+            "'"
+            "d"
+            "m"
+          ];
           run = "cd ~/Downloads/MoviesAndShows";
           desc = "Go to the media Downloads directory";
         }
         {
-          on = [ "'" "d" "t" ];
+          on = [
+            "'"
+            "d"
+            "t"
+          ];
           run = "cd ~/Downloads/Temporary";
           desc = "Go to the temp Downloads directory";
         }
         {
-          on = [ "'" "t" "r" ];
+          on = [
+            "'"
+            "t"
+            "r"
+          ];
           run = "cd ~/.local/share/Trash";
           desc = "Go to Trash directory";
         }
         {
-          on = [ "'" "w" "z" ];
+          on = [
+            "'"
+            "w"
+            "z"
+          ];
           run = "cd ~/work/zvuk";
           desc = "";
         }
         {
-          on = [ "'" "m" "t" ];
+          on = [
+            "'"
+            "m"
+            "t"
+          ];
           run = "cd /run/media/hattivatt";
           desc = "";
         }
         {
-          on = [ "'" "y" "d" ];
+          on = [
+            "'"
+            "y"
+            "d"
+          ];
           run = "cd ~/Yandex.Disk";
           desc = "";
         }
         {
-          on = [ "'" "r" "p" ];
+          on = [
+            "'"
+            "r"
+            "p"
+          ];
           run = "cd ~/Yandex.Disk/Modules&Thoughts";
           desc = "";
         }
         {
-          on = [ "'" "r" "b" ];
+          on = [
+            "'"
+            "r"
+            "b"
+          ];
           run = "cd ~/Yandex.Disk/Rulebooks";
           desc = "";
         }
         {
-          on = [ "'" "f" "f" ];
+          on = [
+            "'"
+            "f"
+            "f"
+          ];
           run = "cd ~/.local/share/FoundryVTT";
           desc = "";
         }
         {
-          on = [ "'" "n" ];
+          on = [
+            "'"
+            "n"
+          ];
           run = "cd ~/Notes";
           desc = "";
         }
         {
-          on = [ "'" "<Space>" ];
+          on = [
+            "'"
+            "<Space>"
+          ];
           run = "cd --interactive";
           desc = "Go to a directory interactively";
         }
         {
-          on = [ "'" "s" ];
+          on = [
+            "'"
+            "s"
+          ];
           run = "plugin yafg";
           desc = "find file by content (fuzzy match)";
         }
         {
-          on = [ "'" "'" ];
+          on = [
+            "'"
+            "'"
+          ];
           run = "plugin yafg";
           desc = "find file by filename";
         }
         {
-          on = [ "g" "p" ];
+          on = [
+            "g"
+            "p"
+          ];
           run = ''shell 'git pull || true; echo "press ENTER"; read ENTER' --confirm --block'';
           desc = "git pull";
         }
         {
-          on = [ "g" "b" ];
-          run = ''shell 'git branch | fzf | xargs git checkout' --confirm --block'';
+          on = [
+            "g"
+            "b"
+          ];
+          run = "shell 'git branch | fzf | xargs git checkout' --confirm --block";
           desc = "git switch branch";
         }
         {
-          on = [ "g" "n" "b" ];
-          run = ''shell --interactive 'git checkout -b ' --confirm --block'';
+          on = [
+            "g"
+            "n"
+            "b"
+          ];
+          run = "shell --interactive 'git checkout -b ' --confirm --block";
           desc = "git new branch";
         }
         {
-          on = [ "g" "d" "b" ];
-          run = ''shell 'git branch | fzf | xargs git branch -d' --confirm --block'';
+          on = [
+            "g"
+            "d"
+            "b"
+          ];
+          run = "shell 'git branch | fzf | xargs git branch -d' --confirm --block";
           desc = "git delete branch";
         }
         {
@@ -640,7 +815,10 @@
       ];
       prepend_keymap = [
         {
-          on = [ "g" "i" ];
+          on = [
+            "g"
+            "i"
+          ];
           run = "plugin lazygit";
           desc = "run lazygit";
         }
@@ -650,12 +828,18 @@
           desc = "Send selected files via KDE Connect";
         }
         {
-          on = [ "c" "m" ];
+          on = [
+            "c"
+            "m"
+          ];
           run = "plugin chmod";
           desc = "Chmod on selected files";
         }
         {
-          on = [ "M" "s" ];
+          on = [
+            "M"
+            "s"
+          ];
           run = "plugin sshfs -- menu";
           desc = "Open SSHFS options";
         }
@@ -793,7 +977,10 @@
           desc = "Swipe to next file";
         }
         {
-          on = [ "c" "c" ];
+          on = [
+            "c"
+            "c"
+          ];
           run = "copy cell";
           desc = "Copy selected cell";
         }
@@ -892,7 +1079,10 @@
         }
         {
           on = "I";
-          run = [ "move first-char" "insert" ];
+          run = [
+            "move first-char"
+            "insert"
+          ];
           desc = "Move to the BOL, and enter insert mode";
         }
         {
@@ -902,7 +1092,10 @@
         }
         {
           on = "A";
-          run = [ "move eol" "insert --append" ];
+          run = [
+            "move eol"
+            "insert --append"
+          ];
           desc = "Move to the EOL, and enter append mode";
         }
         {
@@ -917,17 +1110,29 @@
         }
         {
           on = "V";
-          run = [ "move bol" "visual" "move eol" ];
+          run = [
+            "move bol"
+            "visual"
+            "move eol"
+          ];
           desc = "Select from BOL to EOL";
         }
         {
           on = "<C-A>";
-          run = [ "move eol" "visual" "move bol" ];
+          run = [
+            "move eol"
+            "visual"
+            "move bol"
+          ];
           desc = "Select from EOL to BOL";
         }
         {
           on = "<C-E>";
-          run = [ "move bol" "visual" "move eol" ];
+          run = [
+            "move bol"
+            "visual"
+            "move eol"
+          ];
           desc = "Select from BOL to EOL";
         }
         {
@@ -1107,7 +1312,10 @@
         }
         {
           on = "D";
-          run = [ "delete --cut" "move eol" ];
+          run = [
+            "delete --cut"
+            "move eol"
+          ];
           desc = "Cut until EOL";
         }
         {
@@ -1117,22 +1325,35 @@
         }
         {
           on = "C";
-          run = [ "delete --cut --insert" "move eol" ];
+          run = [
+            "delete --cut --insert"
+            "move eol"
+          ];
           desc = "Cut until EOL, and enter insert mode";
         }
         {
           on = "s";
-          run = [ "delete --cut --insert" "move 1" ];
+          run = [
+            "delete --cut --insert"
+            "move 1"
+          ];
           desc = "Cut current character, and enter insert mode";
         }
         {
           on = "S";
-          run = [ "move bol" "delete --cut --insert" "move eol" ];
+          run = [
+            "move bol"
+            "delete --cut --insert"
+            "move eol"
+          ];
           desc = "Cut from BOL until EOL, and enter insert mode";
         }
         {
           on = "x";
-          run = [ "delete --cut" "move 1 --in-operating" ];
+          run = [
+            "delete --cut"
+            "move 1 --in-operating"
+          ];
           desc = "Cut current character";
         }
         {
@@ -1250,7 +1471,10 @@
         }
         {
           on = "<Enter>";
-          run = [ "close --submit" "input:close --submit" ];
+          run = [
+            "close --submit"
+            "input:close --submit"
+          ];
           desc = "Complete and submit the input";
         }
         {

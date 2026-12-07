@@ -9,14 +9,22 @@
 # `flake.modules.nixos.koinsight`) or directly as a NixOS module.
 {
   flake.modules.nixos.koinsight =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       cfg = config.services.koinsight;
 
       # Absolute path -> use as-is (tmpfiles rule); bare name -> /var/lib/<name>
       # (systemd StateDirectory). Mirrors the CWA module's handling.
       dataDir =
-        if lib.hasPrefix "/" (toString cfg.dataDir) then toString cfg.dataDir else "/var/lib/${cfg.dataDir}";
+        if lib.hasPrefix "/" (toString cfg.dataDir) then
+          toString cfg.dataDir
+        else
+          "/var/lib/${cfg.dataDir}";
 
       serviceEnv = {
         NODE_ENV = "production";
@@ -26,7 +34,8 @@
         HOSTNAME = cfg.bindAddress;
         DATA_PATH = dataDir;
         MAX_FILE_SIZE_MB = toString cfg.maxFileSizeMB;
-      } // cfg.extraEnvironment;
+      }
+      // cfg.extraEnvironment;
 
       hardening = {
         NoNewPrivileges = true;
@@ -148,12 +157,14 @@
       };
 
       config = lib.mkIf cfg.enable {
-        systemd.tmpfiles.settings."10-koinsight" = lib.optionalAttrs (lib.hasPrefix "/" (toString cfg.dataDir)) {
-          ${dataDir}.d = {
-            inherit (cfg) user group;
-            mode = "0750";
-          };
-        };
+        systemd.tmpfiles.settings."10-koinsight" =
+          lib.optionalAttrs (lib.hasPrefix "/" (toString cfg.dataDir))
+            {
+              ${dataDir}.d = {
+                inherit (cfg) user group;
+                mode = "0750";
+              };
+            };
 
         systemd.services.koinsight = {
           description = "KoInsight — KOReader reading statistics server";
@@ -163,20 +174,23 @@
 
           environment = serviceEnv;
 
-          serviceConfig = hardening // {
-            Type = "simple";
-            User = cfg.user;
-            Group = cfg.group;
-            WorkingDirectory = dataDir;
+          serviceConfig =
+            hardening
+            // {
+              Type = "simple";
+              User = cfg.user;
+              Group = cfg.group;
+              WorkingDirectory = dataDir;
 
-            # The wrapper still carries `NODE_ENV=production` and node on PATH;
-            # the module sets every relevant variable explicitly above.
-            ExecStart = "${cfg.package}/bin/koinsight";
-            Restart = "on-failure";
+              # The wrapper still carries `NODE_ENV=production` and node on PATH;
+              # the module sets every relevant variable explicitly above.
+              ExecStart = "${cfg.package}/bin/koinsight";
+              Restart = "on-failure";
 
-            # Data lives outside the read-only store; grant the writable paths.
-            ReadWritePaths = lib.optional (lib.hasPrefix "/" (toString cfg.dataDir)) dataDir;
-          } // stateDirectory;
+              # Data lives outside the read-only store; grant the writable paths.
+              ReadWritePaths = lib.optional (lib.hasPrefix "/" (toString cfg.dataDir)) dataDir;
+            }
+            // stateDirectory;
         };
 
         networking.firewall = lib.mkIf cfg.openFirewall {

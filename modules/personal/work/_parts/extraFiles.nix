@@ -10,6 +10,8 @@
     ".tfenv.nu".source = config.lib.file.mkOutOfStoreSymlink config.sops.secrets.nu_tfenv.path;
   };
   xdg.configFile = {
-    "jj/conf.d/work.toml".source = config.lib.file.mkOutOfStoreSymlink config.sops.secrets."vcs/work_jj".path;
+    "jj/conf.d/work.toml".source =
+      config.lib.file.mkOutOfStoreSymlink
+        config.sops.secrets."vcs/work_jj".path;
   };
 }

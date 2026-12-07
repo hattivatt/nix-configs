@@ -1,6 +1,11 @@
 {
   flake.modules.homeManager.keys =
-    { pkgs, config, lib, ... }:
+    {
+      pkgs,
+      config,
+      lib,
+      ...
+    }:
     {
       sops = {
         secrets."keys/my_ssh" = {

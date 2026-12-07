@@ -4,6 +4,9 @@ pkgs.writers.writeNuBin "callrec" {
     "--prefix"
     "PATH"
     ":"
-    (lib.makeBinPath [ pkgs.fzf pkgs.pipewire ])
+    (lib.makeBinPath [
+      pkgs.fzf
+      pkgs.pipewire
+    ])
   ];
 } (builtins.readFile ./callrec.nu)

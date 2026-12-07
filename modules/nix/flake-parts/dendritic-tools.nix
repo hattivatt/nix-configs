@@ -26,9 +26,10 @@
       config.allowUnfree = true;
     };
 
-    formatter = (import inputs.nixpkgs {
-      inherit system;
-      config.allowUnfree = true;
-    }).nixpkgs-fmt;
+    formatter =
+      (import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      }).nixfmt;
   };
 }

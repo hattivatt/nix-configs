@@ -1,6 +1,11 @@
 {
   flake.modules.homeManager.mpv =
-    { osConfig ? null, lib, pkgs, ... }:
+    {
+      osConfig ? null,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       scriptsDir = pkgs.symlinkJoin {
         name = "mpv-scripts";
@@ -10,6 +15,7 @@
           pkgs.local.mpv-channel-mixer
           pkgs.local.mpv-open-kinopoisk-page
           pkgs.local.mpv-file-browser
+          pkgs.local.mpv-secondary-sub-hover
         ];
       };
     in
@@ -28,14 +34,18 @@
             slang = "rus";
             alang = "eng";
             log-file = "/tmp/mpv.log";
-            af= ''pan="stereo|FL=0.707*FC+0.3*FL+0.1*BL+0.1*LFE|FR=0.707*FC+0.3*FR+0.1*BR+0.1*LFE"'';
+            af = ''pan="stereo|FL=0.707*FC+0.3*FL+0.1*BL+0.1*LFE|FR=0.707*FC+0.3*FR+0.1*BR+0.1*LFE"'';
             audio-file-auto = "exact";
             target-colorspace-hint = "no";
+            secondary-sub-visibility = "no";
           };
           extraInput = ''
             ctrl+p script-message osc-playlist
             ALT+k add sub-scale +0.1
             ALT+j add sub-scale -0.1
+            CTRL+j cycle secondary-sid
+            CTRL+J cycle secondary-sid down
+            ALT+v script-binding secondary_sub_hover/toggle-mode
             UP add volume +5
             DOWN add volume -5
             LEFT seek -2 exact

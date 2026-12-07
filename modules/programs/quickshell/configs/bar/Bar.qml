@@ -31,10 +31,18 @@ PanelWindow {
       elide: Text.ElideMiddle
       text: Hyprland.activeToplevel ? Hyprland.activeToplevel.title : ""
       color: Theme.textSub
+      visible: !notificationTicker.active && text !== ""
 
       anchors.verticalCenter: parent.verticalCenter
       x: leftSection.width + (parent.width - leftSection.width - rightSection.width - width) / 2
       width: Math.min(implicitWidth, parent.width - leftSection.width - rightSection.width - 20)
+    }
+
+    NotificationTicker {
+      id: notificationTicker
+      anchors.verticalCenter: parent.verticalCenter
+      x: leftSection.width + 10
+      width: Math.max(0, parent.width - leftSection.width - rightSection.width - 20)
     }
 
     Row {

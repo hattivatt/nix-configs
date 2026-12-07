@@ -7,8 +7,8 @@
         p7zip
         gdu
         rsync
+        rclone
         tldr
-        trash-cli
         wget
         lsof
         dig

@@ -17,7 +17,7 @@
         enable = true;
         config.settings.nixd = {
           nixpkgs.expr = ''import (builtins.getFlake "/home/hattivatt/.nixos").inputs.nixpkgs { }'';
-          formatting.command = [ "nixpkgs-fmt" ];
+          formatting.command = [ "nixfmt" ];
           options = {
             nixos.expr = ''(builtins.getFlake "/home/hattivatt/.nixos").nixosConfigurations.thevalley.options'';
             flake-parts.expr = ''(builtins.getFlake "/home/hattivatt/.nixos").debug.options'';

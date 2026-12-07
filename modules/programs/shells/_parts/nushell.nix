@@ -15,6 +15,7 @@
       OPENER = "xdg-open";
       PAGER = "less";
       WM = "hyprland";
+      CARAPACE_BRIDGES = "fish,zsh,bash,inshellisense";
     };
     settings = {
       show_banner = false;
@@ -93,6 +94,16 @@
                   }
               }
           ]
+          hooks: {
+              pre_prompt: [
+                  { ||
+                      if (($env.CMD_DURATION_MS | into int) > 10000) {
+                          let status = if $env.LAST_EXIT_CODE == 0 { "done" } else { $"failed (($env.LAST_EXIT_CODE))" }
+                          print -n $"\e]777;notify;Command ($status);($env.PWD)\e\\"
+                      }
+                  }
+              ]
+          }
       }
     '';
   };

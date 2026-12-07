@@ -20,7 +20,7 @@
       git_commit.disabled = true;
       custom.jj = {
         when = "jj-starship detect";
-        shell = ["jj-starship"];
+        shell = [ "jj-starship" ];
         format = "$output";
       };
     };

@@ -1,6 +1,5 @@
 {
-  flake.modules.homeManager.vesktop =
-  {
+  flake.modules.homeManager.vesktop = {
     programs.vesktop = {
       enable = true;
       settings = {

@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   programs.bash = {
     enable = true;
@@ -30,6 +31,7 @@
   };
   programs.carapace = {
     enable = true;
+    package = pkgs.local.carapace;
     enableNushellIntegration = true;
     enableZshIntegration = true;
   };

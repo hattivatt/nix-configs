@@ -1,6 +1,11 @@
 {
   flake.modules.nixos.cwa =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       cfg = config.services.calibre-web-automated;
 
@@ -13,7 +18,10 @@
 
       defaultLibraryDir = "/var/lib/calibre-library";
       libraryDir =
-        if cfg.options.calibreLibrary != null then toString cfg.options.calibreLibrary else defaultLibraryDir;
+        if cfg.options.calibreLibrary != null then
+          toString cfg.options.calibreLibrary
+        else
+          defaultLibraryDir;
 
       sqlStr = s: "'" + lib.replaceStrings [ "'" ] [ "''" ] s + "'";
 
@@ -39,20 +47,19 @@
         ) "config_rarfile_location = ${sqlStr "${cfg.options.rarPackage}/bin/unrar"}"
       );
 
-      serviceEnv =
-        {
-          CALIBRE_DBPATH = dataDir;
-          HOME = dataDir;
-          # Inert for CWA v4 (kept for upstream parity).
-          CACHE_DIR = cacheDir;
-          # CWA has no config_port column; port comes from here.
-          CWA_PORT_OVERRIDE = toString cfg.listen.port;
-          CWA_DB_PATH = dataDir;
-          CWA_APP_DB_PATH = appDb;
-          CWA_LIBRARY_DIR = libraryDir;
-          CWA_CALIBREDB_PATH = "${cfg.calibrePackage}/bin/calibredb";
-        }
-        // cfg.environment;
+      serviceEnv = {
+        CALIBRE_DBPATH = dataDir;
+        HOME = dataDir;
+        # Inert for CWA v4 (kept for upstream parity).
+        CACHE_DIR = cacheDir;
+        # CWA has no config_port column; port comes from here.
+        CWA_PORT_OVERRIDE = toString cfg.listen.port;
+        CWA_DB_PATH = dataDir;
+        CWA_APP_DB_PATH = appDb;
+        CWA_LIBRARY_DIR = libraryDir;
+        CWA_CALIBREDB_PATH = "${cfg.calibrePackage}/bin/calibredb";
+      }
+      // cfg.environment;
 
       hardening = {
         NoNewPrivileges = true;
@@ -335,25 +342,26 @@
             };
           };
 
-        systemd.services.calibre-web-automated =
-          {
-            description = "Calibre-Web-Automated — web app with an automated ingest/convert pipeline";
-            documentation = [ "https://github.com/crocodilestick/Calibre-Web-Automated/wiki" ];
-            after = [ "network.target" ];
-            wantedBy = [ "multi-user.target" ];
+        systemd.services.calibre-web-automated = {
+          description = "Calibre-Web-Automated — web app with an automated ingest/convert pipeline";
+          documentation = [ "https://github.com/crocodilestick/Calibre-Web-Automated/wiki" ];
+          after = [ "network.target" ];
+          wantedBy = [ "multi-user.target" ];
 
-            path = [
-              pkgs.coreutils
-              pkgs.findutils
-              pkgs.lsof
-              cfg.calibrePackage
-            ]
-            ++ lib.optional cfg.options.enableKepubify pkgs.kepubify
-            ++ lib.optional (cfg.options.rarPackage != null) cfg.options.rarPackage;
+          path = [
+            pkgs.coreutils
+            pkgs.findutils
+            pkgs.lsof
+            cfg.calibrePackage
+          ]
+          ++ lib.optional cfg.options.enableKepubify pkgs.kepubify
+          ++ lib.optional (cfg.options.rarPackage != null) cfg.options.rarPackage;
 
-            environment = serviceEnv;
+          environment = serviceEnv;
 
-            serviceConfig = hardening // {
+          serviceConfig =
+            hardening
+            // {
               Type = "simple";
               User = cfg.user;
               Group = cfg.group;
@@ -367,48 +375,56 @@
               CacheDirectoryMode = "0750";
 
               ReadWritePaths = readWritePaths;
-            } // stateDirectory;
-          };
-
-        systemd.services.calibre-web-automated-ingest = lib.mkIf (cfg.enableIngest && cfg.enableIngestWatcher) {
-          description = "Calibre-Web-Automated ingest pass";
-          after = [ "calibre-web-automated.service" ];
-          wants = [ "calibre-web-automated.service" ];
-
-          path = [
-            pkgs.coreutils
-            pkgs.findutils
-            pkgs.lsof
-            cfg.calibrePackage
-          ]
-          ++ lib.optional cfg.options.enableKepubify pkgs.kepubify
-          ++ lib.optional (cfg.options.rarPackage != null) cfg.options.rarPackage;
-
-          environment = serviceEnv;
-
-          serviceConfig = hardening // {
-            Type = "oneshot";
-            User = cfg.user;
-            Group = cfg.group;
-            WorkingDirectory = dataDir;
-
-            ExecStart = "${cfg.package}/bin/cwa-ingest";
-            Restart = "on-failure";
-            RestartSec = "30s";
-
-            ReadWritePaths = readWritePaths;
-          } // stateDirectory;
+            }
+            // stateDirectory;
         };
 
-        systemd.timers.calibre-web-automated-ingest = lib.mkIf (cfg.enableIngest && cfg.enableIngestWatcher) {
-          description = "Periodically run a Calibre-Web-Automated ingest pass";
-          wantedBy = [ "timers.target" ];
-          timerConfig = {
-            Unit = "calibre-web-automated-ingest.service";
-            OnBootSec = "5m";
-            OnUnitActiveSec = "2m";
-          };
-        };
+        systemd.services.calibre-web-automated-ingest =
+          lib.mkIf (cfg.enableIngest && cfg.enableIngestWatcher)
+            {
+              description = "Calibre-Web-Automated ingest pass";
+              after = [ "calibre-web-automated.service" ];
+              wants = [ "calibre-web-automated.service" ];
+
+              path = [
+                pkgs.coreutils
+                pkgs.findutils
+                pkgs.lsof
+                cfg.calibrePackage
+              ]
+              ++ lib.optional cfg.options.enableKepubify pkgs.kepubify
+              ++ lib.optional (cfg.options.rarPackage != null) cfg.options.rarPackage;
+
+              environment = serviceEnv;
+
+              serviceConfig =
+                hardening
+                // {
+                  Type = "oneshot";
+                  User = cfg.user;
+                  Group = cfg.group;
+                  WorkingDirectory = dataDir;
+
+                  ExecStart = "${cfg.package}/bin/cwa-ingest";
+                  Restart = "on-failure";
+                  RestartSec = "30s";
+
+                  ReadWritePaths = readWritePaths;
+                }
+                // stateDirectory;
+            };
+
+        systemd.timers.calibre-web-automated-ingest =
+          lib.mkIf (cfg.enableIngest && cfg.enableIngestWatcher)
+            {
+              description = "Periodically run a Calibre-Web-Automated ingest pass";
+              wantedBy = [ "timers.target" ];
+              timerConfig = {
+                Unit = "calibre-web-automated-ingest.service";
+                OnBootSec = "5m";
+                OnUnitActiveSec = "2m";
+              };
+            };
 
         networking.firewall = lib.mkIf cfg.openFirewall {
           allowedTCPPorts = [ cfg.listen.port ];

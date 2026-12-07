@@ -1,6 +1,5 @@
 {
-  flake.modules.homeManager.swaync =
-  {
+  flake.modules.homeManager.swaync = {
     catppuccin.swaync = {
       font = "FiraCode Nerd Font";
       fontSize = "14";
@@ -39,17 +38,16 @@
         hide-on-action = true;
         script-fail-notify = true;
         scripts = {
-          example-script = {
-            exec = "echo 'Do something...'";
-            urgency = "Normal";
-          };
-          example-action-script = {
-            exec = "echo 'Do something actionable!'";
-            urgency = "Normal";
-            run-on = "action";
+          quickshell-ticker = {
+            exec = ''quickshell ipc -c main call notifications push \"$SWAYNC_SUMMARY\" \"$SWAYNC_BODY\"'';
+            app-name = ".*";
           };
         };
         notification-visibility = {
+          mute-all = {
+            state = "muted";
+            app-name = ".*";
+          };
           example-name = {
             state = "enabled";
             urgency = "Low";

@@ -22,8 +22,8 @@
       '';
     };
   };
-xdg.configFile."openfortivpn/config".source =
+  xdg.configFile."openfortivpn/config".source =
     config.lib.file.mkOutOfStoreSymlink config.sops.templates.openfortivpn-config.path;
-xdg.configFile."openfortivpn/config-res".source =
+  xdg.configFile."openfortivpn/config-res".source =
     config.lib.file.mkOutOfStoreSymlink config.sops.templates.openfortivpn-config-res.path;
 }

@@ -1,6 +1,11 @@
 {
   flake.modules.homeManager.system-minimal =
-    { config, pkgs, lib, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     {
       home.homeDirectory = "/home/${config.home.username}";
       home.stateVersion = "26.05";
@@ -9,7 +14,10 @@
       nix = {
         package = lib.mkDefault pkgs.nix;
         settings = {
-          experimental-features = [ "nix-command" "flakes" ];
+          experimental-features = [
+            "nix-command"
+            "flakes"
+          ];
           substituters = [
             "https://cache.nixos.org"
             "https://nix-community.cachix.org"
@@ -22,4 +30,3 @@
       };
     };
 }
-

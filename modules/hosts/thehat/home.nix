@@ -1,7 +1,12 @@
 { inputs, ... }:
 {
   flake.modules.homeManager.thehat =
-    { config, pkgs, lib, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     {
       home.username = "hattivatt";
       services.gnome-keyring.enable = lib.mkForce false;

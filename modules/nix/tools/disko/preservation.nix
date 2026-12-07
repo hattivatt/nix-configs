@@ -1,6 +1,5 @@
 {
-  flake.modules.nixos.disko-imp-luks-btrfs-subvol =
-  {
+  flake.modules.nixos.disko-imp-luks-btrfs-subvol = {
     my.persist.files = [
       {
         file = "/etc/machine-id";
@@ -13,8 +12,7 @@
       "/etc/ssh"
     ];
   };
-  flake.modules.nixos.disko-simple-imp-btrfs =
-  {
+  flake.modules.nixos.disko-simple-imp-btrfs = {
     my.persist.files = [
       {
         file = "/etc/ssh/ssh_host_ed25519_key";

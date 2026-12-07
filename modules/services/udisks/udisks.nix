@@ -4,7 +4,7 @@
   };
   flake.modules.homeManager.udisks = {
     services.udiskie = {
-        enable = true;
+      enable = true;
     };
   };
 }

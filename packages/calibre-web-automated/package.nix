@@ -62,19 +62,19 @@ python3Packages.buildPythonApplication rec {
     ${python3Packages.python.interpreter} - <<'PYEOF'
     #!/usr/bin/env python3
     """Rewrite CWA's hardcoded Docker paths for a normal Linux/NixOS install."""
-    
+
     import pathlib
     import sys
-    
+
     ROOT = pathlib.Path(".")
-    
+
     SCRIPT_CFG = (
         "os.environ.get('CALIBRE_DBPATH', "
         "os.path.join(os.path.expanduser('~'), '.calibre-web-automated'))"
     )
     SCRIPT_LIB = "os.environ.get('CWA_LIBRARY_DIR', '/calibre-library')"
-    
-    
+
+
     def apply(path, *replacements, warn_missing=True):
         """Apply a list of (old, new) text replacements to one source file."""
         p = ROOT / path
@@ -89,8 +89,8 @@ python3Packages.buildPythonApplication rec {
             elif warn_missing:
                 print("WARN  %s: pattern not found: %r" % (path, old), file=sys.stderr)
         p.write_text(text)
-    
-    
+
+
     # Drop sys.path hacks pointing at the Docker scripts dir (now in site-packages).
     for py in ROOT.glob("cps/**/*.py"):
         text = py.read_text()
@@ -103,8 +103,8 @@ python3Packages.buildPythonApplication rec {
         )
         if filtered != text:
             py.write_text(filtered)
-    
-    
+
+
     # The docker image had both the repo root and scripts/ on sys.path, so
     # `from scripts.cwa_db import CWA_DB` and `from cwa_db import CWA_DB` both
     # resolved there.  Every helper script is installed directly into
@@ -113,8 +113,8 @@ python3Packages.buildPythonApplication rec {
         text = py.read_text()
         if "from scripts.cwa_db import" in text:
             py.write_text(text.replace("from scripts.cwa_db import", "from cwa_db import"))
-    
-    
+
+
     # cps/ modules that import constants.
     apply(
         "cps/cwa_functions.py",
@@ -154,7 +154,7 @@ python3Packages.buildPythonApplication rec {
         ('"/app/calibre-web-automated/scripts/kindle_epub_fixer.py"',
          'os.path.join(constants.BASE_DIR, "kindle_epub_fixer.py")'),
     )
-    
+
     apply(
         "cps/render_template.py",
         ("'/app/cwa_update_notice'",
@@ -168,7 +168,7 @@ python3Packages.buildPythonApplication rec {
         ('notice_file = f"/config/cwa_duplicate_index_setup_notice_{getattr(current_user, \'id\', \'unknown\')}"',
          'notice_file = os.path.join(constants.CONFIG_DIR, f"cwa_duplicate_index_setup_notice_{getattr(current_user, \'id\', \'unknown\')}")'),
     )
-    
+
     apply(
         "cps/admin.py",
         ('"/app/CWA_RELEASE"', 'os.path.join(constants.BASE_DIR, "CWA_RELEASE")'),
@@ -184,19 +184,19 @@ python3Packages.buildPythonApplication rec {
          "if not incoming and os.path.isfile(os.path.join(" + SCRIPT_LIB + ", 'metadata.db')):"),
         ("incoming = '/calibre-library'", "incoming = " + SCRIPT_LIB),
     )
-    
+
     apply(
         "cps/editbooks.py",
         ("/app/calibre-web-automated/metadata_change_logs/",
          '{os.path.join(constants.CONFIG_DIR, "metadata_change_logs")}/'),
     )
-    
+
     apply(
         "cps/web.py",
         ("with open('/app/calibre-web-automated/dirs.json', 'r') as f:",
          "with open(os.path.join(constants.CONFIG_DIR, 'dirs.json'), 'r') as f:"),
     )
-    
+
     apply(
         "cps/constants.py",
         ('_read_text("/app/CWA_RELEASE", "v0.0.0")',
@@ -204,7 +204,7 @@ python3Packages.buildPythonApplication rec {
         ('_read_text("/app/CWA_STABLE_RELEASE", "v0.0.0")',
          '_read_text(os.path.join(BASE_DIR, "CWA_STABLE_RELEASE"), "v0.0.0")'),
     )
-    
+
     apply(
         "cps/config_sql.py",
         ("fallback_db = '/calibre-library/metadata.db'",
@@ -217,15 +217,15 @@ python3Packages.buildPythonApplication rec {
          'calibre_path = [os.environ.get("CWA_KEPUBIFY_PATH", "/usr/bin/kepubify"),'
          ' "/opt/kepubify/kepubify-linux-64bit", "/opt/kepubify/kepubify-linux-32bit"]'),
     )
-    
+
     apply(
         "cps/calibre_init.py",
         ('base_path = os.environ.get("CALIBRE_DBPATH", "/config")',
          "base_path = os.environ.get('CALIBRE_DBPATH',"
          " os.path.join(os.path.expanduser('~'), '.calibre-web-automated'))"),
     )
-    
-    
+
+
     # cps/ modules that do not import constants; resolve CALIBRE_DBPATH directly.
     apply(
         "cps/duplicates.py",
@@ -237,7 +237,7 @@ python3Packages.buildPythonApplication rec {
          'backup_dir = os.path.join(' + SCRIPT_CFG + ', "processed_books", "duplicate_resolutions",'
          ' f"{datetime.now().strftime(\'%Y%m%d_%H%M%S\')}_group_{group[\'group_hash\'][:8]}")'),
     )
-    
+
     apply(
         "cps/duplicate_index.py",
         ('INGEST_BATCH_DIRTY_FILE = "/config/cwa_ingest_batch_dirty"',
@@ -245,7 +245,7 @@ python3Packages.buildPythonApplication rec {
         ('INGEST_BATCH_ACTIVE_FILE = "/config/cwa_ingest_batch_active"',
          'INGEST_BATCH_ACTIVE_FILE = os.path.join(' + SCRIPT_CFG + ', "cwa_ingest_batch_active")'),
     )
-    
+
     apply(
         "cps/tasks/ops.py",
         ('self.log_path = "/config/convert-library.log"',
@@ -253,21 +253,21 @@ python3Packages.buildPythonApplication rec {
         ('self.log_path = "/config/epub-fixer.log"',
          'self.log_path = os.path.join(' + SCRIPT_CFG + ', "epub-fixer.log")'),
     )
-    
+
     apply(
         "cps/progress_syncing/settings.py",
         ('db_file = os.path.join(os.environ.get("CWA_DB_PATH", "/config"), "cwa.db")',
          'db_file = os.path.join(os.environ.get("CWA_DB_PATH", ' + SCRIPT_CFG + '), "cwa.db")'),
     )
-    
+
     apply(
         "cps/about.py",
         ("import sys\nimport platform", "import os\nimport sys\nimport platform"),
         ('with open("/app/CWA_RELEASE", "r") as f:',
          'with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "CWA_RELEASE"), "r") as f:'),
     )
-    
-    
+
+
     # scripts/ helpers: standalone, resolve paths from the environment.
     _scripts = [
         "scripts/auto_library.py",
@@ -281,7 +281,7 @@ python3Packages.buildPythonApplication rec {
         "scripts/kindle_epub_fixer.py",
         "scripts/watch_fallback.py",
     ]
-    
+
     for script in _scripts:
         apply(
             script,
@@ -336,7 +336,7 @@ python3Packages.buildPythonApplication rec {
             ("default='/calibre-library'", "default=" + SCRIPT_LIB),
             warn_missing=False,
         )
-    
+
     # ── Cover downloads (Litres and other CDNs) ─────────────────────────────
     # Follow redirects: the cover CDN answers with a 302 stub, which the old
     # allow_redirects=False surfaced as text/html and rejected.
@@ -449,101 +449,104 @@ python3Packages.buildPythonApplication rec {
     # `goodreads` and `curl-cffi` extras are skipped (not in nixpkgs / optional upstream).
   };
 
-  dependencies = with python3Packages; [
-    apscheduler
-    babel
-    bleach
-    certifi
-    chardet
-    charset-normalizer
-    cryptography
-    flask
-    flask-babel
-    flask-httpauth
-    flask-limiter
-    flask-principal
-    flask-wtf
-    idna
-    iso-639
-    lxml
-    # Provides the `netifaces` module the project pins as netifaces-plus.
-    netifaces
-    polib
-    pycountry
-    pypdf
-    python-magic
-    pytz
-    qrcode
-    regex
-    requests
-    sqlalchemy
-    tabulate
-    tornado
-    unidecode
-    urllib3
-    wand
-  ] ++ lib.concatAttrValues optional-dependencies;
+  dependencies =
+    with python3Packages;
+    [
+      apscheduler
+      babel
+      bleach
+      certifi
+      chardet
+      charset-normalizer
+      cryptography
+      flask
+      flask-babel
+      flask-httpauth
+      flask-limiter
+      flask-principal
+      flask-wtf
+      idna
+      iso-639
+      lxml
+      # Provides the `netifaces` module the project pins as netifaces-plus.
+      netifaces
+      polib
+      pycountry
+      pypdf
+      python-magic
+      pytz
+      qrcode
+      regex
+      requests
+      sqlalchemy
+      tabulate
+      tornado
+      unidecode
+      urllib3
+      wand
+    ]
+    ++ lib.concatAttrValues optional-dependencies;
 
   postInstall = ''
-    site="$out/${python3Packages.python.sitePackages}"
+        site="$out/${python3Packages.python.sitePackages}"
 
-    # Helper scripts cps spawns via subprocess or imports directly.
-    cp scripts/*.py "$site/"
-    cp scripts/*.sql "$site/"
+        # Helper scripts cps spawns via subprocess or imports directly.
+        cp scripts/*.py "$site/"
+        cp scripts/*.sql "$site/"
 
-    # Seeding data for a fresh app.db / Calibre library.
-    mkdir -p "$site/empty_library"
-    cp empty_library/app.db empty_library/metadata.db "$site/empty_library/"
+        # Seeding data for a fresh app.db / Calibre library.
+        mkdir -p "$site/empty_library"
+        cp empty_library/app.db empty_library/metadata.db "$site/empty_library/"
 
-    # Version stamps read from BASE_DIR; env CWA_*_VERSION takes precedence.
-    echo "v${version}" > "$site/CWA_RELEASE"
-    echo "v${version}" > "$site/CWA_STABLE_RELEASE"
-    echo "v0.0.0"      > "$site/KEPUBIFY_RELEASE"
+        # Version stamps read from BASE_DIR; env CWA_*_VERSION takes precedence.
+        echo "v${version}" > "$site/CWA_RELEASE"
+        echo "v${version}" > "$site/CWA_STABLE_RELEASE"
+        echo "v0.0.0"      > "$site/KEPUBIFY_RELEASE"
 
-    # Sentinel: makes the writable per-user config root the default, not BASE_DIR.
-    touch "$site/cps/.HOMEDIR"
+        # Sentinel: makes the writable per-user config root the default, not BASE_DIR.
+        touch "$site/cps/.HOMEDIR"
 
-    # cwa-ingest: one ingest pass over the folder recorded in dirs.json.
-    cat > "$out/bin/cwa-ingest" <<'CWA_INGEST'
-#!/usr/bin/env python3
-"""Run a single Calibre-Web-Automated ingest pass over the configured folder."""
-import json
-import os
-import sys
+        # cwa-ingest: one ingest pass over the folder recorded in dirs.json.
+        cat > "$out/bin/cwa-ingest" <<'CWA_INGEST'
+    #!/usr/bin/env python3
+    """Run a single Calibre-Web-Automated ingest pass over the configured folder."""
+    import json
+    import os
+    import sys
 
-config_dir = os.environ.get("CALIBRE_DBPATH") or os.path.join(
-    os.path.expanduser("~"), ".calibre-web-automated"
-)
-
-ingest_folder = None
-dirs_file = os.path.join(config_dir, "dirs.json")
-try:
-    with open(dirs_file, encoding="utf-8") as fh:
-        ingest_folder = json.load(fh).get("ingest_folder")
-except OSError as exc:
-    print(f"[cwa-ingest] cannot read {dirs_file}: {exc}", file=sys.stderr)
-except ValueError as exc:
-    print(f"[cwa-ingest] invalid JSON in {dirs_file}: {exc}", file=sys.stderr)
-
-if not ingest_folder and len(sys.argv) > 1:
-    ingest_folder = sys.argv[1]
-
-if not ingest_folder:
-    print(
-        "[cwa-ingest] no ingest folder configured; write dirs.json or pass a path",
-        file=sys.stderr,
+    config_dir = os.environ.get("CALIBRE_DBPATH") or os.path.join(
+        os.path.expanduser("~"), ".calibre-web-automated"
     )
-    sys.exit(2)
 
-if not os.path.isdir(ingest_folder):
-    print(f"[cwa-ingest] ingest folder does not exist: {ingest_folder}", file=sys.stderr)
-    sys.exit(0)
+    ingest_folder = None
+    dirs_file = os.path.join(config_dir, "dirs.json")
+    try:
+        with open(dirs_file, encoding="utf-8") as fh:
+            ingest_folder = json.load(fh).get("ingest_folder")
+    except OSError as exc:
+        print(f"[cwa-ingest] cannot read {dirs_file}: {exc}", file=sys.stderr)
+    except ValueError as exc:
+        print(f"[cwa-ingest] invalid JSON in {dirs_file}: {exc}", file=sys.stderr)
 
-from ingest_processor import main
+    if not ingest_folder and len(sys.argv) > 1:
+        ingest_folder = sys.argv[1]
 
-sys.exit(main(ingest_folder))
-CWA_INGEST
-    chmod +x "$out/bin/cwa-ingest"
+    if not ingest_folder:
+        print(
+            "[cwa-ingest] no ingest folder configured; write dirs.json or pass a path",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+
+    if not os.path.isdir(ingest_folder):
+        print(f"[cwa-ingest] ingest folder does not exist: {ingest_folder}", file=sys.stderr)
+        sys.exit(0)
+
+    from ingest_processor import main
+
+    sys.exit(main(ingest_folder))
+    CWA_INGEST
+        chmod +x "$out/bin/cwa-ingest"
   '';
 
   # Make the installed helper scripts directly executable.
@@ -561,10 +564,23 @@ CWA_INGEST
   # "--prefix PATH : ..." string reaches makeWrapper as one unrecognised word.
   makeWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
     # Wand/python-magic shell out to binaries; calibre/kepubify/unrar come from the module.
-    "--prefix" "PATH" ":" (lib.makeBinPath [ imagemagick ghostscript sqlite curl file ])
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [
+      imagemagick
+      ghostscript
+      sqlite
+      curl
+      file
+    ])
     # constants.py prefers these over the version files.
-    "--set" "CWA_INSTALLED_VERSION" "v${version}"
-    "--set" "CWA_STABLE_VERSION" "v${version}"
+    "--set"
+    "CWA_INSTALLED_VERSION"
+    "v${version}"
+    "--set"
+    "CWA_STABLE_VERSION"
+    "v${version}"
   ];
 
   # Importing cps creates $HOME/.calibre-web-automated, so HOME must be writable.

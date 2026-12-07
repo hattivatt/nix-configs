@@ -14,6 +14,7 @@
   diagnostic.settings = {
     virtual_lines.current_line = true;
   };
+  performance.byteCompileLua.enable = true;
   opts = {
     encoding = "utf-8";
     fileencodings = "utf-8,euc-kr";
@@ -28,6 +29,10 @@
     softtabstop = 2;
     shiftwidth = 2;
     ignorecase = true;
+    smartcase = true;
+    signcolumn = "yes";
+    scrolloff = 8;
+    updatetime = 250;
     conceallevel = 2;
   };
   globals.mapleader = " ";

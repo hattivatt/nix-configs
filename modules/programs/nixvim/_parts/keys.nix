@@ -3,109 +3,32 @@
     # Gitsigns
     {
       mode = "n";
-      key = "<leader>hs";
-      action = "<cmd>Gitsigns stage_hunk<cr>";
-      options.desc = "Stage hunk";
-    }
-    {
-      mode = "n";
-      key = "<leader>hr";
-      action = "<cmd>Gitsigns reset_hunk<cr>";
-      options.desc = "Reset hunk";
-    }
-    {
-      mode = "n";
-      key = "<leader>hS";
-      action = "<cmd>Gitsigns reset_buffer<cr>";
-      options.desc = "Stage buffer";
-    }
-    {
-      mode = "n";
-      key = "<leader>hu";
-      action = "<cmd>Gitsigns undo_stage_hunk<cr>";
-      options.desc = "Undo stage hunk";
-    }
-    {
-      mode = "n";
-      key = "<leader>hR";
-      action = "<cmd>Gitsigns reset_buffer<cr>";
-      options.desc = "Reset buffer";
-    }
-    {
-      mode = "n";
-      key = "<leader>hp";
-      action = "<cmd>Gitsigns preview_hunk<cr>";
-      options.desc = "Preview hunk";
-    }
-    {
-      mode = "n";
       key = "<leader>tb";
       action = "<cmd>Gitsigns toggle_current_line_blame<cr>";
       options.desc = "Toggle git blame in line";
     }
+    # Flash
     {
-      mode = "n";
-      key = "<leader>hd";
-      action = "<cmd>Gitsigns diffthis<cr>";
-      options.desc = "Show diff";
-    }
-    {
-      mode = "n";
-      key = "<leader>td";
-      action = "<cmd>Gitsigns toggle_deleted<cr>";
-      options.desc = "Toggle deleted";
-    }
-    # Fugitive
-    {
-      mode = "n";
-      key = "<leader>gs";
-      action = "<cmd>Git status<cr>";
-      options.desc = "git status";
-    }
-    {
-      mode = "n";
-      key = "<leader>gpl";
-      action = "<cmd>Git pull<cr>";
-      options.desc = "git pull";
-    }
-    {
-      mode = "n";
-      key = "<leader>ga";
-      action = "<cmd>Git add .<cr>";
-      options.desc = "git add";
-    }
-    {
-      mode = "n";
-      key = "<leader>gc";
-      action = "<cmd>Git commit<cr>";
-      options.desc = "git commit";
-    }
-    {
-      mode = "n";
-      key = "<leader>gph";
-      action = "<cmd>Git push<cr>";
-      options.desc = "git push";
-    }
-    {
-      mode = "n";
-      key = "<leader>gg";
-      action = "<cmd>Git<cr>";
-      options.desc = "Fugitive interactive";
-    }
-    #Hop
-    {
-      mode = "";
+      mode = [
+        "n"
+        "x"
+        "o"
+      ];
       key = "f";
-      action = "<cmd>HopChar1AC<cr>";
-      options.desc = "Hop after cursor";
+      action.__raw = ''function() require("flash").jump() end'';
+      options.desc = "Flash jump";
     }
     {
-      mode = "";
+      mode = [
+        "n"
+        "x"
+        "o"
+      ];
       key = "F";
-      action = "<cmd>HopChar1BC<cr>";
-      options.desc = "Hop before cursor";
+      action.__raw = ''function() require("flash").treesitter() end'';
+      options.desc = "Flash treesitter";
     }
-    #Lsp
+    # Lsp
     {
       mode = "n";
       key = "K";
@@ -119,7 +42,10 @@
       options.desc = "Show LSP info";
     }
     {
-      mode = [ "n" "v"];
+      mode = [
+        "n"
+        "v"
+      ];
       key = "<leader>ca";
       action = "<cmd>lua vim.lsp.buf.code_action()<cr>";
       options.desc = "Show LSP info";
