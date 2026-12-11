@@ -1,6 +1,11 @@
 {
   flake.modules.homeManager.work =
-    { config, pkgs, ... }:
+    {
+      config,
+      pkgs,
+      inputs,
+      ...
+    }:
     {
       sops = {
         secrets."vcs/work_include" = { };
@@ -9,6 +14,7 @@
         secrets.tp_user = { };
         secrets.tp_proxy = { };
         secrets.vault_addr = { };
+        secrets.jira_api_token = { };
 
         templates.nushell-aliases = {
           content = ''
@@ -28,6 +34,9 @@
         kubectl
         tenv
         vault-bin
+        (local.jira-cli.override {
+          tokenFile = config.sops.secrets.jira_api_token.path;
+        })
       ];
       home.shellAliases = {
         vlog = "vault login -method=oidc role='default_user'";
@@ -63,8 +72,7 @@
           config.lib.file.mkOutOfStoreSymlink config.sops.secrets.lazyjira_auth.path;
       };
       imports = [
-        ./_parts/openfortivpn.nix
-        ./_parts/extraFiles.nix
+        inputs.self.modules.homeManager.openfortivpn
       ];
     };
 }

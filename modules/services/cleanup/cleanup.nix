@@ -1,22 +1,24 @@
 {
-  flake.modules.homeManager.cleanup =
-    { pkgs, ... }:
+  flake.modules.nixos.cleanup =
+    { pkgs, config, ... }:
     {
-      home.packages = with pkgs; [
-        trash-cli
-        local.downloads_clear
-      ];
+      hjem.users.${config.my.user} = {
+        packages = with pkgs; [
+          trash-cli
+          local.downloads_clear
+        ];
+      };
       systemd.user.services = {
         downloads-clear = {
-          Unit.Description = "Daily downloads cleanup";
-          Service = {
+          description = "Daily downloads cleanup";
+          serviceConfig = {
             Type = "oneshot";
             ExecStart = "${pkgs.local.downloads_clear}/bin/downloads_clear";
           };
         };
         trash-empty = {
-          Unit.Description = "Daily trash bin cleanup";
-          Service = {
+          description = "Daily trash bin cleanup";
+          serviceConfig = {
             Type = "oneshot";
             ExecStart = "${pkgs.trash-cli}/bin/trash-empty";
           };
@@ -24,26 +26,22 @@
       };
       systemd.user.timers = {
         downloads-clear = {
-          Unit = {
-            Description = "Run cleanup downloads every day";
-          };
-          Timer = {
+          description = "Run cleanup downloads every day";
+          timerConfig = {
             OnCalendar = "daily";
             Persistent = true;
             RandomizeDelaySec = "15m";
           };
-          Install.WantedBy = [ "timers.target" ];
+          wantedBy = [ "timers.target" ];
         };
         trash-empty = {
-          Unit = {
-            Description = "Run cleanup trash every day";
-          };
-          Timer = {
+          description = "Run cleanup trash every day";
+          timerConfig = {
             OnCalendar = "daily";
             Persistent = true;
             RandomizeDelaySec = "15m";
           };
-          Install.WantedBy = [ "timers.target" ];
+          wantedBy = [ "timers.target" ];
         };
       };
     };

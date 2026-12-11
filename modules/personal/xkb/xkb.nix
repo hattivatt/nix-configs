@@ -1,8 +1,7 @@
 {
-  flake.modules.homeManager.xkb = {
-    xdg.configFile."xkb/symbols" = {
-      source = ./layouts;
-      recursive = true;
+  flake.modules.nixos.xkb =
+    { config, ... }:
+    {
+      hjem.users.${config.my.user}.xdg.config.files."xkb/symbols".source = ./layouts;
     };
-  };
 }

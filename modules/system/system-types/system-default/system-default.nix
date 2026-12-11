@@ -8,6 +8,7 @@
       [
         system-minimal
         home-manager
+        hjem
         dns
       ]
       ++ (with inputs.self.modules.generic; [

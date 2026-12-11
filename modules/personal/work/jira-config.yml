@@ -1,0 +1,2997 @@
+auth_type: bearer
+board:
+    id: 282
+    name: OPS Scrum
+    type: scrum
+epic:
+    name: customfield_10701
+    link: customfield_10700
+installation: Local
+issue:
+    fields:
+        custom:
+            - name: Prediction SP
+              key: customfield_19200
+              schema:
+                datatype: string
+            - name: Risk probability
+              key: customfield_18111
+              schema:
+                datatype: option
+            - name: vCPUs, штуки(PROD)
+              key: customfield_17021
+              schema:
+                datatype: number
+            - name: Код закрытия
+              key: customfield_23700
+              schema:
+                datatype: option
+            - name: Операция
+              key: customfield_22610
+              schema:
+                datatype: option
+            - name: Size DA
+              key: customfield_20310
+              schema:
+                datatype: number
+            - name: Выберите, что нужно
+              key: customfield_21400
+              schema:
+                datatype: array
+                items: option
+            - name: Тип диска(PROD)
+              key: customfield_17384
+              schema:
+                datatype: option
+            - name: vCPUs, штуки(Иное)
+              key: customfield_17020
+              schema:
+                datatype: number
+            - name: Причина инцидента
+              key: customfield_23701
+              schema:
+                datatype: option
+            - name: Тип диска(PREPROD)
+              key: customfield_17383
+              schema:
+                datatype: option
+            - name: Тип диска(STAGE)
+              key: customfield_17382
+              schema:
+                datatype: option
+            - name: RAM, Gb(PREPROD)
+              key: customfield_17025
+              schema:
+                datatype: number
+            - name: Количество нод(PROD)
+              key: customfield_17388
+              schema:
+                datatype: number
+            - name: RAM, Gb(PROD)
+              key: customfield_17024
+              schema:
+                datatype: number
+            - name: Количество нод(PREPROD)
+              key: customfield_17387
+              schema:
+                datatype: number
+            - name: RAM, Gb(Иное)
+              key: customfield_17023
+              schema:
+                datatype: number
+            - name: Количество нод(STAGE)
+              key: customfield_17386
+              schema:
+                datatype: number
+            - name: Risk consequence
+              key: customfield_18110
+              schema:
+                datatype: option
+            - name: vCPUs, штуки(PREPROD)
+              key: customfield_17022
+              schema:
+                datatype: number
+            - name: Тип диска(Иное)
+              key: customfield_17385
+              schema:
+                datatype: option
+            - name: Дополнительно
+              key: customfield_17029
+              schema:
+                datatype: string
+            - name: Размер диска, Gb(Иное)
+              key: customfield_17028
+              schema:
+                datatype: number
+            - name: Размер диска, Gb(PROD)
+              key: customfield_17027
+              schema:
+                datatype: number
+            - name: Размер диска, Gb(PREPROD)
+              key: customfield_17026
+              schema:
+                datatype: number
+            - name: Количество нод(Иное)
+              key: customfield_17389
+              schema:
+                datatype: number
+            - name: Parent Link
+              key: customfield_12800
+              schema:
+                datatype: any
+            - name: ADR на вывод
+              key: customfield_22609
+              schema:
+                datatype: string
+            - name: Size DE
+              key: customfield_20309
+              schema:
+                datatype: number
+            - name: Причина вывода
+              key: customfield_22608
+              schema:
+                datatype: option
+            - name: Окружения
+              key: customfield_22607
+              schema:
+                datatype: array
+                items: option
+            - name: Size Backend
+              key: customfield_20307
+              schema:
+                datatype: number
+            - name: Имя ресурса / сервиса
+              key: customfield_22606
+              schema:
+                datatype: string
+            - name: Size QA Backend
+              key: customfield_20308
+              schema:
+                datatype: number
+            - name: Тип объекта
+              key: customfield_22605
+              schema:
+                datatype: option
+            - name: Size QA Web
+              key: customfield_20305
+              schema:
+                datatype: number
+            - name: Сущность
+              key: customfield_22604
+              schema:
+                datatype: option
+            - name: Size QA Mobile
+              key: customfield_20306
+              schema:
+                datatype: number
+            - name: Администратор
+              key: customfield_22603
+              schema:
+                datatype: user
+            - name: Size Android
+              key: customfield_20303
+              schema:
+                datatype: number
+            - name: Причина возврата
+              key: customfield_22602
+              schema:
+                datatype: string
+            - name: Size iOS
+              key: customfield_20304
+              schema:
+                datatype: number
+            - name: Ссылка на карточку
+              key: customfield_22601
+              schema:
+                datatype: string
+            - name: Size PA
+              key: customfield_20301
+              schema:
+                datatype: number
+            - name: Парковка и логистика
+              key: customfield_22600
+              schema:
+                datatype: string
+            - name: Size Design
+              key: customfield_20302
+              schema:
+                datatype: number
+            - name: Тип инстанса(Stage)
+              key: customfield_17010
+              schema:
+                datatype: option
+            - name: MultiAZ(Иное)
+              key: customfield_17373
+              schema:
+                datatype: option
+            - name: Внешний ID
+              key: customfield_18101
+              schema:
+                datatype: string
+            - name: MultiAZ(PROD)
+              key: customfield_17372
+              schema:
+                datatype: option
+            - name: Size SA
+              key: customfield_20300
+              schema:
+                datatype: number
+            - name: Источник
+              key: customfield_18102
+              schema:
+                datatype: option
+            - name: MultiAZ(PREPROD)
+              key: customfield_17371
+              schema:
+                datatype: option
+            - name: Комментарии ДЗО
+              key: customfield_18103
+              schema:
+                datatype: string
+            - name: Тип бакета(STAGE)
+              key: customfield_17370
+              schema:
+                datatype: option
+            - name: Окружение PREPROD
+              key: customfield_17014
+              schema:
+                datatype: string
+            - name: Важная информация(S3)
+              key: customfield_17377
+              schema:
+                datatype: string
+            - name: Размер диска, Gb(STAGE)
+              key: customfield_17013
+              schema:
+                datatype: number
+            - name: Тип бакета(Иное)
+              key: customfield_17376
+              schema:
+                datatype: option
+            - name: RAM, Gb(STAGE)
+              key: customfield_17012
+              schema:
+                datatype: number
+            - name: Тип бакета(PROD)
+              key: customfield_17375
+              schema:
+                datatype: option
+            - name: vCPUs, штуки(STAGE)
+              key: customfield_17011
+              schema:
+                datatype: number
+            - name: Тип бакета(PREPROD)
+              key: customfield_17374
+              schema:
+                datatype: option
+            - name: Task mode
+              key: customfield_18108
+              schema:
+                datatype: option
+            - name: Тип инстанса(PROD)
+              key: customfield_17018
+              schema:
+                datatype: option
+            - name: Task progress
+              key: customfield_18109
+              schema:
+                datatype: number
+            - name: Тип инстанса(PREPROD)
+              key: customfield_17017
+              schema:
+                datatype: option
+            - name: Иное окружение
+              key: customfield_17016
+              schema:
+                datatype: string
+            - name: Окружение PROD
+              key: customfield_17015
+              schema:
+                datatype: string
+            - name: Объект исследования
+              key: customfield_18104
+              schema:
+                datatype: string
+            - name: Program Increment
+              key: customfield_18105
+              schema:
+                datatype: string
+            - name: Baseline start date
+              key: customfield_18106
+              schema:
+                datatype: date
+            - name: Baseline end date
+              key: customfield_18107
+              schema:
+                datatype: date
+            - name: Тип инстанса(Иное)
+              key: customfield_17019
+              schema:
+                datatype: option
+            - name: Rank
+              key: customfield_11700
+              schema:
+                datatype: any
+            - name: Global Rank
+              key: customfield_11701
+              schema:
+                datatype: any
+            - name: Тип активности
+              key: customfield_21502
+              schema:
+                datatype: option
+            - name: ФИО нового руководителя проекта
+              key: customfield_21501
+              schema:
+                datatype: user
+            - name: Аудитория
+              key: customfield_21500
+              schema:
+                datatype: array
+                items: option
+            - name: Требуется переход в WARM?
+              key: customfield_23601
+              schema:
+                datatype: option
+            - name: Стоимость
+              key: customfield_19300
+              schema:
+                datatype: number
+            - name: Через сколько дней перевести объекты в WARM?
+              key: customfield_23602
+              schema:
+                datatype: number
+            - name: Требуется переход в COLD?
+              key: customfield_23603
+              schema:
+                datatype: option
+            - name: Желаемый масштаб
+              key: customfield_14093
+              schema:
+                datatype: option
+            - name: Через сколько дней перевести объекты в COLD?
+              key: customfield_23604
+              schema:
+                datatype: number
+            - name: Важная информация(DCS)
+              key: customfield_17003
+              schema:
+                datatype: string
+            - name: Количество партиций(PREPROD)
+              key: customfield_17366
+              schema:
+                datatype: string
+            - name: Требуется переход неактуальных версий в WARM?
+              key: customfield_23605
+              schema:
+                datatype: option
+            - name: ML Team
+              key: customfield_17002
+              schema:
+                datatype: option
+            - name: Где будет использоваться
+              key: customfield_14099
+              schema:
+                datatype: string
+            - name: Количество партиций(STAGE)
+              key: customfield_17365
+              schema:
+                datatype: string
+            - name: Через сколько дней перевести неактуальные версии объектов в WARM?
+              key: customfield_23606
+              schema:
+                datatype: number
+            - name: Актуализировать оценку
+              key: customfield_17001
+              schema:
+                datatype: string
+            - name: Важная информация(DMS)
+              key: customfield_17364
+              schema:
+                datatype: string
+            - name: Требуется переход неактуальных версий в COLD?
+              key: customfield_23607
+              schema:
+                datatype: option
+            - name: Через сколько дней перевести неактуальные версии объектов в COLD?
+              key: customfield_23608
+              schema:
+                datatype: number
+            - name: Тип
+              key: customfield_17007
+              schema:
+                datatype: string
+            - name: Требуется удаление неактуальных версий?
+              key: customfield_23609
+              schema:
+                datatype: option
+            - name: Имя сервиса
+              key: customfield_17006
+              schema:
+                datatype: string
+            - name: MultiAZ(STAGE)
+              key: customfield_17369
+              schema:
+                datatype: option
+            - name: Иное окружение
+              key: customfield_17005
+              schema:
+                datatype: string
+            - name: Количество партиций(Иное)
+              key: customfield_17368
+              schema:
+                datatype: string
+            - name: Окружение
+              key: customfield_17004
+              schema:
+                datatype: array
+                items: option
+            - name: Количество партиций(PROD)
+              key: customfield_17367
+              schema:
+                datatype: string
+            - name: Окружение STAGE
+              key: customfield_17009
+              schema:
+                datatype: string
+            - name: Версия
+              key: customfield_17008
+              schema:
+                datatype: option
+            - name: Дедлайн предоставления медиаплана
+              key: customfield_14090
+              schema:
+                datatype: date
+            - name: Структура запусков
+              key: customfield_22702
+              schema:
+                datatype: any
+            - name: Предпочтения по каналам
+              key: customfield_14091
+              schema:
+                datatype: string
+            - name: Участники закупки
+              key: customfield_20400
+              schema:
+                datatype: array
+                items: user
+            - name: Дни недели
+              key: customfield_22700
+              schema:
+                datatype: array
+                items: option
+            - name: Через сколько дней удалить неактуальные версии объектов?
+              key: customfield_23610
+              schema:
+                datatype: number
+            - name: Email Message-IDs
+              key: customfield_20401
+              schema:
+                datatype: string
+            - name: Требуется удаление объектов?
+              key: customfield_23611
+              schema:
+                datatype: option
+            - name: Через сколько дней удалить объекты?
+              key: customfield_23612
+              schema:
+                datatype: number
+            - name: Что ещё важно отметить
+              key: customfield_19410
+              schema:
+                datatype: string
+            - name: Важная информация(RDS)
+              key: customfield_18200
+              schema:
+                datatype: string
+            - name: Важная информация(ECS)
+              key: customfield_18201
+              schema:
+                datatype: string
+            - name: Зачем это аудитории
+              key: customfield_14081
+              schema:
+                datatype: string
+            - name: Инновационность проекта
+              key: customfield_14082
+              schema:
+                datatype: string
+            - name: Проверка паспорта сервиса
+              key: customfield_18202
+              schema:
+                datatype: string
+            - name: Период
+              key: customfield_14087
+              schema:
+                datatype: string
+            - name: Целевая аудитория
+              key: customfield_14088
+              schema:
+                datatype: string
+            - name: Влияние на пользователей
+              key: customfield_18207
+              schema:
+                datatype: array
+                items: option
+            - name: Needs manual test
+              key: customfield_18208
+              schema:
+                datatype: option
+            - name: Бюджет (если известен)
+              key: customfield_14089
+              schema:
+                datatype: string
+            - name: Проверка переменных helm
+              key: customfield_18203
+              schema:
+                datatype: string
+            - name: Категория запроса
+              key: customfield_18205
+              schema:
+                datatype: option
+            - name: Влияние от партнера
+              key: customfield_18206
+              schema:
+                datatype: option
+            - name: Deployed to
+              key: customfield_11800
+              schema:
+                datatype: option
+            - name: Последний комментарий
+              key: customfield_23500
+              schema:
+                datatype: string
+            - name: Проект в Jira
+              key: customfield_21600
+              schema:
+                datatype: array
+                items: string
+            - name: Affected versions
+              key: customfield_14072
+              schema:
+                datatype: string
+            - name: Size DA
+              key: customfield_18310
+              schema:
+                datatype: option
+            - name: Size DS
+              key: customfield_18311
+              schema:
+                datatype: option
+            - name: Дата старта и окончания активности
+              key: customfield_19400
+              schema:
+                datatype: string
+            - name: Size BA
+              key: customfield_18312
+              schema:
+                datatype: option
+            - name: Холдер проекта
+              key: customfield_19401
+              schema:
+                datatype: string
+            - name: Fixed versions
+              key: customfield_14071
+              schema:
+                datatype: string
+            - name: Лидер проекта
+              key: customfield_14077
+              schema:
+                datatype: user
+            - name: Тестировщики
+              key: customfield_17101
+              schema:
+                datatype: array
+                items: user
+            - name: Platform
+              key: customfield_14074
+              schema:
+                datatype: option
+            - name: Что требуется от артиста
+              key: customfield_19406
+              schema:
+                datatype: string
+            - name: Чёткое описание форматов и сроков исполнения
+              key: customfield_19407
+              schema:
+                datatype: string
+            - name: Dev lead
+              key: customfield_17105
+              schema:
+                datatype: user
+            - name: Что получит артист взамен
+              key: customfield_19408
+              schema:
+                datatype: string
+            - name: Дата запуска/релиза/старта проекта
+              key: customfield_14078
+              schema:
+                datatype: datetime
+            - name: Ответственный разработчик
+              key: customfield_17104
+              schema:
+                datatype: user
+            - name: Какие дополнительные возможности вы готовы рассмотреть для артиста
+              key: customfield_19409
+              schema:
+                datatype: string
+            - name: Зачем Сберзвук делает это
+              key: customfield_14079
+              schema:
+                datatype: string
+            - name: Наличие влияния
+              key: customfield_17103
+              schema:
+                datatype: option
+            - name: Size Web
+              key: customfield_18313
+              schema:
+                datatype: option
+            - name: На какие конкретные метрики Звука повлияет проект?
+              key: customfield_19402
+              schema:
+                datatype: string
+            - name: Size QA Web
+              key: customfield_18314
+              schema:
+                datatype: option
+            - name: Как будет отслеживаться результат?
+              key: customfield_19403
+              schema:
+                datatype: string
+            - name: Какая категория артистов нужна?
+              key: customfield_19404
+              schema:
+                datatype: string
+            - name: Причина
+              key: customfield_17108
+              schema:
+                datatype: string
+            - name: Критерии выбора артиста
+              key: customfield_19405
+              schema:
+                datatype: string
+            - name: Согласование
+              key: customfield_17107
+              schema:
+                datatype: array
+                items: option
+            - name: Epic Status
+              key: customfield_10702
+              schema:
+                datatype: option
+            - name: Epic Colour
+              key: customfield_10703
+              schema:
+                datatype: string
+            - name: Создать задачу на дизайн (DCH)
+              key: customfield_20501
+              schema:
+                datatype: option
+            - name: Инициатор закупки
+              key: customfield_20500
+              schema:
+                datatype: user
+            - name: Size SA
+              key: customfield_18300
+              schema:
+                datatype: option
+            - name: Size PA
+              key: customfield_18301
+              schema:
+                datatype: option
+            - name: Причина отмены
+              key: customfield_16001
+              schema:
+                datatype: string
+            - name: Size QA Mobile
+              key: customfield_18306
+              schema:
+                datatype: option
+            - name: Size Backend
+              key: customfield_18307
+              schema:
+                datatype: option
+            - name: Size QA Backend
+              key: customfield_18308
+              schema:
+                datatype: option
+            - name: Size DE
+              key: customfield_18309
+              schema:
+                datatype: option
+            - name: Size Design
+              key: customfield_18302
+              schema:
+                datatype: option
+            - name: Size Android
+              key: customfield_18303
+              schema:
+                datatype: option
+            - name: Size iOS
+              key: customfield_18304
+              schema:
+                datatype: option
+            - name: Дата начала работы
+              key: customfield_21703
+              schema:
+                datatype: date
+            - name: Ссылка на документ в 1С
+              key: customfield_21702
+              schema:
+                datatype: string
+            - name: Получена информация
+              key: customfield_21701
+              schema:
+                datatype: string
+            - name: Результат/подтверждение
+              key: customfield_21700
+              schema:
+                datatype: string
+            - name: MM Thread ID
+              key: customfield_23400
+              schema:
+                datatype: string
+            - name: "911"
+              key: customfield_14171
+              schema:
+                datatype: string
+            - name: Продюсер
+              key: customfield_19500
+              schema:
+                datatype: user
+            - name: RTB / Аргументы
+              key: customfield_16112
+              schema:
+                datatype: string
+            - name: Решение/Обходной путь
+              key: customfield_17322
+              schema:
+                datatype: string
+            - name: Дополнительная полезная информация
+              key: customfield_16111
+              schema:
+                datatype: string
+            - name: Ссылка на INC
+              key: customfield_17200
+              schema:
+                datatype: array
+                items: issuelinks
+            - name: Технические требования для изображения
+              key: customfield_16116
+              schema:
+                datatype: string
+            - name: Технические требования для текста
+              key: customfield_16115
+              schema:
+                datatype: string
+            - name: Дополнительный материал/ референсы
+              key: customfield_16114
+              schema:
+                datatype: string
+            - name: С кем дополнительно нужно согласовывать результат
+              key: customfield_16113
+              schema:
+                datatype: string
+            - name: test_probe_only_dchk
+              key: customfield_20600
+              schema:
+                datatype: option
+            - name: Платформа
+              key: customfield_14161
+              schema:
+                datatype: option
+            - name: Способ разметки
+              key: customfield_18400
+              schema:
+                datatype: option
+            - name: Checklist
+              key: customfield_16101
+              schema:
+                datatype: array
+                items: checklist-item
+            - name: Адрес получателя
+              key: customfield_15011
+              schema:
+                datatype: string
+            - name: Клиент
+              key: customfield_16100
+              schema:
+                datatype: array
+                items: string
+            - name: Телефон получателя
+              key: customfield_15012
+              schema:
+                datatype: string
+            - name: Формат
+              key: customfield_16220
+              schema:
+                datatype: string
+            - name: ФИО получателя
+              key: customfield_15010
+              schema:
+                datatype: string
+            - name: Возврат
+              key: customfield_15015
+              schema:
+                datatype: option
+            - name: Цель задачи
+              key: customfield_16105
+              schema:
+                datatype: string
+            - name: Бизнес-направление
+              key: customfield_18405
+              schema:
+                datatype: array
+                items: option
+            - name: Дополнительная информация
+              key: customfield_15016
+              schema:
+                datatype: string
+            - name: Проблематика
+              key: customfield_16104
+              schema:
+                datatype: string
+            - name: Категория разметки
+              key: customfield_18406
+              schema:
+                datatype: array
+                items: option
+            - name: Описание задачи или проекта
+              key: customfield_16103
+              schema:
+                datatype: string
+            - name: Телефон инициатора
+              key: customfield_15013
+              schema:
+                datatype: string
+            - name: Причина появления бага
+              key: customfield_16102
+              schema:
+                datatype: option
+            - name: Тип отправления
+              key: customfield_15014
+              schema:
+                datatype: option
+            - name: Объём данных
+              key: customfield_18401
+              schema:
+                datatype: number
+            - name: Целевая аудитория
+              key: customfield_16108
+              schema:
+                datatype: string
+            - name: Технические требования.
+              key: customfield_16107
+              schema:
+                datatype: string
+            - name: Желаемая дата завершения
+              key: customfield_18403
+              schema:
+                datatype: date
+            - name: Описание формата
+              key: customfield_16106
+              schema:
+                datatype: string
+            - name: Финальный дедлайн
+              key: customfield_18404
+              schema:
+                datatype: date
+            - name: Размер кэша, Gb (Иное)
+              key: customfield_17309
+              schema:
+                datatype: string
+            - name: Информация
+              key: customfield_21800
+              schema:
+                datatype: string
+            - name: Продуктовые согласующие — группа 2
+              key: customfield_23300
+              schema:
+                datatype: array
+                items: user
+            - name: Time spent (week)
+              key: customfield_21001
+              schema:
+                datatype: number
+            - name: Estimation (week)
+              key: customfield_21000
+              schema:
+                datatype: number
+            - name: Время окончания инцидента
+              key: customfield_13984
+              schema:
+                datatype: datetime
+            - name: Customer Request Type
+              key: customfield_11200
+              schema:
+                datatype: sd-customerrequesttype
+            - name: Направление дизайна
+              key: customfield_14711
+              schema:
+                datatype: option
+            - name: Affected Class
+              key: customfield_13862
+              schema:
+                datatype: array
+                items: string
+            - name: Воспроизводится на продакшене
+              key: customfield_14712
+              schema:
+                datatype: option
+            - name: Приоритет инцидента
+              key: customfield_13744
+              schema:
+                datatype: option
+            - name: География
+              key: customfield_14710
+              schema:
+                datatype: string
+            - name: Проблема
+              key: customfield_14704
+              schema:
+                datatype: string
+            - name: DEV SP
+              key: customfield_10105
+              schema:
+                datatype: number
+            - name: Что будет если не сделать
+              key: customfield_14705
+              schema:
+                datatype: string
+            - name: Business Value
+              key: customfield_10106
+              schema:
+                datatype: number
+            - name: Тип обращения
+              key: customfield_14703
+              schema:
+                datatype: option
+            - name: Желаемый срок реализации
+              key: customfield_14709
+              schema:
+                datatype: date
+            - name: ЦА
+              key: customfield_14706
+              schema:
+                datatype: string
+            - name: ai-sync-task-type
+              key: customfield_22200
+              schema:
+                datatype: option
+            - name: Approvals
+              key: customfield_12400
+              schema:
+                datatype: sd-approvals
+            - name: Severity
+              key: customfield_13731
+              schema:
+                datatype: option
+            - name: Available in build
+              key: customfield_13730
+              schema:
+                datatype: array
+                items: string
+            - name: Key Date
+              key: customfield_13975
+              schema:
+                datatype: date
+            - name: Flagged
+              key: customfield_10102
+              schema:
+                datatype: array
+                items: option
+            - name: Found in builds
+              key: customfield_13732
+              schema:
+                datatype: array
+                items: string
+            - name: Epic/Theme
+              key: customfield_10103
+              schema:
+                datatype: array
+                items: string
+            - name: Time to resolution
+              key: customfield_11304
+              schema:
+                datatype: sd-servicelevelagreement
+            - name: Target end
+              key: customfield_13726
+              schema:
+                datatype: date
+            - name: Time to first response
+              key: customfield_11305
+              schema:
+                datatype: sd-servicelevelagreement
+            - name: Change start date
+              key: customfield_13605
+              schema:
+                datatype: datetime
+            - name: Target start
+              key: customfield_13725
+              schema:
+                datatype: date
+            - name: Time waiting for support
+              key: customfield_11306
+              schema:
+                datatype: sd-servicelevelagreement
+            - name: Frequency
+              key: customfield_13728
+              schema:
+                datatype: option
+            - name: Acceptance criterion
+              key: customfield_13729
+              schema:
+                datatype: string
+            - name: Стрим
+              key: customfield_21100
+              schema:
+                datatype: array
+                items: option
+            - name: Ссылка на исходники
+              key: customfield_20010
+              schema:
+                datatype: string
+            - name: Информация для оповещения коллег
+              key: customfield_13960
+              schema:
+                datatype: string
+            - name: Checklist Completed
+              key: customfield_13720
+              schema:
+                datatype: string
+            - name: Estimation Dev
+              key: customfield_13961
+              schema:
+                datatype: number
+            - name: Checklist Text
+              key: customfield_13722
+              schema:
+                datatype: string
+            - name: Checklist Content YAML
+              key: customfield_13721
+              schema:
+                datatype: string
+            - name: Затрагиваемые сервисы
+              key: customfield_14803
+              schema:
+                datatype: string
+            - name: Отправлены уведомления о восстановлении
+              key: customfield_13955
+              schema:
+                datatype: option
+            - name: Влияние
+              key: customfield_14804
+              schema:
+                datatype: string
+            - name: Отправлены уведомления о инциденте
+              key: customfield_13954
+              schema:
+                datatype: option
+            - name: Complete date
+              key: customfield_13957
+              schema:
+                datatype: date
+            - name: Начало работ
+              key: customfield_14801
+              schema:
+                datatype: datetime
+            - name: Окончание работ
+              key: customfield_14802
+              schema:
+                datatype: datetime
+            - name: CheckList
+              key: customfield_14807
+              schema:
+                datatype: array
+                items: checklist-item
+            - name: Информация для оповещения партнеров о восстановлении
+              key: customfield_13959
+              schema:
+                datatype: string
+            - name: Tester
+              key: customfield_13716
+              schema:
+                datatype: user
+            - name: Заявка в звук
+              key: customfield_14808
+              schema:
+                datatype: string
+            - name: Информация для оповещения партнеров о начале инцидента
+              key: customfield_13958
+              schema:
+                datatype: string
+            - name: Необходимость уведомления партнеров
+              key: customfield_14805
+              schema:
+                datatype: option
+            - name: Parent Link OLD
+              key: customfield_14806
+              schema:
+                datatype: any
+            - name: Production Status
+              key: customfield_13718
+              schema:
+                datatype: option
+            - name: Креатив
+              key: customfield_20008
+              schema:
+                datatype: array
+                items: option
+            - name: Источники
+              key: customfield_20009
+              schema:
+                datatype: array
+                items: option
+            - name: Креатив
+              key: customfield_20006
+              schema:
+                datatype: option
+            - name: Тип кампании
+              key: customfield_20007
+              schema:
+                datatype: option
+            - name: Дополнительные материалы
+              key: customfield_20004
+              schema:
+                datatype: string
+            - name: Дата окончания мероприятия
+              key: customfield_22423
+              schema:
+                datatype: date
+            - name: Дизайнер
+              key: customfield_20002
+              schema:
+                datatype: user
+            - name: OKR key
+              key: customfield_20003
+              schema:
+                datatype: array
+                items: string
+            - name: Дата начала мероприятия
+              key: customfield_22422
+              schema:
+                datatype: date
+            - name: Окончание демонтажа / закрытие дверей
+              key: customfield_22421
+              schema:
+                datatype: string
+            - name: Инициатор
+              key: customfield_22300
+              schema:
+                datatype: user
+            - name: Окончание мероприятия
+              key: customfield_22420
+              schema:
+                datatype: string
+            - name: Rank (Obsolete)
+              key: customfield_10200
+              schema:
+                datatype: any
+            - name: Resource
+              key: customfield_14800
+              schema:
+                datatype: option
+            - name: Utja Warning
+              key: customfield_13702
+              schema:
+                datatype: string
+            - name: Request participants
+              key: customfield_13704
+              schema:
+                datatype: array
+                items: user
+            - name: Start date
+              key: customfield_13703
+              schema:
+                datatype: date
+            - name: Оценка Web
+              key: customfield_13948
+              schema:
+                datatype: number
+            - name: Story point estimate
+              key: customfield_13705
+              schema:
+                datatype: number
+            - name: Начало мероприятия
+              key: customfield_22419
+              schema:
+                datatype: string
+            - name: Время готовности площадки
+              key: customfield_22418
+              schema:
+                datatype: string
+            - name: Владелец
+              key: customfield_20118
+              schema:
+                datatype: user
+            - name: Начало монтажа
+              key: customfield_22417
+              schema:
+                datatype: string
+            - name: Открытие дверей (старт подготовки)
+              key: customfield_22416
+              schema:
+                datatype: string
+            - name: Создать сервисную УЗ
+              key: customfield_20116
+              schema:
+                datatype: option
+            - name: Сложный монтаж
+              key: customfield_22415
+              schema:
+                datatype: option
+            - name: Бакет
+              key: customfield_20117
+              schema:
+                datatype: string
+            - name: Количество артистов / спикеров / ведущих
+              key: customfield_22414
+              schema:
+                datatype: number
+            - name: Затронутые АС
+              key: customfield_20114
+              schema:
+                datatype: string
+            - name: Количество гостей
+              key: customfield_22413
+              schema:
+                datatype: number
+            - name: Estimation (next week)
+              key: customfield_21203
+              schema:
+                datatype: number
+            - name: Цели проекта
+              key: customfield_20115
+              schema:
+                datatype: string
+            - name: Дата проведения
+              key: customfield_22412
+              schema:
+                datatype: date
+            - name: Risks & Blockers
+              key: customfield_21202
+              schema:
+                datatype: string
+            - name: Организационная структура
+              key: customfield_20112
+              schema:
+                datatype: string
+            - name: Формат мероприятия
+              key: customfield_22411
+              schema:
+                datatype: option
+            - name: Комментарий к метрикам
+              key: customfield_21201
+              schema:
+                datatype: string
+            - name: Сервис/АС, в котором произошел инцидент
+              key: customfield_20113
+              schema:
+                datatype: string
+            - name: Контакты лида проекта
+              key: customfield_22410
+              schema:
+                datatype: string
+            - name: Список сущностей
+              key: customfield_23900
+              schema:
+                datatype: string
+            - name: Метрика
+              key: customfield_21200
+              schema:
+                datatype: array
+                items: option
+            - name: Тип ошибки разметки
+              key: customfield_23901
+              schema:
+                datatype: option
+            - name: Время RCA
+              key: customfield_20111
+              schema:
+                datatype: datetime
+            - name: Return Count
+              key: customfield_19000
+              schema:
+                datatype: number
+            - name: Total hours spent
+              key: customfield_13700
+              schema:
+                datatype: number
+            - name: MobTeam
+              key: customfield_14902
+              schema:
+                datatype: option
+            - name: SLA
+              key: customfield_14901
+              schema:
+                datatype: date
+            - name: 'Дата сдачи финальных материалов '
+              key: customfield_13939
+              schema:
+                datatype: date
+            - name: Лид проекта
+              key: customfield_22409
+              schema:
+                datatype: user
+            - name: Владелец сервиса
+              key: customfield_20109
+              schema:
+                datatype: user
+            - name: Организация
+              key: customfield_22408
+              schema:
+                datatype: string
+            - name: Дата первой отправки
+              key: customfield_22407
+              schema:
+                datatype: date
+            - name: Согласование КБ
+              key: customfield_20107
+              schema:
+                datatype: array
+                items: option
+            - name: Количество коммуникаций в канале
+              key: customfield_22406
+              schema:
+                datatype: number
+            - name: Согласование владельца сервиса
+              key: customfield_20108
+              schema:
+                datatype: array
+                items: option
+            - name: Регулярность
+              key: customfield_22405
+              schema:
+                datatype: option
+            - name: Объект доступа
+              key: customfield_20105
+              schema:
+                datatype: string
+            - name: Согласование директора по эксплуатации
+              key: customfield_20106
+              schema:
+                datatype: array
+                items: option
+            - name: Время старта инцидента
+              key: customfield_22403
+              schema:
+                datatype: datetime
+            - name: Заказчик
+              key: customfield_20103
+              schema:
+                datatype: option
+            - name: Время устранения
+              key: customfield_22402
+              schema:
+                datatype: datetime
+            - name: Тип операции
+              key: customfield_20104
+              schema:
+                datatype: option
+            - name: Услуга
+              key: customfield_22401
+              schema:
+                datatype: option
+            - name: Копирайтер
+              key: customfield_20101
+              schema:
+                datatype: user
+            - name: Объект исследования1
+              key: customfield_18023
+              schema:
+                datatype: string
+            - name: Приоритет b2b инцидента
+              key: customfield_22400
+              schema:
+                datatype: option
+            - name: Issue_score
+              key: customfield_20102
+              schema:
+                datatype: number
+            - name: Дата перехода в Waiting for testing
+              key: customfield_18026
+              schema:
+                datatype: datetime
+            - name: Креатор
+              key: customfield_20100
+              schema:
+                datatype: user
+            - name: Время для закрытия после принятия решения
+              key: customfield_18020
+              schema:
+                datatype: sd-servicelevelagreement
+            - name: Время для утверждения обычного изменения
+              key: customfield_18021
+              schema:
+                datatype: sd-servicelevelagreement
+            - name: Мероприятия по устранению  отклонений
+              key: customfield_18022
+              schema:
+                datatype: string
+            - name: Stage location
+              key: customfield_12600
+              schema:
+                datatype: option
+            - name: Оценка SA
+              key: customfield_13926
+              schema:
+                datatype: number
+            - name: Due Date
+              key: customfield_13925
+              schema:
+                datatype: date
+            - name: Оценка Mobile
+              key: customfield_13928
+              schema:
+                datatype: number
+            - name: Оценка Backend
+              key: customfield_13927
+              schema:
+                datatype: number
+            - name: Приоритет цифровой
+              key: customfield_13929
+              schema:
+                datatype: number
+            - name: Аналитический вывод
+              key: customfield_21302
+              schema:
+                datatype: string
+            - name: DataOps help message
+              key: customfield_17043
+              schema:
+                datatype: string
+            - name: Гипотеза
+              key: customfield_21301
+              schema:
+                datatype: string
+            - name: Причина для "На рассмотрении"
+              key: customfield_18012
+              schema:
+                datatype: option
+            - name: Вид теста
+              key: customfield_21300
+              schema:
+                datatype: option
+            - name: Правила заполнения задачи
+              key: customfield_17042
+              schema:
+                datatype: string
+            - name: Причина для изучения
+              key: customfield_18013
+              schema:
+                datatype: option
+            - name: Статья
+              key: customfield_17041
+              schema:
+                datatype: option
+            - name: Основная причина
+              key: customfield_18014
+              schema:
+                datatype: string
+            - name: Центр финансовой ответственности (ЦФО)
+              key: customfield_17040
+              schema:
+                datatype: option
+            - name: Обходной путь
+              key: customfield_18015
+              schema:
+                datatype: string
+            - name: Операционная классификация
+              key: customfield_18010
+              schema:
+                datatype: option-with-child
+            - name: Источник1
+              key: customfield_18011
+              schema:
+                datatype: option
+            - name: Переход в Waiting for testing
+              key: customfield_19100
+              schema:
+                datatype: string
+            - name: Сменить менеджеров
+              key: customfield_18016
+              schema:
+                datatype: array
+                items: user
+            - name: CAB
+              key: customfield_18017
+              schema:
+                datatype: array
+                items: user
+            - name: Время до решения
+              key: customfield_18018
+              schema:
+                datatype: sd-servicelevelagreement
+            - name: Время до первого отклика
+              key: customfield_18019
+              schema:
+                datatype: sd-servicelevelagreement
+            - name: Комментарии к Hard commit
+              key: customfield_13913
+              schema:
+                datatype: string
+            - name: Hard commit
+              key: customfield_13912
+              schema:
+                datatype: date
+            - name: Estimation
+              key: customfield_13918
+              schema:
+                datatype: number
+            - name: Какие цели хотим достичь этой задачей
+              key: customfield_17032
+              schema:
+                datatype: string
+            - name: Согласование линейного руководителя
+              key: customfield_20200
+              schema:
+                datatype: array
+                items: option
+            - name: Grooming_Checklist
+              key: customfield_18001
+              schema:
+                datatype: array
+                items: checklist-item
+            - name: OC и версия(PREPROD)
+              key: customfield_17395
+              schema:
+                datatype: string
+            - name: Линейный руководитель
+              key: customfield_20201
+              schema:
+                datatype: user
+            - name: С кем финально будут согласованы результаты задачи
+              key: customfield_17031
+              schema:
+                datatype: user
+            - name: OC и версия(STAGE)
+              key: customfield_17394
+              schema:
+                datatype: string
+            - name: Заверители
+              key: customfield_18002
+              schema:
+                datatype: array
+                items: user
+            - name: Влияние
+              key: customfield_18003
+              schema:
+                datatype: option
+            - name: Имя ВМ(Иное)
+              key: customfield_17393
+              schema:
+                datatype: string
+            - name: Изменить тип
+              key: customfield_18004
+              schema:
+                datatype: option
+            - name: Имя ВМ(PROD)
+              key: customfield_17392
+              schema:
+                datatype: string
+            - name: Требуется ли согласование с юристами
+              key: customfield_17036
+              schema:
+                datatype: option
+            - name: Зарезервированные ресурсы(PREPROD)
+              key: customfield_17399
+              schema:
+                datatype: option
+            - name: Было ли что-то похожее
+              key: customfield_17035
+              schema:
+                datatype: string
+            - name: Зарезервированные ресурсы(STAGE)
+              key: customfield_17398
+              schema:
+                datatype: option
+            - name: Технические требования
+              key: customfield_17034
+              schema:
+                datatype: string
+            - name: OC и версия(Иное)
+              key: customfield_17397
+              schema:
+                datatype: string
+            - name: Критерии успеха
+              key: customfield_17033
+              schema:
+                datatype: string
+            - name: OC и версия(PROD)
+              key: customfield_17396
+              schema:
+                datatype: string
+            - name: Обогащено мониторингом
+              key: customfield_18000
+              schema:
+                datatype: option
+            - name: Классификация продукции
+              key: customfield_18009
+              schema:
+                datatype: option-with-child
+            - name: Внутренние материалы
+              key: customfield_17038
+              schema:
+                datatype: string
+            - name: Риск изменений
+              key: customfield_18005
+              schema:
+                datatype: option
+            - name: Изменить причину
+              key: customfield_18006
+              schema:
+                datatype: option
+            - name: Дата выполнения изменений
+              key: customfield_18007
+              schema:
+                datatype: datetime
+            - name: Sprint
+              key: customfield_10400
+              schema:
+                datatype: array
+                items: string
+            - name: Срочность
+              key: customfield_18008
+              schema:
+                datatype: option
+            - name: Правила автоматизации QA для нового проекта
+              key: customfield_21407
+              schema:
+                datatype: string
+            - name: Состав (сотрудники / разработчики ИИ-проекта)
+              key: customfield_22616
+              schema:
+                datatype: string
+            - name: Руководитель проекта
+              key: customfield_21406
+              schema:
+                datatype: array
+                items: user
+            - name: Внешние модели
+              key: customfield_22615
+              schema:
+                datatype: string
+            - name: Workflow проекта
+              key: customfield_21405
+              schema:
+                datatype: option
+            - name: Лимиты, USD
+              key: customfield_22614
+              schema:
+                datatype: string
+            - name: Size Web
+              key: customfield_20314
+              schema:
+                datatype: number
+            - name: Имя ВМ(PREPROD)
+              key: customfield_17391
+              schema:
+                datatype: string
+            - name: Назначение
+              key: customfield_21404
+              schema:
+                datatype: string
+            - name: Ссылка на паспорт ИИ-проекта (при наличии)
+              key: customfield_22613
+              schema:
+                datatype: string
+            - name: Имя ВМ(STAGE)
+              key: customfield_17390
+              schema:
+                datatype: string
+            - name: Кого назначить админом
+              key: customfield_21403
+              schema:
+                datatype: array
+                items: user
+            - name: Тип задачи
+              key: customfield_20315
+              schema:
+                datatype: option
+            - name: Название команды / сотрудника / ИИ-проекта
+              key: customfield_22612
+              schema:
+                datatype: string
+            - name: Size DS
+              key: customfield_20312
+              schema:
+                datatype: number
+            - name: Пространство в Confluence
+              key: customfield_21402
+              schema:
+                datatype: array
+                items: string
+            - name: Доступ для
+              key: customfield_22611
+              schema:
+                datatype: option
+            - name: Size BA
+              key: customfield_20313
+              schema:
+                datatype: number
+            - name: Название инстанса
+              key: customfield_21401
+              schema:
+                datatype: string
+            - name: факт янв Q1 '27
+              key: customfield_23028
+              schema:
+                datatype: number
+            - name: план дек Q4 '26
+              key: customfield_23027
+              schema:
+                datatype: number
+            - name: план нояб Q4 '26
+              key: customfield_23026
+              schema:
+                datatype: number
+            - name: план окт Q4 '26
+              key: customfield_23025
+              schema:
+                datatype: number
+            - name: план сент Q3 '27
+              key: customfield_23024
+              schema:
+                datatype: number
+            - name: план авг Q3 '27
+              key: customfield_23023
+              schema:
+                datatype: number
+            - name: план июль Q3 '27
+              key: customfield_23022
+              schema:
+                datatype: number
+            - name: план июнь Q2 '27
+              key: customfield_23021
+              schema:
+                datatype: number
+            - name: SRE
+              key: customfield_15400
+              schema:
+                datatype: user
+            - name: Точка монтирования(PREPROD)
+              key: customfield_17821
+              schema:
+                datatype: string
+            - name: план май Q2 '27
+              key: customfield_23020
+              schema:
+                datatype: number
+            - name: Organizations
+              key: customfield_13100
+              schema:
+                datatype: array
+                items: sd-customerorganization
+            - name: Точка монтирования(STAGE)
+              key: customfield_17820
+              schema:
+                datatype: string
+            - name: Satisfaction date
+              key: customfield_13102
+              schema:
+                datatype: datetime
+            - name: Satisfaction
+              key: customfield_13101
+              schema:
+                datatype: any
+            - name: MRS-версия
+              key: customfield_17825
+              schema:
+                datatype: string
+            - name: LeftoverBoost
+              key: customfield_17704
+              schema:
+                datatype: option
+            - name: Окружение
+              key: customfield_17824
+              schema:
+                datatype: option
+            - name: Точка монтирования(Иное)
+              key: customfield_17823
+              schema:
+                datatype: string
+            - name: Industrial Boost
+              key: customfield_17702
+              schema:
+                datatype: option
+            - name: Точка монтирования(PROD)
+              key: customfield_17822
+              schema:
+                datatype: string
+            - name: Business Boost
+              key: customfield_17701
+              schema:
+                datatype: option
+            - name: Обьем RAID, Gb(PROD)
+              key: customfield_17818
+              schema:
+                datatype: number
+            - name: Обьем RAID, Gb(PREPROD)
+              key: customfield_17817
+              schema:
+                datatype: number
+            - name: Обьем RAID, Gb(STAGE)
+              key: customfield_17816
+              schema:
+                datatype: number
+            - name: Тип дополнительного диска 2(Иное)
+              key: customfield_17815
+              schema:
+                datatype: option
+            - name: Всего ручек
+              key: customfield_16605
+              schema:
+                datatype: number
+            - name: Обьем RAID, Gb(Иное)
+              key: customfield_17819
+              schema:
+                datatype: number
+            - name: Бизнес-вывод
+              key: customfield_24000
+              schema:
+                datatype: string
+            - name: план апр Q2 '27
+              key: customfield_23019
+              schema:
+                datatype: number
+            - name: план март Q1 '27
+              key: customfield_23018
+              schema:
+                datatype: number
+            - name: план февр Q1 '27
+              key: customfield_23017
+              schema:
+                datatype: number
+            - name: план янв Q1 '27
+              key: customfield_23016
+              schema:
+                datatype: number
+            - name: Где проверяем
+              key: customfield_23015
+              schema:
+                datatype: string
+            - name: Причины отклонения сроков
+              key: customfield_23014
+              schema:
+                datatype: string
+            - name: 'Запуск: отклонение'
+              key: customfield_23013
+              schema:
+                datatype: number
+            - name: 'Запуск: факт'
+              key: customfield_23012
+              schema:
+                datatype: date
+            - name: 'Запуск: актуальный план'
+              key: customfield_23011
+              schema:
+                datatype: date
+            - name: 'Запуск: изначальный план'
+              key: customfield_23010
+              schema:
+                datatype: date
+            - name: Development
+              key: customfield_14300
+              schema:
+                datatype: any
+            - name: Размер дополнительного диска 2, Gb(PROD)
+              key: customfield_17810
+              schema:
+                datatype: number
+            - name: Дашборд статус
+              key: customfield_16600
+              schema:
+                datatype: option
+            - name: Воспроизводимость
+              key: customfield_15511
+              schema:
+                datatype: string
+            - name: Тип дополнительного диска 2(PROD)
+              key: customfield_17814
+              schema:
+                datatype: option
+            - name: А как должно?
+              key: customfield_15514
+              schema:
+                datatype: string
+            - name: Ручки
+              key: customfield_16604
+              schema:
+                datatype: number
+            - name: Тип дополнительного диска 2(PREPROD)
+              key: customfield_17813
+              schema:
+                datatype: option
+            - name: На каком устройстве воспроизвели?
+              key: customfield_15515
+              schema:
+                datatype: string
+            - name: Тип дополнительного диска 2(STAGE)
+              key: customfield_17812
+              schema:
+                datatype: option
+            - name: Порядок устранения
+              key: customfield_16602
+              schema:
+                datatype: option
+            - name: Шаги для воспроизведения
+              key: customfield_15512
+              schema:
+                datatype: string
+            - name: Размер дополнительного диска 2, Gb(Иное)
+              key: customfield_17811
+              schema:
+                datatype: number
+            - name: Как сейчас работает?
+              key: customfield_15513
+              schema:
+                datatype: string
+            - name: Сервис
+              key: customfield_16601
+              schema:
+                datatype: string
+            - name: Тип дополнительного диска 1(Иное)
+              key: customfield_17807
+              schema:
+                datatype: option
+            - name: Ожидаемый эффект
+              key: customfield_15507
+              schema:
+                datatype: string
+            - name: Тип дополнительного диска 1(PROD)
+              key: customfield_17806
+              schema:
+                datatype: option
+            - name: Оценка ICE
+              key: customfield_15508
+              schema:
+                datatype: string
+            - name: Тип дополнительного диска 1(PREPROD)
+              key: customfield_17805
+              schema:
+                datatype: option
+            - name: На какую метрику влияет?
+              key: customfield_15505
+              schema:
+                datatype: string
+            - name: Тип дополнительного диска 1(STAGE)
+              key: customfield_17804
+              schema:
+                datatype: option
+            - name: Как проверяем?
+              key: customfield_15506
+              schema:
+                datatype: string
+            - name: Размер дополнительного диска 2, Gb(PREPROD)
+              key: customfield_17809
+              schema:
+                datatype: number
+            - name: Какой дедлайн?
+              key: customfield_15509
+              schema:
+                datatype: date
+            - name: Размер дополнительного диска 2, Gb(STAGE)
+              key: customfield_17808
+              schema:
+                datatype: number
+            - name: Старт реализации
+              key: customfield_23009
+              schema:
+                datatype: date
+            - name: Причина отклонения по ключевой метрике
+              key: customfield_23008
+              schema:
+                datatype: string
+            - name: Отклонение по ключевой метрике
+              key: customfield_23007
+              schema:
+                datatype: option
+            - name: Прочие метрики
+              key: customfield_23006
+              schema:
+                datatype: string
+            - name: Ключевая метрика
+              key: customfield_23005
+              schema:
+                datatype: option
+            - name: Дата обновления статуса
+              key: customfield_23004
+              schema:
+                datatype: date
+            - name: Актуальный статус
+              key: customfield_23003
+              schema:
+                datatype: string
+            - name: Питч
+              key: customfield_23002
+              schema:
+                datatype: string
+            - name: Ключевой
+              key: customfield_23001
+              schema:
+                datatype: option
+            - name: Что нужно сделать?
+              key: customfield_15500
+              schema:
+                datatype: string
+            - name: Размер дополнительного диска 1, Gb(Иное)
+              key: customfield_17803
+              schema:
+                datatype: number
+            - name: Ваше видение решения
+              key: customfield_15503
+              schema:
+                datatype: string
+            - name: Размер дополнительного диска 1, Gb(PROD)
+              key: customfield_17802
+              schema:
+                datatype: number
+            - name: Что делаем?
+              key: customfield_15504
+              schema:
+                datatype: string
+            - name: Размер дополнительного диска 1, Gb(PREPROD)
+              key: customfield_17801
+              schema:
+                datatype: number
+            - name: Чтобы что?
+              key: customfield_15501
+              schema:
+                datatype: string
+            - name: Размер дополнительного диска 1, Gb(STAGE)
+              key: customfield_17800
+              schema:
+                datatype: number
+            - name: Откуда появилась задача?
+              key: customfield_15502
+              schema:
+                datatype: string
+            - name: Технические требования
+              key: customfield_14407
+              schema:
+                datatype: string
+            - name: Где будет размещен макет
+              key: customfield_14405
+              schema:
+                datatype: string
+            - name: Текст для макета
+              key: customfield_14406
+              schema:
+                datatype: string
+            - name: Approval
+              key: customfield_12100
+              schema:
+                datatype: array
+                items: option
+            - name: Watcher group
+              key: customfield_11012
+              schema:
+                datatype: group
+            - name: Руководитель сотрудника
+              key: customfield_14403
+              schema:
+                datatype: string
+            - name: Сервис
+              key: customfield_14404
+              schema:
+                datatype: option
+            - name: Checklist for Support OnBoarding
+              key: customfield_16701
+              schema:
+                datatype: array
+                items: checklist-item
+            - name: End Date
+              key: customfield_11006
+              schema:
+                datatype: date
+            - name: Материалы для работы
+              key: customfield_16812
+              schema:
+                datatype: string
+            - name: Связанные серьезные инциденты
+              key: customfield_17901
+              schema:
+                datatype: any
+            - name: Группы
+              key: customfield_17900
+              schema:
+                datatype: array
+                items: group
+            - name: Дополнительная информация которую нужно учесть
+              key: customfield_16811
+              schema:
+                datatype: string
+            - name: Total Days Spent
+              key: customfield_11005
+              schema:
+                datatype: number
+            - name: Сервис мониторинга
+              key: customfield_15601
+              schema:
+                datatype: option
+            - name: Статья
+              key: customfield_16810
+              schema:
+                datatype: option
+            - name: Требуется ли согласование с юристами
+              key: customfield_16806
+              schema:
+                datatype: option
+            - name: Team
+              key: customfield_12205
+              schema:
+                datatype: option
+            - name: Согласующий со стороны Звука
+              key: customfield_16803
+              schema:
+                datatype: array
+                items: user
+            - name: ЦФО
+              key: customfield_16809
+              schema:
+                datatype: option
+            - name: Где найден
+              key: customfield_15718
+              schema:
+                datatype: option
+            - name: Департамент
+              key: customfield_16808
+              schema:
+                datatype: option
+            - name: Партнерские материалы
+              key: customfield_16807
+              schema:
+                datatype: string
+            - name: Уровень критичности сервиса
+              key: customfield_22000
+              schema:
+                datatype: option
+            - name: Estimation SA
+              key: customfield_13890
+              schema:
+                datatype: string
+            - name: Рабочая эл.почта
+              key: customfield_13892
+              schema:
+                datatype: string
+            - name: Личная эл.почта
+              key: customfield_13891
+              schema:
+                datatype: string
+            - name: 'Impact on KPIs:'
+              key: customfield_12200
+              schema:
+                datatype: array
+                items: option
+            - name: Дата запуска
+              key: customfield_16802
+              schema:
+                datatype: date
+            - name: Воспроизводится на продакшене/в prod версии
+              key: customfield_16800
+              schema:
+                datatype: option
+            - name: Требования к типам подписки
+              key: customfield_15704
+              schema:
+                datatype: string
+            - name: Руководитель
+              key: customfield_15707
+              schema:
+                datatype: user
+            - name: Estimation QA
+              key: customfield_13761
+              schema:
+                datatype: number
+            - name: Web
+              key: customfield_15701
+              schema:
+                datatype: array
+                items: option
+            - name: Инструкции по тестированию
+              key: customfield_13400
+              schema:
+                datatype: string
+            - name: Приложения (ios, android)
+              key: customfield_15702
+              schema:
+                datatype: array
+                items: option
+            - name: Вид заявки
+              key: customfield_15700
+              schema:
+                datatype: option
+            - name: Результат
+              key: customfield_16904
+              schema:
+                datatype: string
+            - name: Размеченные ссылки
+              key: customfield_16903
+              schema:
+                datatype: string
+            - name: Архитектура проекта
+              key: customfield_16902
+              schema:
+                datatype: string
+            - name: Заказчик
+              key: customfield_13999
+              schema:
+                datatype: user
+            - name: Priority
+              key: customfield_13992
+              schema:
+                datatype: option
+            - name: Acceptor
+              key: customfield_13751
+              schema:
+                datatype: user
+            - name: Global Rank (Obsolete)
+              key: customfield_10000
+              schema:
+                datatype: any
+            - name: Калькулятор эффективности проекта
+              key: customfield_16901
+              schema:
+                datatype: string
+            - name: Watcher
+              key: customfield_13753
+              schema:
+                datatype: user
+            - name: Кому это интересно
+              key: customfield_13996
+              schema:
+                datatype: string
+            - name: Q&A для запуска проекта
+              key: customfield_16900
+              schema:
+                datatype: string
+            - name: Shipement
+              key: customfield_12300
+              schema:
+                datatype: array
+                items: option
+            - name: Почему это интересно аудитории
+              key: customfield_13997
+              schema:
+                datatype: string
+            - name: Бюджет
+              key: customfield_13754
+              schema:
+                datatype: string
+            - name: Что происходит
+              key: customfield_13995
+              schema:
+                datatype: string
+            - name: Тех. требования
+              key: customfield_15804
+              schema:
+                datatype: option
+            - name: Время начала влияния
+              key: customfield_13746
+              schema:
+                datatype: datetime
+            - name: Категория обращения
+              key: customfield_15001
+              schema:
+                datatype: option
+            - name: Бюджет.
+              key: customfield_16210
+              schema:
+                datatype: string
+            - name: Групповой исполнитель
+              key: customfield_14030
+              schema:
+                datatype: group
+            - name: Developer Reviewer
+              key: customfield_14031
+              schema:
+                datatype: array
+                items: user
+            - name: Тип проекта
+              key: customfield_15004
+              schema:
+                datatype: option
+            - name: QA SP
+              key: customfield_14036
+              schema:
+                datatype: number
+            - name: Status Description
+              key: customfield_17304
+              schema:
+                datatype: string
+            - name: Территория присутствия проекта
+              key: customfield_16215
+              schema:
+                datatype: string
+            - name: Приоритет APD
+              key: customfield_15005
+              schema:
+                datatype: number
+            - name: Check list
+              key: customfield_17303
+              schema:
+                datatype: array
+                items: checklist-item
+            - name: Какие разделы приложения обязательные для подсветки
+              key: customfield_16214
+              schema:
+                datatype: string
+            - name: Направление задачи
+              key: customfield_15002
+              schema:
+                datatype: option
+            - name: Обязательные каналы коммуникаций
+              key: customfield_16213
+              schema:
+                datatype: string
+            - name: Тестирование нужно?
+              key: customfield_17301
+              schema:
+                datatype: option
+            - name: Сроки
+              key: customfield_16212
+              schema:
+                datatype: string
+            - name: issueFunction
+              key: customfield_15008
+              schema:
+                datatype: any
+            - name: Ограничения и возможности
+              key: customfield_16219
+              schema:
+                datatype: string
+            - name: Размер кэша, Gb (PROD)
+              key: customfield_17308
+              schema:
+                datatype: string
+            - name: Doc update
+              key: customfield_19601
+              schema:
+                datatype: option
+            - name: Контрагент
+              key: customfield_15009
+              schema:
+                datatype: string
+            - name: Размер кэша, Gb (PREPROD)
+              key: customfield_17307
+              schema:
+                datatype: string
+            - name: Time in In Progress
+              key: customfield_19602
+              schema:
+                datatype: number
+            - name: Категория ITSA
+              key: customfield_15006
+              schema:
+                datatype: option
+            - name: Критерии оценки (KPI)
+              key: customfield_16217
+              schema:
+                datatype: string
+            - name: Размер кэша, Gb (STAGE)
+              key: customfield_17306
+              schema:
+                datatype: string
+            - name: Заявка в UseDesk
+              key: customfield_15007
+              schema:
+                datatype: string
+            - name: Согласующий со стороны дизайна
+              key: customfield_19603
+              schema:
+                datatype: user
+            - name: Checklist SRE
+              key: customfield_17305
+              schema:
+                datatype: array
+                items: checklist-item
+            - name: Срок реакции
+              key: customfield_14039
+              schema:
+                datatype: date
+            - name: Эксклюзивность контента
+              key: customfield_16216
+              schema:
+                datatype: string
+            - name: Цель
+              key: customfield_16209
+              schema:
+                datatype: string
+            - name: Release Version History
+              key: customfield_10901
+              schema:
+                datatype: array
+                items: version
+            - name: Начало
+              key: customfield_20703
+              schema:
+                datatype: date
+            - name: Конец
+              key: customfield_20704
+              schema:
+                datatype: date
+            - name: Предварительная оценка SP
+              key: customfield_20701
+              schema:
+                datatype: string
+            - name: Потрачено SP
+              key: customfield_20702
+              schema:
+                datatype: string
+            - name: Reviewers
+              key: customfield_20700
+              schema:
+                datatype: array
+                items: user
+            - name: Ключевой пользователь
+              key: customfield_14142
+              schema:
+                datatype: user
+            - name: Ограничения по времени
+              key: customfield_16200
+              schema:
+                datatype: option
+            - name: Фамилия
+              key: customfield_14143
+              schema:
+                datatype: string
+            - name: Что заказываем?
+              key: customfield_14140
+              schema:
+                datatype: string
+            - name: Ссылка на хотелку
+              key: customfield_14141
+              schema:
+                datatype: string
+            - name: Окружение
+              key: customfield_16204
+              schema:
+                datatype: option
+            - name: Отправить креды AD
+              key: customfield_14147
+              schema:
+                datatype: option
+            - name: Team
+              key: customfield_14026
+              schema:
+                datatype: option
+            - name: Правила
+              key: customfield_16203
+              schema:
+                datatype: option
+            - name: Имя
+              key: customfield_14144
+              schema:
+                datatype: string
+            - name: Отчество
+              key: customfield_14145
+              schema:
+                datatype: string
+            - name: Нужен ли пропуск?
+              key: customfield_16201
+              schema:
+                datatype: option
+            - name: Оценка времени
+              key: customfield_18500
+              schema:
+                datatype: number
+            - name: Описание проекта
+              key: customfield_16208
+              schema:
+                datatype: string
+            - name: Условное название проекта
+              key: customfield_16207
+              schema:
+                datatype: string
+            - name: Reviewer
+              key: customfield_14148
+              schema:
+                datatype: user
+            - name: Тип проекта
+              key: customfield_16206
+              schema:
+                datatype: option
+            - name: К кому обращаться для уточнения информации
+              key: customfield_16205
+              schema:
+                datatype: user
+            - name: Ссылка на документ в 1С
+              key: customfield_21902
+              schema:
+                datatype: string
+            - name: Owner (Владелец/Инициатор)
+              key: customfield_21901
+              schema:
+                datatype: option
+            - name: Stream - Team
+              key: customfield_21900
+              schema:
+                datatype: option-with-child
+            - name: Weight
+              key: customfield_15100
+              schema:
+                datatype: number
+            - name: Артикул
+              key: customfield_14133
+              schema:
+                datatype: string
+            - name: Количество
+              key: customfield_14134
+              schema:
+                datatype: number
+            - name: Статус документации PA
+              key: customfield_19700
+              schema:
+                datatype: option
+            - name: Статус документации SA
+              key: customfield_19701
+              schema:
+                datatype: option
+            - name: Бриф креатора
+              key: customfield_20800
+              schema:
+                datatype: string
+            - name: Номер телефона
+              key: customfield_14120
+              schema:
+                datatype: string
+            - name: Дата выхода
+              key: customfield_14121
+              schema:
+                datatype: date
+            - name: Делали ли конкуренты подобное
+              key: customfield_14000
+              schema:
+                datatype: string
+            - name: Направление
+              key: customfield_14004
+              schema:
+                datatype: option
+            - name: Planned Release
+              key: customfield_16301
+              schema:
+                datatype: string
+            - name: Найден автотестом
+              key: customfield_16300
+              schema:
+                datatype: option
+            - name: Hidden Project Key
+              key: customfield_18600
+              schema:
+                datatype: string
+            - name: Тип задачи доп
+              key: customfield_14005
+              schema:
+                datatype: string
+            - name: Подкатегория
+              key: customfield_14006
+              schema:
+                datatype: array
+                items: string
+            - name: Что отправляем/забираем?
+              key: customfield_14119
+              schema:
+                datatype: string
+            - name: Категория запроса
+              key: customfield_19806
+              schema:
+                datatype: array
+                items: option
+            - name: Направление
+              key: customfield_19807
+              schema:
+                datatype: array
+                items: option
+            - name: Корректность инструкции
+              key: customfield_19808
+              schema:
+                datatype: option
+            - name: Команда
+              key: customfield_14110
+              schema:
+                datatype: array
+                items: user
+            - name: Дата завершения
+              key: customfield_19802
+              schema:
+                datatype: date
+            - name: Компания-получатель/отправитель
+              key: customfield_14113
+              schema:
+                datatype: string
+            - name: Effort
+              key: customfield_17502
+              schema:
+                datatype: option
+            - name: Контактное лицо
+              key: customfield_14114
+              schema:
+                datatype: string
+            - name: Цели проекта.
+              key: customfield_19803
+              schema:
+                datatype: string
+            - name: Confidence
+              key: customfield_17501
+              schema:
+                datatype: option
+            - name: Распределение бюджета
+              key: customfield_19804
+              schema:
+                datatype: string
+            - name: ФИО
+              key: customfield_14111
+              schema:
+                datatype: string
+            - name: Impact
+              key: customfield_17500
+              schema:
+                datatype: option
+            - name: Инициатор (text)
+              key: customfield_14112
+              schema:
+                datatype: string
+            - name: Контекст проекта
+              key: customfield_19805
+              schema:
+                datatype: string
+            - name: С возвратом или без
+              key: customfield_14117
+              schema:
+                datatype: option
+            - name: UsedeskCount
+              key: customfield_15327
+              schema:
+                datatype: number
+            - name: Куда/откуда планируется доставка?
+              key: customfield_14118
+              schema:
+                datatype: option
+            - name: Total SP
+              key: customfield_15328
+              schema:
+                datatype: number
+            - name: Телефон для связи с контактным лицом
+              key: customfield_14115
+              schema:
+                datatype: string
+            - name: Адрес
+              key: customfield_14116
+              schema:
+                datatype: string
+            - name: Внеплановая
+              key: customfield_15326
+              schema:
+                datatype: array
+                items: option
+            - name: Участники
+              key: customfield_14109
+              schema:
+                datatype: array
+                items: user
+            - name: Согласующие со стороны дизайна
+              key: customfield_20905
+              schema:
+                datatype: array
+                items: user
+            - name: Команда заказчика
+              key: customfield_20903
+              schema:
+                datatype: option
+            - name: Time Spent
+              key: customfield_20904
+              schema:
+                datatype: number
+            - name: Бриф дизайнера
+              key: customfield_20901
+              schema:
+                datatype: string
+            - name: Тайминги
+              key: customfield_20902
+              schema:
+                datatype: string
+            - name: Бриф копирайтера
+              key: customfield_20900
+              schema:
+                datatype: string
+            - name: Где будет размещен текст
+              key: customfield_14102
+              schema:
+                datatype: string
+            - name: Structure Index Monitor
+              key: customfield_15312
+              schema:
+                datatype: any
+            - name: Нужен ли перевод
+              key: customfield_14103
+              schema:
+                datatype: string
+            - name: QA checklist
+              key: customfield_16401
+              schema:
+                datatype: array
+                items: checklist-item
+            - name: Call to action
+              key: customfield_14100
+              schema:
+                datatype: string
+            - name: QA Lead Reviewer
+              key: customfield_16400
+              schema:
+                datatype: user
+            - name: Кто может дать дополнительную информацию
+              key: customfield_14106
+              schema:
+                datatype: user
+            - name: Кто согласовывает текст
+              key: customfield_14107
+              schema:
+                datatype: user
+            - name: Референс на аналог
+              key: customfield_14104
+              schema:
+                datatype: string
+            - name: Сложность задачи
+              key: customfield_18700
+              schema:
+                datatype: number
+            - name: Время завершения
+              key: customfield_16404
+              schema:
+                datatype: datetime
+            - name: Toggle
+              key: customfield_18701
+              schema:
+                datatype: option
+            - name: Кто из коллег в курсе проекта
+              key: customfield_14105
+              schema:
+                datatype: user
+            - name: Design Reviewer
+              key: customfield_15315
+              schema:
+                datatype: user
+            - name: Время начала
+              key: customfield_16403
+              schema:
+                datatype: datetime
+            - name: Команда проекта
+              key: customfield_19909
+              schema:
+                datatype: option
+            - name: Чек-лист
+              key: customfield_15309
+              schema:
+                datatype: string
+            - name: Priority No
+              key: customfield_16518
+              schema:
+                datatype: string
+            - name: Alignment
+              key: customfield_16517
+              schema:
+                datatype: string
+            - name: Наблюдатели
+              key: customfield_15308
+              schema:
+                datatype: array
+                items: user
+            - name: Поверхность
+              key: customfield_19905
+              schema:
+                datatype: array
+                items: option
+            - name: Название проекта
+              key: customfield_19906
+              schema:
+                datatype: string
+            - name: Финальный согласующий
+              key: customfield_19908
+              schema:
+                datatype: array
+                items: user
+            - name: Зарезервированные ресурсы(Иное)
+              key: customfield_17601
+              schema:
+                datatype: option
+            - name: Время обнаружения инцидента
+              key: customfield_19901
+              schema:
+                datatype: datetime
+            - name: Team
+              key: customfield_13000
+              schema:
+                datatype: any
+            - name: Зарезервированные ресурсы(PROD)
+              key: customfield_17600
+              schema:
+                datatype: option
+            - name: Проект/инициатива
+              key: customfield_23041
+              schema:
+                datatype: string
+            - name: Время эскалации
+              key: customfield_19902
+              schema:
+                datatype: datetime
+            - name: Веб-интерфейс проекта
+              key: customfield_23040
+              schema:
+                datatype: any
+            - name: Минуты полной недоступности
+              key: customfield_19903
+              schema:
+                datatype: number
+            - name: Человеко-минут
+              key: customfield_19904
+              schema:
+                datatype: number
+            - name: PA reviewer
+              key: customfield_16516
+              schema:
+                datatype: user
+            - name: Initiative name
+              key: customfield_16515
+              schema:
+                datatype: string
+            - name: Канал
+              key: customfield_19900
+              schema:
+                datatype: array
+                items: option
+            - name: факт дек Q4 '26
+              key: customfield_23039
+              schema:
+                datatype: number
+            - name: факт нояб Q4 '26
+              key: customfield_23038
+              schema:
+                datatype: number
+            - name: факт окт Q4 '26
+              key: customfield_23037
+              schema:
+                datatype: number
+            - name: факт сент Q3 '27
+              key: customfield_23036
+              schema:
+                datatype: number
+            - name: факт авг Q3 '27
+              key: customfield_23035
+              schema:
+                datatype: number
+            - name: факт июль Q3 '27
+              key: customfield_23034
+              schema:
+                datatype: number
+            - name: факт июнь Q2 '27
+              key: customfield_23033
+              schema:
+                datatype: number
+            - name: факт май Q2 '27
+              key: customfield_23032
+              schema:
+                datatype: number
+            - name: Город проживания
+              key: customfield_17832
+              schema:
+                datatype: string
+            - name: факт апр Q2 '27
+              key: customfield_23031
+              schema:
+                datatype: number
+            - name: Дизайн-ревью нужно?
+              key: customfield_17831
+              schema:
+                datatype: option
+            - name: факт март Q1 '27
+              key: customfield_23030
+              schema:
+                datatype: number
+            - name: Ответственный
+              key: customfield_17830
+              schema:
+                datatype: user
+            - name: Original story points
+              key: customfield_14200
+              schema:
+                datatype: number
+            - name: Support Impact
+              key: customfield_18800
+              schema:
+                datatype: option
+            - name: Группа нод 2
+              key: customfield_17829
+              schema:
+                datatype: string
+            - name: Группа нод 1
+              key: customfield_17828
+              schema:
+                datatype: string
+            - name: Версия Spark
+              key: customfield_17827
+              schema:
+                datatype: string
+            - name: Included in Fix/Summary
+              key: customfield_17706
+              schema:
+                datatype: string
+            - name: Состав компонент
+              key: customfield_17826
+              schema:
+                datatype: string
+            - name: Направление
+              key: customfield_17705
+              schema:
+                datatype: option
+            - name: факт февр Q1 '27
+              key: customfield_23029
+              schema:
+                datatype: number
+    types:
+        - id: "11040"
+          name: Запрос доступа
+          handle: ""
+          subtask: false
+        - id: "12900"
+          name: Создание БД Postgres (RDS)
+          handle: ""
+          subtask: false
+        - id: "13200"
+          name: Создание БД Redis (DCS)
+          handle: ""
+          subtask: false
+        - id: "13203"
+          name: Создание инстанса Kafka (DMS)
+          handle: ""
+          subtask: false
+        - id: "13205"
+          name: Создание бакета S3 (OBS)
+          handle: ""
+          subtask: false
+        - id: "13206"
+          name: Создание БД MongoDB (DDS)
+          handle: ""
+          subtask: false
+        - id: "13207"
+          name: Создание инстанса Elasticsearch (CSS)
+          handle: ""
+          subtask: false
+        - id: "13208"
+          name: Создание виртуальных серверов (ECS)
+          handle: ""
+          subtask: false
+        - id: "13300"
+          name: Создание кластера MRS (MRS)
+          handle: ""
+          subtask: false
+        - id: "14700"
+          name: Доступ в бакет S3 (OBS)
+          handle: ""
+          subtask: false
+        - id: "15800"
+          name: Вывод из эксплуатации
+          handle: ""
+          subtask: false
+        - id: "3"
+          name: Задача
+          handle: ""
+          subtask: false
+        - id: "5"
+          name: Epic
+          handle: ""
+          subtask: false
+        - id: "9"
+          name: Подзадача
+          handle: ""
+          subtask: true
+login: vasilenko-va@zvuk.com
+project:
+    key: OPS
+    type: ""
+server: https://jira.zvq.me
+timezone: Asia/Ho_Chi_Minh
+version:
+    major: 9
+    minor: 12
+    patch: 8

@@ -1,8 +1,8 @@
 {
-  flake.modules.homeManager.wayland-tools =
+  flake.modules.nixos.wayland-tools =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
+      environment.systemPackages = with pkgs; [
         wev
         slurp
         grim

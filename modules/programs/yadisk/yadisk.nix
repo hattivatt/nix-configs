@@ -1,14 +1,19 @@
 {
-  flake.modules.homeManager.yadisk =
-    { pkgs, ... }:
+  flake.modules.nixos.yadisk =
+    { pkgs, config, ... }:
+    let
+      user = config.my.user;
+    in
     {
-      home.packages = with pkgs; [
-        yandex-disk
-      ];
-      xdg.configFile."yandex-disk/config.cfg".text = ''
-        auth="/home/hattivatt/.config/yandex-disk/passwd"
-        dir="/home/hattivatt/Yandex.Disk"
-        proxy="no"
-      '';
+      hjem.users.${user} = {
+        packages = with pkgs; [
+          yandex-disk
+        ];
+        xdg.config.files."yandex-disk/config.cfg".text = ''
+          auth="/home/${user}/.config/yandex-disk/passwd"
+          dir="/home/${user}/Yandex.Disk"
+          proxy="no"
+        '';
+      };
     };
 }

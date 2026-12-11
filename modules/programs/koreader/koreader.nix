@@ -1,8 +1,10 @@
 {
-  flake.modules.homeManager.koreader =
-    { pkgs, ... }:
+  flake.modules.nixos.koreader =
+    { pkgs, config, ... }:
     {
-      home.packages = with pkgs; [ koreader ];
-      xdg.dataFile."fonts/fast-font".source = "${pkgs.local.fast-font}/share/fonts";
+      hjem.users.${config.my.user} = {
+        packages = with pkgs; [ koreader ];
+        xdg.data.files."fonts/fast-font".source = "${pkgs.local.fast-font}/share/fonts";
+      };
     };
 }

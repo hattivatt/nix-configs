@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.desktop-apps =
-    { pkgs, ... }:
+    { pkgs, config, ... }:
     {
       environment.systemPackages = with pkgs; [
         nfs-utils
@@ -12,23 +12,6 @@
         btrfs-progs
         usbutils
         ffmpeg
-      ];
-      fonts.packages = with pkgs; [
-        nerd-fonts.fira-code
-        nerd-fonts.noto
-        baekmuk-ttf
-        open-sans
-        weather-icons
-      ];
-      services = {
-        libinput.enable = true;
-      };
-    };
-  flake.modules.homeManager.desktop-apps =
-    { pkgs, ... }:
-    {
-      services.network-manager-applet.enable = true;
-      home.packages = with pkgs; [
         krita
         lxqt.lxqt-sudo
         mkvtoolnix
@@ -52,7 +35,18 @@
         local.callrec
         local.booktest
       ];
-      xdg.configFile."autoskip/config.toml".text = ''
+      fonts.packages = with pkgs; [
+        nerd-fonts.fira-code
+        nerd-fonts.noto
+        baekmuk-ttf
+        open-sans
+        weather-icons
+      ];
+      services = {
+        libinput.enable = true;
+      };
+      programs.nm-applet.enable = true;
+      hjem.users.${config.my.user}.xdg.config.files."autoskip/config.toml".text = ''
         title_words = ["remix", "cover", "mix"]
       '';
     };

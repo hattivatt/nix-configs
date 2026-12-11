@@ -58,8 +58,8 @@
         };
       };
       imports = [
-        ./_parts/contacts.nix
-        ./_parts/calendars.nix
+        inputs.self.modules.homeManager.calendars
+        inputs.self.modules.homeManager.contacts
         inputs.self.modules.homeManager.aerc
         inputs.self.modules.homeManager.afew
         inputs.self.modules.homeManager.notmuch

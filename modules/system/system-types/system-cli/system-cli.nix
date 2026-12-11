@@ -5,6 +5,7 @@
       system-default
       shells
       cli-tools
+      sops
     ];
   };
   flake.modules.homeManager.system-cli = {

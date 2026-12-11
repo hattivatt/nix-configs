@@ -22,7 +22,7 @@
       };
       xdg.configFile."hyprland-autoname-workspaces/config.toml".force = true;
       xdg.configFile."hyprland-autoname-workspaces/config.toml".source = toml.generate "config.toml" {
-        version = "1.1.16";
+        version = "1.2.0";
         format = {
           dedup = true;
           dedup_inactive_fullscreen = false;
@@ -36,60 +36,63 @@
           client_fullscreen = "[{icon}]{delim}";
         };
         title_in_class = {
-          "(firefox|chrom.*|zen)" = {
+          "(zen|helium)" = {
             "(?i)youtube" = "";
             ".*GitLab.*" = "";
+            ".*GitHub.*" = "";
+            "(?i)jira" = "󰌃";
+            "(?i)grafana" = "󰄨";
           };
-          "(foot)" = {
+          "(foot|kitty)" = {
             "Yazi.*" = "";
             ".*Nvim.*" = "";
-            ".*vpn.*" = "󰖂";
-            "k9s" = "󱃾";
+            "(?i)(vpn|\\bwcnr?\\b)" = "󰖂";
+            "(?i)foundry.*" = "󰇊";
+            "sofka" = "󱃾";
+            "(?i)(opencode|\\bpi\\b)" = "󰚩";
+            "(?i)lazyjira" = "󰌃";
+            "(?i)\\bssh\\b" = "󰣀";
+            "(?i)herdr" = "";
           };
         };
-        workspaces_names = {
-          "0" = "zero";
-          "1" = "one";
-          "2" = "two";
-          "3" = "three";
-          "4" = "four";
-          "5" = "five";
-          "6" = "six";
-          "7" = "seven";
-          "8" = "eight";
-          "9" = "nine";
-          "10" = "ten";
+        initial_title_in_class = {
+          "luajit.*" = {
+            "KOReader" = "";
+          };
         };
         class = {
           DEFAULT = "󰫍";
-          chromium = "󰢛";
-          helium = "󰢛";
-          "Gimp-2.10" = "";
-          discord = "󰙯 ";
-          vesktop = "󰙯 ";
+          helium = "";
+          discord = "󰙯";
+          vesktop = "󰙯";
           obsidian = "󱞂";
           krita = "";
           mpv = "";
           pavucontrol = "󰋋";
-          slack = "󰒱 ";
+          slack = "󰒱";
           steam = "";
           "org.telegram.desktop" = "";
           udiskie = "";
           zen = "";
           foot = "";
+          Kitty = "";
           "pcmanfm-qt" = "";
-          OpenLens = "󱃾";
-          Freelens = "󱃾";
           mattermost-desktop = "";
           Mattermost = "";
           Exodus = "󰠓";
-          "blueberry.py" = "󰂯";
-          "Foundry Virtual Tabletop" = "󰢛";
-          FBReader = "";
-          "luajit-2.1.1791890110" = "";
+          "io.github.kaii_lb.Overskride" = "󰂯";
+          "com.t3tools.T3Code" = "󰚩";
+          "org.pwmt.zathura" = "";
+          ".virt-manager-wrapped" = "󰢹";
+          engrampa = "";
+          "org.kde.kdeconnect.app" = "󰄜";
         };
         exclude = {
           "" = "^$";
+          "org\\.gnupg\\.pinentry-qt" = ".*";
+          "org\\.kde\\.polkit-kde-authentication-agent-1" = ".*";
+          "xdg-desktop-portal-gtk" = ".*";
+          "termfilechooser" = ".*";
         };
       };
     };

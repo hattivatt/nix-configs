@@ -1,19 +1,17 @@
 {
-  flake.modules.homeManager.tundra =
-    { pkgs, config, ... }:
+  flake.modules.nixos.tundra =
+    { pkgs, ... }:
     {
       systemd.user.services = {
         tundra = {
-          Unit = {
-            Description = "Tundra daemon";
-            After = "network.target";
-          };
-          Install.WantedBy = [ "default.target" ];
-          Service = {
+          description = "Tundra daemon";
+          after = [ "network.target" ];
+          wantedBy = [ "default.target" ];
+          serviceConfig = {
             Type = "simple";
+            RestartSec = 5;
             ExecStart = "${pkgs.flatpak}/bin/flatpak run moe.tundra.Tundra daemon";
             Restart = "on-failure";
-            RestartSec = 5;
           };
         };
       };

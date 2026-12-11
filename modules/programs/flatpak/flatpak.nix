@@ -7,11 +7,4 @@
         flatpak
       ];
     };
-  flake.modules.homeManager.flatpak =
-    { pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        flatpak
-      ];
-    };
 }

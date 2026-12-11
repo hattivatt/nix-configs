@@ -10,10 +10,6 @@
     {
       imports = [
         inputs.zen-browser.homeModules.beta
-        ./_parts/settings.nix
-        ./_parts/theme.nix
-        ./_parts/policies.nix
-        ./_parts/extensions.nix
       ];
       programs.zen-browser = {
         enable = true;

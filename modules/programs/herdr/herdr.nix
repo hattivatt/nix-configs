@@ -17,6 +17,7 @@
             hide_tab_bar_when_single_tab = true;
             toast.delivery = "system";
             sound.enabled = false;
+            window_title = "herdr: {workspace}";
           };
         };
       };

@@ -26,6 +26,7 @@
       inputs,
       pkgs,
       lib,
+      config,
       ...
     }:
     {
@@ -37,7 +38,7 @@
         sops
       ];
       sops = {
-        age.keyFile = "/home/hattivatt/.config/sops/age/keys.txt";
+        age.keyFile = "/persist/home/${config.my.user}/.config/sops/age/keys.txt";
         defaultSopsFile = lib.mkDefault "${inputs.secrets}/secrets.yaml";
         defaultSopsFormat = "yaml";
       };

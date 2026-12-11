@@ -30,6 +30,21 @@
             email = "hattivatt@disroot.org";
             name = "Vladimir Vasilenko";
           };
+          aliases = {
+            init = [
+              "git"
+              "init"
+              "--colocate"
+            ];
+            tug = [
+              "bookmark"
+              "move"
+              "--from"
+              "heads(::@ & bookmarks())"
+              "--to"
+              "@"
+            ];
+          };
         };
       };
       programs.difftastic = {

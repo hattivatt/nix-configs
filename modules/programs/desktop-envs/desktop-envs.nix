@@ -12,9 +12,7 @@
       LC_TELEPHONE = "ru_RU.UTF-8";
       LC_TIME = "ru_RU.UTF-8";
     };
-  };
-  flake.modules.homeManager.desktop-envs = {
-    home.sessionVariables = {
+    environment.sessionVariables = {
       EDITOR = "nvim";
       VISUAL = "nvim";
       GDK_BACKEND = "wayland,x11";

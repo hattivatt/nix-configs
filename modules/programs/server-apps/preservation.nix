@@ -1,8 +1,10 @@
 {
-  flake.modules.homeManager.server-apps = {
-    my.persist.directories = [
-      "Projects"
-      "Notes"
-    ];
-  };
+  flake.modules.nixos.server-apps =
+    { config, ... }:
+    {
+      preservation.preserveAt."/persist".users.${config.my.user}.directories = [
+        "Projects"
+        "Notes"
+      ];
+    };
 }

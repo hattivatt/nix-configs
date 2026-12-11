@@ -8,7 +8,8 @@
       rebuild
       docker
       caddy
-      sops
+      server-apps
+      serverkeys
     ];
   };
   flake.modules.homeManager.system-server = {
@@ -19,8 +20,6 @@
       theme
       syncthing
       foundryvtt
-      serverkeys
-      server-apps
     ];
   };
 }
