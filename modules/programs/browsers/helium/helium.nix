@@ -1,9 +1,9 @@
 {
-  flake.modules.homeManager.helium =
+  flake.modules.nixos.helium =
     { inputs, ... }:
     {
       imports = [
-        inputs.helium-flake.homeModules.default
+        inputs.helium-flake.nixosModules.default
       ];
       programs.helium = {
         enable = true;

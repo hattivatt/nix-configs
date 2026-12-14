@@ -10,6 +10,7 @@
       caddy
       server-apps
       serverkeys
+      foundryvtt
     ];
   };
   flake.modules.homeManager.system-server = {
@@ -19,7 +20,6 @@
       pass
       theme
       syncthing
-      foundryvtt
     ];
   };
 }

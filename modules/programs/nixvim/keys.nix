@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.nixvim = {
+  flake.modules.nixos.nixvim = {
     programs.nixvim.keymaps = [
       # Gitsigns
       {

@@ -6,6 +6,7 @@
       shells
       cli-tools
       sops
+      nixvim
     ];
   };
   flake.modules.homeManager.system-cli = {
@@ -14,7 +15,6 @@
       sops
       shells
       herdr
-      nixvim
       vcs
       yazi
     ];

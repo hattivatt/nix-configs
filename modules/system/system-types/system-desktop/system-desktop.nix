@@ -24,6 +24,10 @@
       yadisk
       tundra
       cleanup
+      portals
+      foundryvtt
+      gopass
+      helium
     ];
   };
   flake.modules.homeManager.system-desktop = {
@@ -38,20 +42,16 @@
       imv
       mpv
       obsidian
-      gopass
       quickshell
       theme
       zathura
       zen-browser
-      helium
       flameshot
       swaync
       syncthing
-      foundryvtt
       udisks
       mime
       ssh
-      portals
       cliphist
     ];
   };

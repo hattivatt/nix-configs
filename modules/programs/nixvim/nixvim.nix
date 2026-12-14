@@ -1,8 +1,8 @@
 {
-  flake.modules.homeManager.nixvim =
+  flake.modules.nixos.nixvim =
     { inputs, ... }:
     {
-      imports = [ inputs.nixvim.homeModules.nixvim ];
+      imports = [ inputs.nixvim.nixosModules.nixvim ];
       programs.nixvim = {
         enable = true;
         colorschemes.catppuccin = {
