@@ -1,28 +1,27 @@
 {
-  flake.modules.homeManager.quickshell =
+  flake.modules.nixos.quickshell =
     {
       pkgs,
-      lib,
-      osConfig ? null,
+      config,
       ...
     }:
     {
-      home.packages = with pkgs; [
-        local.phone_battery
-      ];
-      programs.quickshell = lib.mkMerge [
-        {
-          enable = true;
-          activeConfig = "main";
-          configs.main = ./configs;
-          systemd.enable = true;
-        }
-        (lib.mkIf (osConfig != null) {
-          package = pkgs.quickshell;
-        })
-        (lib.mkIf (osConfig == null) {
-          package = pkgs.emptyDirectory;
-        })
-      ];
+      hjem.users.${config.my.user} = {
+        packages = with pkgs; [
+          quickshell
+          local.phone_battery
+        ];
+        xdg.config.files."quickshell/main".source = ./configs;
+      };
+      systemd.user.services.quickshell = {
+        after = [ "graphical-session.target" ];
+        description = "quickshell";
+        partOf = [ "graphical-session.target" ];
+        serviceConfig = {
+          ExecStart = "${pkgs.quickshell}/bin/quickshell --config main";
+          Restart = "on-failure";
+        };
+        wantedBy = [ "graphical-session.target" ];
+      };
     };
 }

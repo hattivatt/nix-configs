@@ -28,30 +28,30 @@
       foundryvtt
       gopass
       helium
+      foot
+      kitty
+      fuzzel
+      imv
+      swaync
+      chats
+      zathura
+      mpv
+      ssh
+      mime
+      quickshell
     ];
   };
   flake.modules.homeManager.system-desktop = {
     imports = with inputs.self.modules.homeManager; [
       system-cli
       agents-desktop
-      chats
-      foot
-      kitty
-      fuzzel
       hyprland
-      imv
-      mpv
       obsidian
-      quickshell
       theme
-      zathura
       zen-browser
       flameshot
-      swaync
       syncthing
       udisks
-      mime
-      ssh
       cliphist
     ];
   };

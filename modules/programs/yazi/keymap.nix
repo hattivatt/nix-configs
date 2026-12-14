@@ -1,6 +1,6 @@
 {
-  flake.modules.homeManager.yazi = {
-    programs.yazi.keymap = {
+  flake.modules.nixos.yazi = {
+    programs.yazi.settings.keymap = {
       mgr = {
         keymap = [
           {

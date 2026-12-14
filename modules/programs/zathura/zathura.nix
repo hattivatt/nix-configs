@@ -1,45 +1,44 @@
 {
-  flake.modules.homeManager.zathura =
-    { inputs, pkgs, ... }:
+  flake.modules.nixos.zathura =
+    { config, pkgs, ... }:
     {
-      programs.zathura = {
-        enable = true;
-        options = {
-          selection-clipboard = "clipboard";
-          default-fg = "rgba(205,214,244,1)";
-          default-bg = "rgba(30,30,46,1)";
-          completion-bg = "rgba(49,50,68,1)";
-          completion-fg = "rgba(205,214,244,1)";
-          completion-highlight-bg = "rgba(203,166,247,1)";
-          completion-highlight-fg = "rgba(30,30,46,1)";
-          completion-group-bg = "rgba(24,24,37,1)";
-          completion-group-fg = "rgba(205,214,244,1)";
-          statusbar-fg = "rgba(205,214,244,1)";
-          statusbar-bg = "rgba(17,17,27,1)";
-          inputbar-fg = "rgba(205,214,244,1)";
-          inputbar-bg = "rgba(30,30,46,1)";
-          notification-bg = "ba(30,30,46,1)";
-          notification-fg = "ba(205,214,244,1)";
-          notification-error-bg = "ba(30,30,46,1)";
-          notification-error-fg = "ba(243,139,168,1)";
-          notification-warning-bg = "ba(30,30,46,1)";
-          notification-warning-fg = "ba(249,226,175,1)";
-          recolor = "true";
-          recolor-keephue = "true";
-          recolor-reverse-video = "true";
-          recolor-lightcolor = "ba(30,30,46,1)";
-          recolor-darkcolor = "ba(205,214,244,1)";
-          index-fg = "ba(205,214,244,1)";
-          index-bg = "ba(30,30,46,1)";
-          index-active-fg = "ba(205,214,244,1)";
-          index-active-bg = "ba(49,50,68,1)";
-          render-loading-bg = "ba(30,30,46,1)";
-          render-loading-fg = "ba(205,214,244,1)";
-          highlight-color = "ba(147,153,178,0.3)";
-          highlight-fg = "ba(205,214,244,1)";
-          highlight-active-color = "ba(203,166,247,0.3)";
-        };
+      hjem.users.${config.my.user} = {
+        packages = [ pkgs.zathura ];
+        xdg.config.files."zathura/zathurarc".text = ''
+          set completion-bg	"rgba(49,50,68,1)"
+          set completion-fg	"rgba(205,214,244,1)"
+          set completion-group-bg	"rgba(24,24,37,1)"
+          set completion-group-fg	"rgba(205,214,244,1)"
+          set completion-highlight-bg	"rgba(203,166,247,1)"
+          set completion-highlight-fg	"rgba(30,30,46,1)"
+          set default-bg	"rgba(30,30,46,1)"
+          set default-fg	"rgba(205,214,244,1)"
+          set highlight-active-color	"rgba(203,166,247,0.3)"
+          set highlight-color	"rgba(147,153,178,0.3)"
+          set highlight-fg	"rgba(205,214,244,1)"
+          set index-active-bg	"rgba(49,50,68,1)"
+          set index-active-fg	"rgba(205,214,244,1)"
+          set index-bg	"rgba(30,30,46,1)"
+          set index-fg	"rgba(205,214,244,1)"
+          set inputbar-bg	"rgba(30,30,46,1)"
+          set inputbar-fg	"rgba(205,214,244,1)"
+          set notification-bg	"rgba(30,30,46,1)"
+          set notification-error-bg	"rgba(30,30,46,1)"
+          set notification-error-fg	"rgba(243,139,168,1)"
+          set notification-fg	"rgba(205,214,244,1)"
+          set notification-warning-bg	"rgba(30,30,46,1)"
+          set notification-warning-fg	"rgba(249,226,175,1)"
+          set recolor	"true"
+          set recolor-darkcolor	"rgba(205,214,244,1)"
+          set recolor-keephue	"true"
+          set recolor-lightcolor	"rgba(30,30,46,1)"
+          set recolor-reverse-video	"true"
+          set render-loading-bg	"rgba(30,30,46,1)"
+          set render-loading-fg	"rgba(205,214,244,1)"
+          set selection-clipboard	"clipboard"
+          set statusbar-bg	"rgba(17,17,27,1)"
+          set statusbar-fg	"rgba(205,214,244,1)"
+        '';
       };
-      catppuccin.zathura.enable = false;
     };
 }

@@ -1,14 +1,17 @@
 {
-  flake.modules.homeManager.herdr =
+  flake.modules.nixos.herdr =
     { config, pkgs, ... }:
+    let
+      user = config.my.user;
+      toml = pkgs.formats.toml { };
+    in
     {
-      programs.herdr = {
-        enable = true;
-        package = pkgs.llm-agents.herdr;
-        settings = {
+      hjem.users.${user} = {
+        packages = [ pkgs.llm-agents.herdr ];
+        xdg.config.files."herdr/config.toml".source = toml.generate "herdr.toml" {
           onboarding = false;
           terminal.default_shell = "nu";
-          worktrees.directory = "${config.xdg.dataHome}/herdr";
+          worktrees.directory = "${config.hjem.users.${user}.xdg.data.directory}/herdr";
           keys = {
             prefix = "ctrl+s";
           };

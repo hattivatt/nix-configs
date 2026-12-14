@@ -10,7 +10,6 @@
         sopsFile = (builtins.dirOf config.sops.defaultSopsFile) + "/keyring.sops";
         format = "binary";
         mode = "0400";
-        path = "${config.hjem.users.${user}.xdg.config.directory}/gopass/age/identities";
         owner = user;
         group = "users";
       };
@@ -32,6 +31,7 @@
           pinentry-qt
         ];
         xdg.config.files = {
+          "gopass/age/identities".source = config.sops.secrets.gopass-keyring.path;
           "tessen/config".source = kv.generate "config" {
             pass_backend = ''"gopass"'';
             dmenu_backend = ''"fuzzel"'';

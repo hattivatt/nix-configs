@@ -15,6 +15,8 @@
         secrets.tp_proxy = { };
         secrets.vault_addr = { };
         secrets.jira_api_token = { };
+        secrets.confluence_api_token = { };
+        secrets.gitlab_token = { };
 
         templates.nushell-aliases = {
           content = ''
@@ -30,12 +32,19 @@
         openfortivpn
         fluxcd
         kubernetes-helm
-        glab
         kubectl
         tenv
         vault-bin
         (local.jira-cli.override {
           tokenFile = config.sops.secrets.jira_api_token.path;
+        })
+        (local.glab.override {
+          tokenFile = config.sops.secrets.gitlab_token.path;
+          gitlabHost = "gitlab.zvq.me";
+        })
+        (local.confluence-cli.override {
+          tokenFile = config.sops.secrets.confluence_api_token.path;
+          server = "https://confluence.zvq.me";
         })
       ];
       home.shellAliases = {

@@ -11,13 +11,13 @@
       server-apps
       serverkeys
       foundryvtt
+      gopass
     ];
   };
   flake.modules.homeManager.system-server = {
     imports = with inputs.self.modules.homeManager; [
       system-cli
       agents-server
-      pass
       theme
       syncthing
     ];

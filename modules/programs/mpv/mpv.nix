@@ -1,9 +1,8 @@
 {
-  flake.modules.homeManager.mpv =
+  flake.modules.nixos.mpv =
     {
-      osConfig ? null,
-      lib,
       pkgs,
+      config,
       ...
     }:
     let
@@ -20,26 +19,25 @@
       };
     in
     {
-      catppuccin.mpv.enable = false;
-      home.packages = with pkgs; [
-        local.medialist
-      ];
-      programs.mpv = lib.mkMerge [
-        {
-          enable = true;
-          config = {
-            ao = "${toString "pulse"}";
-            profile = "gpu-hq,builtin-pseudo-gui";
-            hwdec = "no";
-            slang = "rus";
-            alang = "eng";
-            log-file = "/tmp/mpv.log";
-            af = ''pan="stereo|FL=0.707*FC+0.3*FL+0.1*BL+0.1*LFE|FR=0.707*FC+0.3*FR+0.1*BR+0.1*LFE"'';
-            audio-file-auto = "exact";
-            target-colorspace-hint = "no";
-            secondary-sub-visibility = "no";
-          };
-          extraInput = ''
+      hjem.users.${config.my.user} = {
+        packages = with pkgs; [
+          mpv
+          local.medialist
+        ];
+        xdg.config.files = {
+          "mpv/mpv.conf".text = ''
+            af=%80%pan="stereo|FL=0.707*FC+0.3*FL+0.1*BL+0.1*LFE|FR=0.707*FC+0.3*FR+0.1*BR+0.1*LFE"
+            alang=%3%eng
+            ao=%5%pulse
+            audio-file-auto=%5%exact
+            hwdec=%2%no
+            log-file=%12%/tmp/mpv.log
+            profile=%25%gpu-hq,builtin-pseudo-gui
+            secondary-sub-visibility=%2%no
+            slang=%3%rus
+            target-colorspace-hint=%2%no
+          '';
+          "mpv/input.conf".text = ''
             ctrl+p script-message osc-playlist
             ALT+k add sub-scale +0.1
             ALT+j add sub-scale -0.1
@@ -53,21 +51,9 @@
             B script_binding myshows_mark
             g ignore
           '';
-        }
-        (lib.mkIf (osConfig != null) {
-          package = pkgs.mpv;
-        })
-        (lib.mkIf (osConfig == null) {
-          package = pkgs.emptyDirectory;
-        })
-      ];
-      xdg.configFile."mpv/script-opts" = {
-        source = ./script-opts;
-        recursive = true;
-      };
-      xdg.configFile."mpv/scripts" = {
-        source = "${scriptsDir}/share/mpv/scripts";
-        recursive = true;
+          "mpv/script-opts".source = ./script-opts;
+          "mpv/scripts".source = "${scriptsDir}/share/mpv/scripts";
+        };
       };
     };
 }

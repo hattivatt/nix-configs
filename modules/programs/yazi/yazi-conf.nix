@@ -1,6 +1,6 @@
 {
-  flake.modules.homeManager.yazi = {
-    programs.yazi.settings = {
+  flake.modules.nixos.yazi = {
+    programs.yazi.settings.yazi = {
       mgr = {
         ratio = [
           1

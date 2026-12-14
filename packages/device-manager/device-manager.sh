@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 set -euo pipefail
 
@@ -13,119 +13,93 @@ wifi_connect() {
         exit 1
     fi
 
-    # Получаем multiline вывод с принудительным сканированием
     local networks_raw
-    networks_raw=$(nmcli -f ssid,signal,security,bssid -m multiline device wifi list --rescan yes 2>/dev/null)
+    networks_raw=$(LC_MESSAGES=C nmcli -f active,ssid,signal,security,bssid -m multiline device wifi list --rescan yes 2>/dev/null || true)
 
     if [ -z "$networks_raw" ]; then
         echo "Нет доступных Wi-Fi сетей"
         exit 1
     fi
 
-    # Парсим multiline вывод и сохраняем только лучший сигнал для каждого SSID
-    # Каждая сеть: SSID, SIGNAL, SECURITY, BSSID (идут подряд без разделителей)
-    local tmpfile
-    tmpfile=$(mktemp)
-
-    # Используем временные файлы для хранения данных о сетях
-    local networks_tmp
-    networks_tmp=$(mktemp)
-
-    local ssid="" signal="" security="" bssid=""
-
-    while IFS= read -r line; do
-        # Определяем тип строки и извлекаем значение
-        if [[ "$line" =~ ^SSID:[[:space:]]*(.*)$ ]]; then
-            # Новая сеть - сначала сохраняем предыдущую если есть
-            if [ -n "$bssid" ]; then
-                # Пропускаем сети с SSID "--" (невалидные)
-                if [ "$ssid" != "--" ]; then
-                    # Используем SSID как ключ, сохраняем только если сигнал лучше
-                    local key="$ssid"
-                    [ -z "$key" ] && key="<скрытая>_$bssid"  # Для скрытых сетей используем BSSID как часть ключа
-                    echo "${key}|${signal}|${security}|${bssid}|${ssid}" >> "$networks_tmp"
-                fi
-            fi
-            ssid="${BASH_REMATCH[1]}"
-            signal=""
-            security=""
-            bssid=""
-        elif [[ "$line" =~ ^SIGNAL:[[:space:]]*([0-9]+) ]]; then
-            signal="${BASH_REMATCH[1]}"
-        elif [[ "$line" =~ ^SECURITY:[[:space:]]*(.*)$ ]]; then
-            security="${BASH_REMATCH[1]}"
-        elif [[ "$line" =~ ^BSSID:[[:space:]]*([0-9A-Fa-f:]{17}) ]]; then
-            bssid="${BASH_REMATCH[1]}"
-        fi
-    done <<< "$networks_raw"
-
-    # Сохраняем последнюю сеть
-    if [ -n "$bssid" ] && [ "$ssid" != "--" ]; then
-        local key="$ssid"
-        [ -z "$key" ] && key="<скрытая>_$bssid"
-        echo "${key}|${signal}|${security}|${bssid}|${ssid}" >> "$networks_tmp"
-    fi
-
-    # Выбираем только сети с лучшим сигналом для каждого SSID и сортируем по сигналу
-    local best_networks
-    best_networks=$(sort -t'|' -k1,1 -k2,2nr "$networks_tmp" | awk -F'|' '
-        !seen[$1]++ {
-            signal=$2
-            security=$3
-            bssid=$4
-            ssid=$5
-            if (ssid == "") {
-                display="<скрытая сеть> (сигнал: " signal "%) " security
-            } else {
-                display=ssid " (сигнал: " signal "%) " security
+    local menu_entries
+    menu_entries=$(
+        awk '
+            function flush_entry(    key) {
+                if (bssid == "" || ssid == "--") {
+                    return
+                }
+                key = (ssid == "" ? "<скрытая>_" bssid : ssid)
+                if (active == "yes") {
+                    active_keys[key] = 1
+                }
+                if (!(key in best_signal) || (signal + 0) > (best_signal[key] + 0)) {
+                    best_signal[key] = signal + 0
+                    best_security[key] = security
+                    best_bssid[key] = bssid
+                    best_ssid[key] = ssid
+                }
             }
-            # Выводим сигнал первым для сортировки
-            print signal "\t" display "\t" ssid "\t" bssid
-        }
-    ' | sort -t$'\t' -k1,1nr | cut -f2-)
+            function extract_value(line) {
+                sub(/^[^:]+:[[:space:]]*/, "", line)
+                sub(/[[:space:]]+$/, "", line)
+                return line
+            }
+            /^ACTIVE:/ {
+                flush_entry()
+                active = extract_value($0)
+                ssid = ""
+                signal = 0
+                security = ""
+                bssid = ""
+                next
+            }
+            /^SSID:/ {
+                ssid = extract_value($0)
+                next
+            }
+            /^SIGNAL:/ {
+                signal = extract_value($0)
+                next
+            }
+            /^SECURITY:/ {
+                security = extract_value($0)
+                next
+            }
+            /^BSSID:/ {
+                bssid = extract_value($0)
+                next
+            }
+            END {
+                flush_entry()
+                for (key in best_signal) {
+                    if (key in active_keys) {
+                        continue
+                    }
+                    label = (best_ssid[key] == "" ? "<скрытая сеть>" : best_ssid[key])
+                    sec = (best_security[key] == "" || best_security[key] == "--" ? "" : " " best_security[key])
+                    display = label " (сигнал: " best_signal[key] "%)" sec
+                    printf "%d\t%s\t%s\t%s\n", best_signal[key], display, best_bssid[key], best_ssid[key]
+                }
+            }
+        ' <<< "$networks_raw" | sort -t$'\t' -k1,1nr | cut -f2-
+    )
 
-    echo "$best_networks" > "$tmpfile"
-    rm -f "$networks_tmp"
-
-    if [ ! -s "$tmpfile" ]; then
-        echo "Нет доступных сетей"
-        rm -f "$tmpfile"
-        exit 0
-    fi
-
-    # Получаем активное подключение
-    local active_bssid
-    active_bssid=$(nmcli -t --escape no -f active,bssid connection show --active 2>/dev/null | grep '^yes:' | cut -d: -f2- | head -1 || true)
-
-    if [ -n "$active_bssid" ]; then
-        echo "Текущая сеть: $active_bssid"
-        # Убираем текущую сеть
-        grep -vF "${active_bssid}$" "$tmpfile" > "${tmpfile}.tmp" || true
-        mv "${tmpfile}.tmp" "$tmpfile"
-    fi
-
-    if [ ! -s "$tmpfile" ]; then
+    if [ -z "$menu_entries" ]; then
         echo "Нет других доступных сетей"
-        rm -f "$tmpfile"
         exit 0
     fi
 
-    # Выбираем через fuzzel
     local selected
-    selected=$(fuzzel --dmenu -p "Wi-Fi: " --with-nth=1 < "$tmpfile")
+    selected=$(fuzzel --dmenu --only-match -p "Wi-Fi: " --with-nth=1 <<< "$menu_entries" || true)
 
     if [ -z "$selected" ]; then
         echo "Сеть не выбрана"
-        rm -f "$tmpfile"
         exit 0
     fi
 
-    # Извлекаем SSID и BSSID
-    local chosen_ssid chosen_bssid
-    chosen_ssid=$(printf '%s' "$selected" | cut -d$'\t' -f2)
-    chosen_bssid=$(printf '%s' "$selected" | cut -d$'\t' -f3)
-
-    rm -f "$tmpfile"
+    local chosen_bssid chosen_ssid
+    chosen_bssid=$(printf '%s\n' "$selected" | cut -d$'\t' -f2)
+    chosen_ssid=$(printf '%s\n' "$selected" | cut -d$'\t' -f3)
 
     echo "Подключение к: ${chosen_ssid:-<скрытая сеть>}"
     if [ -z "$chosen_ssid" ]; then
@@ -136,168 +110,197 @@ wifi_connect() {
 }
 
 unmount_device() {
-    local selected device_path
-
-    if command -v udiskie-info &> /dev/null; then
-        # Получаем все устройства и фильтруем только смонтированные
-        # udiskie-info выводит \t как литералы, используем другой разделитель
-        local all_devices tmpfile
-        all_devices=$(udiskie-info --all --output "{device_file}|{id_label}|{mount_path}" 2>/dev/null || true)
-
-        tmpfile=$(mktemp)
-
-        # Фильтруем только смонтированные (mount_path не пустой) и пишем во временный файл
-        while IFS='|' read -r dev label mount_path; do
-            # Пропускаем если mount_path пустой (не смонтировано)
-            [ -z "$mount_path" ] && continue
-            # Форматируем для отображения
-            label="${label:-Без метки}"
-            echo "${dev}: ${label} (${mount_path})" >> "$tmpfile"
-        done <<< "$all_devices"
-
-        if [ ! -s "$tmpfile" ]; then
-            echo "Нет смонтированных устройств"
-            rm -f "$tmpfile"
-            exit 0
-        fi
-
-        selected=$(fuzzel --dmenu -p "Отмонтировать: " < "$tmpfile")
-
-        if [ -z "$selected" ]; then
-            echo "Устройство не выбрано"
-            rm -f "$tmpfile"
-            exit 0
-        fi
-
-        device_path=$(echo "$selected" | cut -d':' -f1)
-        rm -f "$tmpfile"
-        echo "Отмонтирование: $device_path"
-        udiskie-umount "$device_path"
-
-    elif command -v udisksctl &> /dev/null; then
-        # Получаем все блочные устройства
-        local all_devices tmpfile
-        all_devices=$(udisksctl dump 2>/dev/null | grep "^/org/freedesktop/UDisks2/block_devices/" | sed 's/://g' || true)
-
-        tmpfile=$(mktemp)
-
-        # Фильтруем только смонтированные и пишем во временный файл
-        while IFS= read -r device; do
-            local dev_name label mount_path device_info
-            dev_name=$(basename "$device")
-
-            # Получаем информацию об устройстве
-            device_info=$(udisksctl info --block-device "/dev/$dev_name" 2>/dev/null || true)
-
-            # Извлекаем mount_path
-            mount_path=$(echo "$device_info" | grep "MountPoints:" | awk -F': ' '{print $2}' || echo "")
-
-            # Пропускаем если не смонтировано
-            [ -z "$mount_path" ] && continue
-
-            # Извлекаем метку
-            label=$(echo "$device_info" | grep "IdLabel:" | awk -F': ' '{print $2}' || echo "")
-            label="${label:-Без метки}"
-
-            echo "/dev/$dev_name: $label ($mount_path)" >> "$tmpfile"
-        done <<< "$all_devices"
-
-        if [ ! -s "$tmpfile" ]; then
-            echo "Нет смонтированных устройств"
-            rm -f "$tmpfile"
-            exit 0
-        fi
-
-        selected=$(fuzzel --dmenu -p "Отмонтировать: " < "$tmpfile")
-
-        if [ -z "$selected" ]; then
-            echo "Устройство не выбрано"
-            rm -f "$tmpfile"
-            exit 0
-        fi
-
-        device_path=$(echo "$selected" | cut -d':' -f1)
-        rm -f "$tmpfile"
-        echo "Отмонтирование: $device_path"
-        udisksctl unmount --block-device "$device_path"
-
-    else
-        echo "Ошибка: Не найден udiskie-info или udisksctl."
+    if ! command -v udisksctl &> /dev/null; then
+        echo "Ошибка: udisksctl не установлен."
         exit 1
     fi
+
+    local dump_raw
+    dump_raw=$(LC_MESSAGES=C udisksctl dump 2>/dev/null || true)
+
+    local menu_entries
+    menu_entries=$(
+        awk '
+            function trim(s) {
+                sub(/^[[:space:]]+/, "", s)
+                sub(/[[:space:]]+$/, "", s)
+                return s
+            }
+            function is_system_mount(path) {
+                return (path == "/" || path == "/boot" || path ~ /^\/boot\// || path == "/nix" || path ~ /^\/nix\// || path == "/persist")
+            }
+            function add_mount(path) {
+                path = trim(path)
+                if (path == "") {
+                    return
+                }
+                if (is_system_mount(path)) {
+                    has_system_mount = 1
+                }
+                if (mount_points == "") {
+                    mount_points = path
+                } else {
+                    mount_points = mount_points ", " path
+                }
+            }
+            function flush_block(    shown_label) {
+                if (!in_block || device == "" || mount_points == "") {
+                    return
+                }
+                if (hint_system == "true" || hint_ignore == "true" || has_system_mount) {
+                    return
+                }
+                shown_label = (label == "" ? "Без метки" : label)
+                printf "%s: %s (%s)\t%s\n", device, shown_label, mount_points, device
+            }
+            /^\/org\/freedesktop\/UDisks2\/block_devices\// {
+                flush_block()
+                in_block = 1
+                section = ""
+                in_mount_points = 0
+                device = ""
+                label = ""
+                hint_system = ""
+                hint_ignore = ""
+                mount_points = ""
+                has_system_mount = 0
+                next
+            }
+            /^\/org\/freedesktop\/UDisks2\// {
+                flush_block()
+                in_block = 0
+                section = ""
+                in_mount_points = 0
+                next
+            }
+            !in_block {
+                next
+            }
+            /^  org\.freedesktop\.UDisks2\./ {
+                section = trim($0)
+                in_mount_points = 0
+                next
+            }
+            section == "org.freedesktop.UDisks2.Block:" {
+                if (/^    Device:/) {
+                    sub(/^    Device:/, "")
+                    device = trim($0)
+                } else if (/^    IdLabel:/) {
+                    sub(/^    IdLabel:/, "")
+                    label = trim($0)
+                } else if (/^    HintSystem:/) {
+                    sub(/^    HintSystem:/, "")
+                    hint_system = trim($0)
+                } else if (/^    HintIgnore:/) {
+                    sub(/^    HintIgnore:/, "")
+                    hint_ignore = trim($0)
+                }
+                next
+            }
+            section == "org.freedesktop.UDisks2.Filesystem:" {
+                if (/^    MountPoints:/) {
+                    in_mount_points = 1
+                    sub(/^    MountPoints:/, "")
+                    add_mount($0)
+                } else if (in_mount_points && /^        /) {
+                    add_mount($0)
+                } else if (/^    [A-Za-z]+:/) {
+                    in_mount_points = 0
+                }
+                next
+            }
+            END {
+                flush_block()
+            }
+        ' <<< "$dump_raw"
+    )
+
+    if [ -z "$menu_entries" ]; then
+        echo "Нет смонтированных устройств"
+        exit 0
+    fi
+
+    local selected
+    selected=$(fuzzel --dmenu --only-match -p "Отмонтировать: " --with-nth=1 <<< "$menu_entries" || true)
+
+    if [ -z "$selected" ]; then
+        echo "Устройство не выбрано"
+        exit 0
+    fi
+
+    local device_path
+    device_path=$(printf '%s\n' "$selected" | cut -d$'\t' -f2)
+    echo "Отмонтирование: $device_path"
+    udisksctl unmount --block-device "$device_path"
 }
 
-# Функция для работы с Bluetooth устройствами
 bluetooth_manage() {
     if ! command -v bluetoothctl &> /dev/null; then
         echo "Ошибка: bluetoothctl не установлен."
         exit 1
     fi
 
-    # Получаем список спаренных устройств через stdin (bluetoothctl требует инициализации)
-    local devices_raw
-    devices_raw=$(echo "devices" | bluetoothctl --timeout 5 2>/dev/null | grep "^Device" || true)
+    local paired_raw connected_raw
+    paired_raw=$(bluetoothctl devices Paired 2>/dev/null || true)
 
-    if [ -z "$devices_raw" ]; then
+    if [ -z "$paired_raw" ]; then
         echo "Нет спаренных Bluetooth устройств"
         exit 0
     fi
 
-    local tmpfile
-    tmpfile=$(mktemp)
+    connected_raw=$(bluetoothctl devices Connected 2>/dev/null || true)
 
-    # Для каждого устройства получаем информацию и статус
-    while IFS= read -r line; do
-        local mac name connected
-        mac=$(echo "$line" | awk '{print $2}')
-        name=$(echo "$line" | cut -d' ' -f3-)
+    local menu_entries
+    menu_entries=$(
+        CONNECTED_DEVICES="$connected_raw" awk '
+            BEGIN {
+                n = split(ENVIRON["CONNECTED_DEVICES"], lines, "\n")
+                for (i = 1; i <= n; i++) {
+                    if (lines[i] ~ /^Device [0-9A-Fa-f:]{17}( |$)/) {
+                        split(lines[i], parts, " ")
+                        connected[parts[2]] = 1
+                    }
+                }
+            }
+            /^Device [0-9A-Fa-f:]{17} / {
+                mac = $2
+                name = $0
+                sub(/^Device [0-9A-Fa-f:]{17} /, "", name)
+                if (mac in connected) {
+                    status = "подключено"
+                    order = 0
+                } else {
+                    status = "отключено"
+                    order = 1
+                }
+                printf "%d\t%s (%s)\t%s\t%s\n", order, name, status, mac, status
+            }
+        ' <<< "$paired_raw" | sort -t$'\t' -k1,1n -k2,2 | cut -f2-
+    )
 
-        # Получаем статус подключения
-        local info
-        info=$(echo "info $mac" | bluetoothctl --timeout 2 2>/dev/null || true)
-
-        if echo "$info" | grep -q "Connected: yes"; then
-            connected="подключено"
-        else
-            connected="отключено"
-        fi
-
-        # Форматируем: имя (статус) <tab> mac <tab> connected
-        printf '%s (%s)\t%s\t%s\n' "$name" "$connected" "$mac" "$connected" >> "$tmpfile"
-    done <<< "$devices_raw"
-
-    if [ ! -s "$tmpfile" ]; then
-        echo "Не удалось получить информацию об устройствах"
-        rm -f "$tmpfile"
-        exit 1
-    fi
-
-    # Сортируем: сначала подключённые, потом по имени
-    sort -t$'\t' -k3,3r -k1,1 "$tmpfile" -o "$tmpfile"
-
-    # Выбираем через fuzzel
-    local selected
-    selected=$(fuzzel --dmenu -p "Bluetooth: " < "$tmpfile")
-
-    if [ -z "$selected" ]; then
-        echo "Устройство не выбрано"
-        rm -f "$tmpfile"
+    if [ -z "$menu_entries" ]; then
+        echo "Нет спаренных Bluetooth устройств"
         exit 0
     fi
 
-    # Извлекаем MAC и статус
-    local chosen_mac chosen_status
-    chosen_mac=$(printf '%s' "$selected" | cut -d$'\t' -f2)
-    chosen_status=$(printf '%s' "$selected" | cut -d$'\t' -f3)
+    local selected
+    selected=$(fuzzel --dmenu --only-match -p "Bluetooth: " --with-nth=1 <<< "$menu_entries" || true)
 
-    rm -f "$tmpfile"
+    if [ -z "$selected" ]; then
+        echo "Устройство не выбрано"
+        exit 0
+    fi
+
+    local chosen_mac chosen_status
+    chosen_mac=$(printf '%s\n' "$selected" | cut -d$'\t' -f2)
+    chosen_status=$(printf '%s\n' "$selected" | cut -d$'\t' -f3)
 
     if [ "$chosen_status" = "подключено" ]; then
         echo "Отключение: $chosen_mac"
-        echo "disconnect $chosen_mac" | bluetoothctl --timeout 5 2>/dev/null
+        bluetoothctl disconnect "$chosen_mac"
     else
         echo "Подключение: $chosen_mac"
-        echo "connect $chosen_mac" | bluetoothctl --timeout 5 2>/dev/null
+        bluetoothctl connect "$chosen_mac"
     fi
 }
 
@@ -307,7 +310,7 @@ show_help() {
 
 Команды:
     wifi, w         Подключиться к Wi-Fi сети (через nmcli)
-    unmount, u      Отмонтировать устройство (через udiskie-info/udisksctl)
+    unmount, u      Отмонтировать устройство (через udisksctl)
     bluetooth, bt   Управление Bluetooth устройствами (через bluetoothctl)
     help, h         Показать эту справку
 EOF

@@ -1,7 +1,9 @@
 {
-  flake.modules.homeManager.fuzzel = {
-    my.persist.files = [
-      ".cache/fuzzel"
-    ];
-  };
+  flake.modules.nixos.fuzzel =
+    { config, ... }:
+    {
+      preservation.preserveAt."/persist".users.${config.my.user}.directories = [
+        ".cache/fuzzel"
+      ];
+    };
 }

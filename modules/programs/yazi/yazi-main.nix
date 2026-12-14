@@ -1,19 +1,39 @@
 {
-  flake.modules.homeManager.yazi =
-    { pkgs, ... }:
+  flake.modules.nixos.yazi =
     {
-      catppuccin.yazi.accent = "maroon";
-      home.packages = with pkgs; [
-        sshfs
-        ouch
-        archivemount
-        bat
-      ];
+      pkgs,
+      config,
+      inputs,
+      ...
+    }:
+    let
+      user = config.my.user;
+      ctp = inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system};
+      catppuccinMochaFlavor = pkgs.runCommand "catppuccin-mocha-yazi" { } ''
+        mkdir -p "$out"
+        substitute ${ctp.yazi}/mocha/catppuccin-mocha-maroon.toml "$out/flavor.toml" \
+          --replace-fail '~/.config/yazi/Catppuccin-mocha.tmTheme' '${ctp.bat}/Catppuccin Mocha.tmTheme'
+      '';
+    in
+    {
+      hjem.users.${user} = {
+        packages = with pkgs; [
+          sshfs
+          ouch
+          archivemount
+          bat
+        ];
+        xdg.config.files."nushell/autoload/yazi.nu".source = ./yazi.nu;
+        xdg.config.files."zsh/autoload/yazi.zsh".source = ./yazi.zsh;
+      };
       programs.yazi = {
         enable = true;
-        enableNushellIntegration = false;
-        enableZshIntegration = true;
         initLua = ./init.lua;
+        flavors.catppuccin-mocha = catppuccinMochaFlavor;
+        settings.theme.flavor = {
+          dark = "catppuccin-mocha";
+          light = "catppuccin-mocha";
+        };
         plugins = {
           chmod = pkgs.yaziPlugins.chmod;
           mediainfo = pkgs.yaziPlugins.mediainfo;
@@ -24,10 +44,7 @@
           miller = pkgs.yaziPlugins.miller;
           toggle-pane = pkgs.yaziPlugins.toggle-pane;
           piper = pkgs.yaziPlugins.piper;
-          yafg = {
-            package = pkgs.yaziPlugins.yafg;
-            settings.editor = "nvim";
-          };
+          yafg = pkgs.yaziPlugins.yafg;
         };
       };
     };

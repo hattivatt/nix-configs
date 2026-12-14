@@ -1,28 +1,26 @@
 {
-  flake.modules.homeManager.imv =
+  flake.modules.nixos.imv =
     {
-      lib,
       pkgs,
-      osConfig ? null,
+      config,
       ...
     }:
+    let
+      user = config.my.user;
+      ini = pkgs.formats.ini { };
+    in
     {
-      programs.imv = lib.mkMerge [
-        {
-          enable = true;
-          settings = {
-            options = {
-              suppress_default_binds = false;
-              scaling_mode = "full";
-            };
+      hjem.users.${user} = {
+        packages = [ pkgs.imv ];
+        xdg.config.files."imv/config".source = ini.generate "imv-config" {
+          options = {
+            background = "1e1e2e";
+            overlay_background_color = "11111b";
+            overlay_text_color = "cdd6f4";
+            suppress_default_binds = false;
+            scaling_mode = "full";
           };
-        }
-        (lib.mkIf (osConfig != null) {
-          package = pkgs.imv;
-        })
-        (lib.mkIf (osConfig == null) {
-          package = pkgs.emptyDirectory;
-        })
-      ];
+        };
+      };
     };
 }
