@@ -23,4 +23,23 @@ git -C "${REPO_DIR}" submodule update --init --recursive
 
 # 3. Ребилд от рута; sudo внутри скрипта, локальный сабмодуль, без сети
 echo "Rebuilding ${host} from ${REPO_DIR} ..."
-exec sudo "${NIXOS_REBUILD}" switch --flake "git+file://${REPO_DIR}?submodules=1#${host}"
+sudo "${NIXOS_REBUILD}" switch --flake "git+file://${REPO_DIR}?submodules=1#${host}"
+
+if [ -e /run/booted-system/kernel ] && [ -e /run/current-system/kernel ]; then
+    booted_kernel="$(readlink -f /run/booted-system/kernel)"
+    current_kernel="$(readlink -f /run/current-system/kernel)"
+    if [ "${booted_kernel}" != "${current_kernel}" ]; then
+        booted_name="${booted_kernel%/*}"
+        booted_name="${booted_name##*/}"
+        booted_name="${booted_name#*-}"
+        current_name="${current_kernel%/*}"
+        current_name="${current_name##*/}"
+        current_name="${current_name#*-}"
+        echo
+        if [ "${booted_name}" != "${current_name}" ]; then
+            echo "Kernel updated (${booted_name} -> ${current_name}). Reboot required."
+        else
+            echo "Kernel updated. Reboot required."
+        fi
+    fi
+fi

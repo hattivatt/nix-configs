@@ -1,25 +1,37 @@
 {
-  flake.modules.homeManager.syncthing =
-    { config, ... }:
+  flake.modules.nixos.syncthing =
+    {
+      config,
+      ...
+    }:
+    let
+      user = config.my.user;
+    in
     {
       sops = {
-        secrets.syncthing_gui = { };
+        secrets.syncthing_gui = {
+          owner = user;
+          group = "users";
+        };
       };
       services.syncthing = {
         enable = true;
+        user = user;
+        group = "users";
+        dataDir = "/home/${user}";
+        configDir = "/home/${user}/.local/state/syncthing";
         overrideDevices = false;
-        guiCredentials = {
-          username = "hattivatt";
-          passwordFile = "${config.sops.secrets.syncthing_gui.path}";
-        };
+        guiPasswordFile = config.sops.secrets.syncthing_gui.path;
+        openDefaultPorts = true;
         settings = {
+          gui.user = user;
           devices = {
             "Pixel 9" = {
               id = "XJLZHCK-SDSGKC3-MLCH6EU-JBUZICN-X4GDWGP-KDVCFCD-VH7EV2Z-OJ4DXQT";
             };
           };
           folders = {
-            "${config.home.homeDirectory}/Notes" = {
+            "${config.hjem.users.${user}.directory}/Notes" = {
               id = "b76m5-llmfh";
               label = "Notes";
               versioning.type = "simple";
@@ -33,7 +45,7 @@
                 ".git"
               ];
             };
-            "${config.home.homeDirectory}/Projects" = {
+            "${config.hjem.users.${user}.directory}/Projects" = {
               label = "work";
               versioning.type = "simple";
               devices = [
@@ -44,7 +56,7 @@
                 "work"
               ];
             };
-            "${config.xdg.dataHome}/FoundryVTT/common" = {
+            "${config.hjem.users.${user}.xdg.data.directory}/FoundryVTT/common" = {
               label = "Foundry";
               versioning.type = "simple";
               devices = [

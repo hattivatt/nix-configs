@@ -1,34 +1,33 @@
 {
-  flake.modules.homeManager.hyprlock =
+  flake.modules.nixos.hyprlock =
     {
+      config,
+      inputs,
       pkgs,
-      lib,
-      osConfig ? null,
       ...
     }:
+    let
+      user = config.my.user;
+      ctp = inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system};
+    in
     {
-      programs.hyprlock = lib.mkMerge [
-        {
-          enable = true;
-          settings = {
-            background = {
-              path = "/home/hattivatt/Pictures/lockscreen.png";
-              blur_passes = 0;
-              blur_size = 7;
-              noise = 0.0117;
-              contrast = 0.8916;
-              brightness = 0.8172;
-              vibrancy = 0.1696;
-              vibrancy_darkness = 0.0;
-            };
-          };
+      security.pam.services.hyprlock.enable = true;
+      programs.hyprlock.enable = true;
+      hjem.users.${user}.xdg.config.files."hypr/hyprlock.conf".text = ''
+        source=${ctp.hyprlock}/mocha.conf
+        $accent = $red
+        $accentAlpha = $redAlpha
+        source=${ctp.hyprlock}/hyprlock.conf
+        background {
+          blur_passes=0
+          blur_size=7
+          brightness=0.817200
+          contrast=0.891600
+          noise=0.011700
+          path=/home/hattivatt/Pictures/lockscreen.png
+          vibrancy=0.169600
+          vibrancy_darkness=0.000000
         }
-        (lib.mkIf (osConfig != null) {
-          package = pkgs.hyprlock;
-        })
-        (lib.mkIf (osConfig == null) {
-          package = pkgs.emptyDirectory;
-        })
-      ];
+      '';
     };
 }

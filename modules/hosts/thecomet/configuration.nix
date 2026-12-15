@@ -44,7 +44,13 @@
           MaxStartups = "30:30:100";
         };
       };
-      services.syncthing.openDefaultPorts = true;
+      services.syncthing.settings.folders."/var/lib/gadgetbridge-export" = {
+        id = "w4o7s-4vbvw";
+        label = "Gadgetbridge";
+        type = "receiveonly";
+        devices = [ "Pixel 9" ];
+        ignorePerms = true;
+      };
       sops = {
         defaultSopsFile = "${inputs.secrets}/server.yaml";
       };

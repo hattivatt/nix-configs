@@ -1,7 +1,9 @@
 {
-  flake.modules.homeManager.vcs = {
-    my.persist.directories = [
-      ".config/jj/repos"
-    ];
-  };
+  flake.modules.nixos.vcs =
+    { config, ... }:
+    {
+      preservation.preserveAt."/persist".users.${config.my.user}.directories = [
+        ".config/jj/repos"
+      ];
+    };
 }

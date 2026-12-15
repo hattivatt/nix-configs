@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.syncthing = {
+  flake.modules.nixos.syncthing = {
     services.syncthing = {
       settings = {
         devices = {

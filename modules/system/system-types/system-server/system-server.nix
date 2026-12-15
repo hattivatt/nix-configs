@@ -4,7 +4,6 @@
     imports = with inputs.self.modules.nixos; [
       system-cli
       nix-gc
-      agents
       rebuild
       docker
       caddy
@@ -12,14 +11,15 @@
       serverkeys
       foundryvtt
       gopass
+      syncthing
+      agents-server
+      theme
     ];
   };
   flake.modules.homeManager.system-server = {
     imports = with inputs.self.modules.homeManager; [
       system-cli
-      agents-server
       theme
-      syncthing
     ];
   };
 }

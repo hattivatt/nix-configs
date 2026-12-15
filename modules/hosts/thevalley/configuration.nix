@@ -13,6 +13,8 @@
         networkmanager
         preservation
         virt-manager
+        work
+        keys
       ];
       boot = {
         kernelPackages = pkgs.linuxPackages_zen;

@@ -1,10 +1,18 @@
 {
-  flake.modules.homeManager.flameshot =
-    { config, ... }:
+  flake.modules.nixos.flameshot =
     {
-      services.flameshot = {
-        enable = true;
-        settings = {
+      config,
+      pkgs,
+      ...
+    }:
+    let
+      user = config.my.user;
+      ini = pkgs.formats.ini { };
+    in
+    {
+      hjem.users.${user} = {
+        packages = [ pkgs.flameshot ];
+        xdg.config.files."flameshot/flameshot.ini".source = ini.generate "flameshot.ini" {
           General = {
             contrastOpacity = 188;
             disabledTrayIcon = true;
@@ -12,7 +20,7 @@
             showDesktopNotification = false;
             showHelp = true;
             showStartupLaunchMessage = false;
-            savePath = "${config.home.homeDirectory}/Pictures/screenshots";
+            savePath = "${config.hjem.users.${user}.directory}/Pictures/screenshots";
           };
         };
       };

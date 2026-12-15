@@ -33,13 +33,6 @@
           ];
           dconf.enable = false;
           sops.defaultSopsFile = "${inputs.secrets}/server.yaml";
-          services.syncthing.settings.folders."/var/lib/gadgetbridge-export" = {
-            id = "w4o7s-4vbvw";
-            label = "Gadgetbridge";
-            type = "receiveonly";
-            devices = [ "Pixel 9" ];
-            ignorePerms = true;
-          };
         };
       };
     };

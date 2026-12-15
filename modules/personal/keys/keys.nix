@@ -1,45 +1,37 @@
 {
-  flake.modules.homeManager.keys =
+  flake.modules.nixos.keys =
     {
-      pkgs,
       config,
-      lib,
       ...
     }:
+    let
+      user = config.my.user;
+    in
     {
       sops = {
         secrets."keys/my_ssh" = {
-          path = "${config.home.homeDirectory}/.ssh/id_ed25519";
+          path = "${config.hjem.users.${user}.directory}/.ssh/id_ed25519";
+          owner = user;
+          group = "users";
         };
         secrets."keys/my_ssh_pub" = {
-          path = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
+          path = "${config.hjem.users.${user}.directory}/.ssh/id_ed25519.pub";
+          owner = user;
+          group = "users";
         };
         secrets."keys/my_old" = {
-          path = "${config.home.homeDirectory}/.ssh/id_rsa";
+          path = "${config.hjem.users.${user}.directory}/.ssh/id_rsa";
+          owner = user;
+          group = "users";
         };
         secrets."keys/my_old_pub" = {
-          path = "${config.home.homeDirectory}/.ssh/id_rsa.pub";
+          path = "${config.hjem.users.${user}.directory}/.ssh/id_rsa.pub";
+          owner = user;
+          group = "users";
         };
-        secrets."keys/pass" = { };
       };
-      programs.gpg = {
-        enable = true;
-        homedir = "${config.xdg.dataHome}/gnupg";
+      environment.sessionVariables = {
+        GNUPGHOME = "${config.hjem.users.${user}.xdg.data.directory}/gnupg";
       };
-      services.gpg-agent = {
-        enable = true;
-        defaultCacheTtl = 3600;
-        maxCacheTtl = 36000;
-      };
-      home.activation.importGpgKey = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        KEY_ID="9D25146C5C6D7CD16598853D7812F348399C7FF2"
-        if ! $DRY_RUN_CMD ${pkgs.gnupg}/bin/gpg --list-secret-keys "$KEY_ID" >/dev/null 2>&1; then
-          if [ -f "${config.sops.secrets."keys/pass".path}" ]; then
-            $DRY_RUN_CMD ${pkgs.gnupg}/bin/gpg --batch --import "${config.sops.secrets."keys/pass".path}"
-          else
-            echo "sops keys/pass ещё не расшифрован, импорт gpg пропущен" >&2
-          fi
-        fi
-      '';
     };
 }

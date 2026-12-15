@@ -1,11 +1,14 @@
 {
-  flake.modules.homeManager.vcs =
+  flake.modules.nixos.vcs =
     { pkgs, config, ... }:
+    let
+      toml = pkgs.formats.toml { };
+    in
     {
       programs.git = {
         enable = true;
         lfs.enable = true;
-        settings = {
+        config = {
           user = {
             email = "hattivatt@disroot.org";
             name = "Vladimir Vasilenko";
@@ -23,37 +26,49 @@
           };
         };
       };
-      programs.jujutsu = {
-        enable = true;
-        settings = {
-          user = {
-            email = "hattivatt@disroot.org";
-            name = "Vladimir Vasilenko";
-          };
-          aliases = {
-            init = [
-              "git"
-              "init"
-              "--colocate"
+      hjem.users.${config.my.user} = {
+        packages = with pkgs; [
+          jujutsu
+          difftastic
+          gh
+        ];
+        xdg.config.files = {
+          "jj/config.toml".source = toml.generate "jj.toml" {
+            user = {
+              email = "hattivatt@disroot.org";
+              name = "Vladimir Vasilenko";
+            };
+            aliases = {
+              init = [
+                "git"
+                "init"
+                "--colocate"
+              ];
+              tug = [
+                "bookmark"
+                "move"
+                "--from"
+                "heads(::@ & bookmarks())"
+                "--to"
+                "@"
+              ];
+            };
+            ui.diff-formatter = [
+              "${pkgs.difftastic}/bin/difft"
+              "--color=always"
+              "--display=side-by-side-show-both"
+              "--sort-paths"
+              "--width=$width"
+              "$left"
+              "$right"
             ];
-            tug = [
-              "bookmark"
-              "move"
-              "--from"
-              "heads(::@ & bookmarks())"
-              "--to"
-              "@"
-            ];
           };
+          "gh/config.yml".text = ''
+            %YAML 1.1
+            ---
+            version: '1'
+          '';
         };
-      };
-      programs.difftastic = {
-        enable = true;
-        jujutsu.enable = true;
-        options.display = "side-by-side-show-both";
-      };
-      programs.gh = {
-        enable = true;
       };
     };
 }

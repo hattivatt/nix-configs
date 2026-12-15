@@ -9,7 +9,6 @@
     {
       home.homeDirectory = "/home/${config.home.username}";
       home.stateVersion = "26.05";
-      home.pointerCursor.enable = true;
       xdg.enable = true;
       nix = {
         package = lib.mkDefault pkgs.nix;

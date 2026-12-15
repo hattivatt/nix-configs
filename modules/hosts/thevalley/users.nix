@@ -27,7 +27,6 @@
           imports = with inputs.self.modules.homeManager; [
             system-desktop
             accounts
-            keys
             work
           ];
         };

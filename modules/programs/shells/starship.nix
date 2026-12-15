@@ -1,8 +1,8 @@
 {
-  flake.modules.homeManager.starship =
-    { pkgs, ... }:
+  flake.modules.nixos.starship =
+    { pkgs, config, ... }:
     {
-      home.packages = with pkgs; [
+      hjem.users.${config.my.user}.packages = with pkgs; [
         jj-starship
       ];
       programs.starship = {

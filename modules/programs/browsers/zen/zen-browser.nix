@@ -1,39 +1,89 @@
 {
-  flake.modules.homeManager.zen-browser =
+  flake.modules.nixos.zen-browser =
     {
       inputs,
       pkgs,
-      lib,
       config,
+      lib,
       ...
     }:
+    let
+      user = config.my.user;
+      mkUserJs =
+        settings:
+        lib.concatStringsSep "\n" (
+          lib.mapAttrsToList (
+            name: value: "user_pref(${builtins.toJSON name}, ${builtins.toJSON value});"
+          ) settings
+        );
+    in
     {
-      imports = [
-        inputs.zen-browser.homeModules.beta
-      ];
-      programs.zen-browser = {
-        enable = true;
-        nativeMessagingHosts = [
-          pkgs.browserpass
-          pkgs.gopass-jsonapi
-        ];
-        profiles."default" = {
-          mods = [
-            "a5f6a231-e3c8-4ce8-8a8e-3e93efd6adec"
-            "c01d3e22-1cee-45c1-a25e-53c0f180eea8"
-            "1b88a6d1-d931-45e8-b6c3-bfdca2c7e9d6"
-            "ad97bb70-0066-4e42-9b5f-173a5e42c6fc"
+      environment.systemPackages = [
+        (inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta.override {
+          policies = {
+            AutofillAddressEnabled = true;
+            AutofillCreditCardEnabled = false;
+            DisableAppUpdate = true;
+            DisableFeedbackCommands = true;
+            DisableFirefoxStudies = true;
+            DisablePocket = true;
+            DisableTelemetry = true;
+            DontCheckDefaultBrowser = true;
+            NoDefaultBookmarks = true;
+            OfferToSaveLogins = false;
+            EnableTrackingProtection = {
+              Value = true;
+              Locked = true;
+              Cryptomining = true;
+              Fingerprinting = true;
+            };
+          };
+          nativeMessagingHosts = [
+            pkgs.browserpass
+            pkgs.gopass-jsonapi
           ];
+        })
+      ];
+      hjem.users.${user} = {
+        xdg.config.files = {
+          "zen/default/chrome/userChrome.css".source = ./theme/userChrome.css;
+          "zen/default/chrome/userContent.css".source = ./theme/userContent.css;
+          "zen/default/user.js".text = mkUserJs {
+            "extensions.autoDisableScopes" = 0;
+            "browser.download.dir" = "/home/hattivatt/Downloads/Temporary";
+            "browser.download.folderList" = 2;
+            "browser.download.panel.shown" = true;
+            "browser.download.useDownloadDir" = false;
+            "browser.tabs.insertRelatedAfterCurrent" = false;
+            "extensions.activeThemeID" = "firefox-compact-dark@mozilla.org";
+            "general.autoScroll" = true;
+            "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+            "zen.tabs.select-recently-used-on-close" = false;
+            "zen.tab-unloader.timeout-minutes" = 120;
+            "zen.theme.accent-color" = "#f6b0ea";
+            "zen.theme.color-prefs.use-workspace-colors" = false;
+            "zen.theme.gradient-legacy-version" = 0;
+            "zen.themes.updated-value-observer" = true;
+            "zen.urlbar.behavior" = "float";
+            "zen.view.compact.enable-at-startup" = true;
+            "zen.view.show-clear-tabs-button" = false;
+            "zen.view.show-newtab-button-border-top" = true;
+            "zen.view.show-newtab-button-top" = false;
+            "zen.view.sidebar-expanded.on-hover" = false;
+            "zen.welcome-screen.seen" = true;
+            "zen.workspaces.container-specific-essentials-enabled" = true;
+            "zen.workspaces.continue-where-left-off" = true;
+            "zen.workspaces.force-container-workspace" = true;
+            "zen.workspaces.show-workspace-indicator" = false;
+            "zen.pinned-tab-manager.close-shortcut-behavior" = "unload-switch";
+            "zen.view.window.scheme" = 0;
+            "services.sync.engine.addons" = false;
+            "services.sync.engine.passwords" = false;
+            "services.sync.engine.prefs" = false;
+            "services.sync.engine.prefs.modified" = false;
+            "services.sync.engine.workspaces" = true;
+          };
         };
       };
-      home.activation.zenUnlockProfilesIni = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        profilesIni="${config.xdg.configHome}/zen/profiles.ini"
-        if [ -L "$profilesIni" ]; then
-          src="$(readlink "$profilesIni")"
-          rm "$profilesIni"
-          cp "$src" "$profilesIni"
-          chmod 644 "$profilesIni"
-        fi
-      '';
     };
 }

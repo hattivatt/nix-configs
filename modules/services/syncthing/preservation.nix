@@ -1,10 +1,12 @@
 {
-  flake.modules.homeManager.syncthing = {
-    my.persist.directories = [
-      {
-        directory = ".local/state/syncthing";
-        mode = "0700";
-      }
-    ];
-  };
+  flake.modules.nixos.syncthing =
+    { config, ... }:
+    {
+      preservation.preserveAt."/persist".users.${config.my.user}.directories = [
+        {
+          directory = ".local/state/syncthing";
+          mode = "0700";
+        }
+      ];
+    };
 }

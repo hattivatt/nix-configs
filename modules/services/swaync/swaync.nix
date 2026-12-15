@@ -56,7 +56,9 @@
             script-fail-notify = true;
             scripts = {
               quickshell-ticker = {
-                exec = ''quickshell ipc -c main call notifications push \"$SWAYNC_SUMMARY\" \"$SWAYNC_BODY\"'';
+                exec = "${pkgs.writeShellScript "quickshell-ticker" ''
+                  exec ${pkgs.quickshell}/bin/quickshell ipc -c main call notifications push -- "$SWAYNC_SUMMARY" "$SWAYNC_BODY"
+                ''}";
                 app-name = ".*";
               };
             };

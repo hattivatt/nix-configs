@@ -4,7 +4,6 @@
     imports = with inputs.self.modules.nixos; [
       system-cli
       nix-gc
-      agents
       hyprland
       desktop-envs
       desktop-apps
@@ -39,20 +38,19 @@
       ssh
       mime
       quickshell
+      cliphist
+      flameshot
+      syncthing
+      agents-desktop
+      theme
+      zen-browser
     ];
   };
   flake.modules.homeManager.system-desktop = {
     imports = with inputs.self.modules.homeManager; [
       system-cli
-      agents-desktop
-      hyprland
       obsidian
       theme
-      zen-browser
-      flameshot
-      syncthing
-      udisks
-      cliphist
     ];
   };
 }

@@ -13,8 +13,6 @@
       LC_TIME = "ru_RU.UTF-8";
     };
     environment.sessionVariables = {
-      EDITOR = "nvim";
-      VISUAL = "nvim";
       GDK_BACKEND = "wayland,x11";
       SDL_VIDEODRIVER = "wayland";
       CLUTTER_BACKEND = "wayland";
@@ -25,15 +23,12 @@
       XDG_CURRENT_DESKTOP = "Hyprland";
       XDG_SESSION_DESKTOP = "Hyprland";
       XDG_SESSION_TYPE = "wayland";
-      DIFFPROG = "nvim -d";
       TERMINAL = "foot";
       BROWSER = "zen-beta";
       DEFAULT_BROWSER = "zen-beta";
       VIDEO = "mpv";
       IMAGE = "imv";
-      COLORTERM = "truecolor";
       OPENER = "xdg-open";
-      PAGER = "less";
       WM = "Hyprland";
       MOZ_ENABLE_WAYLAND = "1";
     };
