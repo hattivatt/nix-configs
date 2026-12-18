@@ -15,6 +15,7 @@
         virt-manager
         work
         keys
+        accounts
       ];
       boot = {
         kernelPackages = pkgs.linuxPackages_zen;

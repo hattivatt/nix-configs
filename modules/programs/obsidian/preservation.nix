@@ -1,8 +1,10 @@
 {
-  flake.modules.homeManager.obsidian = {
-    my.persist.directories = [
-      ".config/obsidian"
-      "Notes"
-    ];
-  };
+  flake.modules.nixos.obsidian =
+    { config, ... }:
+    {
+      preservation.preserveAt."/persist".users.${config.my.user}.directories = [
+        ".config/obsidian"
+        "Notes"
+      ];
+    };
 }

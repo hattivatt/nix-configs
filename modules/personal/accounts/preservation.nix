@@ -1,10 +1,12 @@
 {
-  flake.modules.homeManager.accounts = {
-    my.persist.directories = [
-      ".local/share/calendars"
-      ".local/share/contacts"
-      ".local/share/mails"
-      ".local/share/pimsync"
-    ];
-  };
+  flake.modules.nixos.accounts =
+    { config, ... }:
+    {
+      preservation.preserveAt."/persist".users.${config.my.user}.directories = [
+        ".local/share/calendars"
+        ".local/share/contacts"
+        ".local/share/mails"
+        ".local/share/pimsync"
+      ];
+    };
 }
