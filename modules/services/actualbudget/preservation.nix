@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.actualbudget = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       "/var/lib/actual"
     ];
   };

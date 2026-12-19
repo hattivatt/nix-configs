@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.caddy = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       "/var/lib/caddy"
     ];
   };

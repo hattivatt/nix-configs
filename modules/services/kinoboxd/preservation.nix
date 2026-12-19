@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.kinoboxd = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       {
         directory = "/var/lib/kinoboxd";
         group = "kinoboxd";

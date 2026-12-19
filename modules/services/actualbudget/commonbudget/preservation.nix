@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.commonbudget = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       {
         directory = "/var/lib/commonbudget";
         user = "commonbudget";

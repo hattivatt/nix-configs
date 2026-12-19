@@ -25,6 +25,15 @@
         ];
         xdg.config.files."nushell/autoload/yazi.nu".source = ./yazi.nu;
         xdg.config.files."zsh/autoload/yazi.zsh".source = ./yazi.zsh;
+        xdg.data.files."applications/yazi-foot.desktop".text = ''
+          [Desktop Entry]
+          Name=Yazi (Foot)
+          Type=Application
+          Terminal=false
+          Exec=env -u LD_LIBRARY_PATH foot -- yazi %f
+          MimeType=inode/directory;
+          NoDisplay=true
+        '';
       };
       programs.yazi = {
         enable = true;

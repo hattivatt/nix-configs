@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.docker = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       "/var/lib/docker"
     ];
   };

@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.koinsight = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       {
         directory = "/var/lib/koinsight";
         group = "koinsight";

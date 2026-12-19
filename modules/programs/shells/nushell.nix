@@ -28,10 +28,6 @@
           def ksc [] {
               kubectl config use-context (kubectl config get-contexts --output='name' | fzf)
           }
-          def ced [] {
-              let f = (chezmoi list | fzf)
-              chezmoi edit -a $"~/($f)"
-          }
           def jnew [] {
               jj git fetch
               jj new 'trunk()'
@@ -80,7 +76,6 @@
           alias gcm = git commit -a;
           alias gadd = git add .;
           alias gph = git push;
-          alias syncmovies = rclone sync /home/hattivatt/Downloads/MoviesAndShows /run/media/hattivatt/UD12/Movies -P --transfers 8 --checkers 16;
           alias jgi = jj git init --colocate;
           alias jd = jj describe;
           alias jgf = jj git fetch;

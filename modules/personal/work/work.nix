@@ -11,14 +11,6 @@
     in
     {
       sops = {
-        secrets."vcs/work_include" = {
-          owner = user;
-          group = "users";
-        };
-        secrets."vcs/work_content" = {
-          owner = user;
-          group = "users";
-        };
         secrets.lazyjira_auth = {
           owner = user;
           group = "users";
@@ -43,7 +35,23 @@
           owner = user;
           group = "users";
         };
-        secrets.gitlab_token = {
+        secrets."vcs/work_gitlab_token" = {
+          owner = user;
+          group = "users";
+        };
+        secrets."vcs/work_gitlab" = {
+          owner = user;
+          group = "users";
+        };
+        secrets."vcs/work_user" = {
+          owner = user;
+          group = "users";
+        };
+        secrets."vcs/work_name" = {
+          owner = user;
+          group = "users";
+        };
+        secrets."vcs/work_company_name" = {
           owner = user;
           group = "users";
         };
@@ -55,11 +63,32 @@
             alias tlog = tsh login --user=${config.sops.placeholder.tp_user} --proxy=${config.sops.placeholder.tp_proxy}:443
           '';
         };
+        templates.git_content = {
+          owner = user;
+          group = "users";
+          content = ''
+            [user]
+                email = ${config.sops.placeholder."vcs/work_user"}@${
+                  config.sops.placeholder."vcs/work_company_name"
+                }.com
+                name = ${config.sops.placeholder."vcs/work_name"}
+          '';
+        };
+        templates.git_include = {
+          owner = user;
+          group = "users";
+          content = ''
+            [includeIf "gitdir:work/${config.sops.placeholder."vcs/work_company_name"}/"]
+                path = ${config.sops.templates.git_content.path}
+            [credential "https://${config.sops.placeholder."vcs/work_gitlab"}"]
+              username = "${config.sops.placeholder."vcs/work_user"}"
+          '';
+        };
       };
       hjem.users.${user} = {
         packages = with pkgs; [
           local.teleport16
-          local.sofka
+          sofka
           local.lazyjira
           local.vaultsearch
           fluxcd
@@ -71,7 +100,7 @@
             tokenFile = config.sops.secrets.jira_api_token.path;
           })
           (local.glab.override {
-            tokenFile = config.sops.secrets.gitlab_token.path;
+            tokenFile = config.sops.secrets."vcs/work_gitlab_token".path;
             gitlabHost = "gitlab.zvq.me";
           })
           (local.confluence-cli.override {
@@ -98,7 +127,7 @@
       };
       programs.git.config = [
         {
-          include.path = config.sops.secrets."vcs/work_include".path;
+          include.path = config.sops.templates.git_include.path;
         }
       ];
       imports = [

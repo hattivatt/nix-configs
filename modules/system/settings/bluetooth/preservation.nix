@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.bluetooth = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       "/var/lib/bluetooth"
     ];
   };

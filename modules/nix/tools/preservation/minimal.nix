@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.preservation =
-    { config, lib, ... }:
+    { config, ... }:
     {
       preservation = {
         enable = true;
@@ -12,23 +12,15 @@
               directory = "/var/lib/nixos";
               inInitrd = true;
             }
-          ]
-          ++ config.my.persist.directories;
-          files = config.my.persist.files;
-          users.hattivatt = {
+          ];
+          users.${config.my.user} = {
             directories = [
               ".nixos"
               {
                 directory = ".ssh";
                 mode = "0700";
               }
-            ]
-            ++ lib.optionals (
-              config.home-manager ? users.hattivatt
-            ) config.home-manager.users.hattivatt.my.persist.directories;
-            files = lib.optionals (
-              config.home-manager ? users.hattivatt
-            ) config.home-manager.users.hattivatt.my.persist.files;
+            ];
           };
         };
       };

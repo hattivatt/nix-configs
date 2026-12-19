@@ -57,11 +57,6 @@
             reverse_proxy 127.0.0.1:3228
           }
 
-          @calibre host calibre.hattivatt.fyi
-          handle @calibre {
-            reverse_proxy localhost:8083
-          }
-
           @mytracker host mytracker.hattivatt.fyi
           handle @mytracker {
             @public path / /dashboard /dashboard/*

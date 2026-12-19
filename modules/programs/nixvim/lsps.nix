@@ -22,7 +22,6 @@
             options = {
               nixos.expr = ''(builtins.getFlake "/home/hattivatt/.nixos").nixosConfigurations.thevalley.options'';
               flake-parts.expr = ''(builtins.getFlake "/home/hattivatt/.nixos").debug.options'';
-              home-manager.expr = ''(builtins.getFlake "/home/hattivatt/.nixos").nixosConfigurations.thevalley.options.home-manager.users.type.getSubOptions []'';
             };
           };
         };

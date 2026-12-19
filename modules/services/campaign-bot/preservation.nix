@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.campaign-bot = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       {
         directory = "/var/lib/campaign-bot";
         group = "campaign-bot";

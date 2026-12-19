@@ -21,12 +21,7 @@ diff -urN a/internal/backend/crypto/age/age.go b/internal/backend/crypto/age/age
 diff -urN a/internal/backend/crypto/age/decrypt.go b/internal/backend/crypto/age/decrypt.go
 --- a/internal/backend/crypto/age/decrypt.go	2026-11-15 12:15:50.983515264 +0700
 +++ b/internal/backend/crypto/age/decrypt.go	2026-11-15 12:44:18.085428126 +0700
-@@ -3,10 +3,12 @@
- import (
- 	"bytes"
- 	"context"
-+	"errors"
- 	"fmt"
+@@ -8,6 +8,7 @@
  	"io"
  	"os"
  	"strings"
@@ -34,7 +29,7 @@ diff -urN a/internal/backend/crypto/age/decrypt.go b/internal/backend/crypto/age
  
  	"filippo.io/age"
  	"github.com/gopasspw/gopass/internal/backend/crypto/age/agent"
-@@ -16,8 +18,40 @@
+@@ -17,8 +18,40 @@
  	"github.com/gopasspw/gopass/pkg/debug"
  )
  
@@ -75,7 +70,7 @@ diff -urN a/internal/backend/crypto/age/decrypt.go b/internal/backend/crypto/age
  	if config.Bool(ctx, "age.agent-enabled") {
  		session, err := a.usesKeyringSession(ctx)
  		if err != nil {
-@@ -32,13 +66,17 @@
+@@ -33,13 +66,17 @@
  		if err == nil {
  			return plaintext, nil
  		}
@@ -94,7 +89,7 @@ diff -urN a/internal/backend/crypto/age/decrypt.go b/internal/backend/crypto/age
  	}
  
  	plaintext, err := a.decrypt(ciphertext, ids...)
-@@ -104,7 +142,7 @@
+@@ -105,7 +142,7 @@
  	// get identities
  	ids, err := a.getAllIds(ctx)
  	if err != nil {

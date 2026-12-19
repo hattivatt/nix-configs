@@ -48,7 +48,7 @@
             };
           };
           "aerc/binds.conf".source = ini.generate "aerc-binds.conf" {
-            global = {
+            default = {
               "<C-p>" = ":prev-tab<Enter>";
               "<C-PgUp>" = ":prev-tab<Enter>";
               "<C-n>" = ":next-tab<Enter>";

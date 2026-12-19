@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.greetd = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       {
         directory = "/var/cache/tuigreet";
         group = "greeter";

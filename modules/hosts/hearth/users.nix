@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   flake.modules.nixos.hearth =
     { pkgs, ... }:
@@ -22,15 +21,6 @@
             ];
             shell = pkgs.bash;
           };
-        };
-      };
-      home-manager = {
-        extraSpecialArgs = { inherit inputs; };
-        users.hattivatt = {
-          imports = with inputs.self.modules.homeManager; [
-            system-server
-          ];
-          sops.defaultSopsFile = "${inputs.secrets}/server.yaml";
         };
       };
     };

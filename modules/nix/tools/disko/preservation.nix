@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.disko-imp-luks-btrfs-subvol = {
-    my.persist.files = [
+    preservation.preserveAt."/persist".files = [
       {
         file = "/etc/machine-id";
         inInitrd = true;
@@ -8,12 +8,12 @@
         configureParent = true;
       }
     ];
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       "/etc/ssh"
     ];
   };
   flake.modules.nixos.disko-simple-imp-btrfs = {
-    my.persist.files = [
+    preservation.preserveAt."/persist".files = [
       {
         file = "/etc/ssh/ssh_host_ed25519_key";
         how = "symlink";

@@ -74,6 +74,7 @@
         "rematch"
         "collections"
         "mcu"
+        "refresh"
       ];
 
       aggregateBackfillUnit = "kinoboxd-backfill";
@@ -122,9 +123,9 @@
             {option}`package`. Every unit then calls
             `<profile>/bin/kinoboxd*`, so a release is deployed by switching
             the profile and restarting {command}`kinoboxd.service`
-            (`scripts/deploy.sh vX.Y.Z`), without a NixOS rebuild or a new
+            (deploy-rs), without a NixOS rebuild or a new
             system generation, and {option}`package` is never evaluated. The
-            profile keeps its own generations (`scripts/deploy.sh --rollback`)
+            profile keeps its own generations (`nix-env -p <profile> --rollback`)
             and is a GC root. It must exist before the units start, so run
             the first deploy before switching the system to this option.
             `null` keeps the store path of {option}`package` in the units.

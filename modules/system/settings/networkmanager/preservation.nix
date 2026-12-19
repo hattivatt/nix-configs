@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.networkmanager = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       "/var/lib/NetworkManager"
       "/etc/NetworkManager/system-connections"
     ];

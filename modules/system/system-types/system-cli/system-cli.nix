@@ -12,10 +12,4 @@
       vcs
     ];
   };
-  flake.modules.homeManager.system-cli = {
-    imports = with inputs.self.modules.homeManager; [
-      system-default
-      sops
-    ];
-  };
 }

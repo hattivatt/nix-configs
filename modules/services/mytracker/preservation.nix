@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.mytracker = {
-    my.persist.directories = [
+    preservation.preserveAt."/persist".directories = [
       {
         directory = "/var/lib/mytracker";
         group = "mytracker";

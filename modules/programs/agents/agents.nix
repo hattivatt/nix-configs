@@ -58,9 +58,13 @@ in
       hjem.users.${user} = {
         packages = with pkgs; [
           (mkOpencode pkgs)
-          llm-agents.pi
+          (local.pi.override {
+            tokenFile = config.sops.secrets."agents/opencode".path;
+          })
           (mkT3code pkgs)
-          local.autolith
+          (local.autolith.override {
+            tokenFile = config.sops.secrets."agents/opencode".path;
+          })
           llm-agents.claude-code
           llm-agents.antigravity-cli
         ];
@@ -70,9 +74,7 @@ in
           ".gemini/AGENTS.md".source = ./common/AGENTS.md;
         };
         xdg.config.files = {
-          "nushell/autoload/agents.nu".text = ''
-            $env.OPENCODE_API_KEY = (open ${config.sops.secrets."agents/opencode".path} | str trim)
-          '';
+          "nushell/autoload/agents.nu".text = "";
         };
       };
     };
@@ -140,7 +142,9 @@ in
                 pkgs.coreutils
                 pkgs.git
                 (mkOpencode pkgs)
-                pkgs.llm-agents.pi
+                (pkgs.local.pi.override {
+                  tokenFile = config.sops.secrets."agents/opencode".path;
+                })
               ]
               + ":${config.hjem.users.${user}.directory}/.nix-profile/bin"
               + ":/etc/profiles/per-user/${user}/bin"

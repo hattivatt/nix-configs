@@ -17,6 +17,7 @@
         "application/x-extension-xht" = "zen-beta.desktop";
         "image/*" = "imv.desktop";
         "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
+        "inode/directory" = "yazi-foot.desktop";
       };
       addedAssociations = {
         "x-scheme-handler/slack" = "slack.desktop";

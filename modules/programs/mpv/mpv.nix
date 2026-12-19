@@ -48,7 +48,6 @@
             DOWN add volume -5
             LEFT seek -2 exact
             RIGHT seek 2 exact
-            B script_binding myshows_mark
             g ignore
           '';
           "mpv/script-opts".source = ./script-opts;

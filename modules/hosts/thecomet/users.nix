@@ -25,15 +25,5 @@
           };
         };
       };
-      home-manager = {
-        extraSpecialArgs = { inherit inputs; };
-        users.hattivatt = {
-          imports = with inputs.self.modules.homeManager; [
-            system-server
-          ];
-          dconf.enable = false;
-          sops.defaultSopsFile = "${inputs.secrets}/server.yaml";
-        };
-      };
     };
 }
