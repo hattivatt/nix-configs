@@ -37,24 +37,6 @@
           };
           wantedBy = [ "graphical-session.target" ];
         };
-        change_wp = {
-          description = "Change wallpaper script";
-          serviceConfig = {
-            Type = "oneshot";
-            ExecStart = "${pkgs.local.change_wp}/bin/change_wp";
-          };
-        };
-      };
-      systemd.user.timers = {
-        change_wp = {
-          description = "Run change_wp script every 10 minutes";
-          requires = [ "change_wp.service" ];
-          timerConfig = {
-            OnCalendar = "*:0/10";
-            Unit = "change_wp.service";
-          };
-          wantedBy = [ "timers.target" ];
-        };
       };
     };
 }

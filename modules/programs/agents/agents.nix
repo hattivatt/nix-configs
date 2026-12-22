@@ -73,9 +73,6 @@ in
           ".config/pi/agent/AGENTS.md".source = ./common/AGENTS.md;
           ".gemini/AGENTS.md".source = ./common/AGENTS.md;
         };
-        xdg.config.files = {
-          "nushell/autoload/agents.nu".text = "";
-        };
       };
     };
   flake.modules.nixos.agents-desktop =

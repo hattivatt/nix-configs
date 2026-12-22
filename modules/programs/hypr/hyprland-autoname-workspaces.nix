@@ -83,7 +83,7 @@
           exclude = {
             "" = "^$";
             "org\\.gnupg\\.pinentry-qt" = ".*";
-            "org\\.kde\\.polkit-kde-authentication-agent-1" = ".*";
+            "hyprpolkitagent" = ".*";
             "xdg-desktop-portal-gtk" = ".*";
             "termfilechooser" = ".*";
           };

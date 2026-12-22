@@ -135,7 +135,7 @@ hl.window_rule({
 hl.window_rule({
 	["float"] = true,
 	["match"] = {
-		["class"] = "org.kde.polkit-kde-authentication-agent-1",
+		["class"] = "hyprpolkitagent",
 	},
 })
 hl.window_rule({

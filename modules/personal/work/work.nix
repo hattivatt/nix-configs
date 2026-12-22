@@ -115,7 +115,8 @@
             alias wcnr = sudo openfortivpn --config /home/hattivatt/.config/openfortivpn/config-res --saml-login --pppd-use-peerdns=1
             $env.VAULT_ADDR = (open ${config.sops.secrets.vault_addr.path} | str trim)
             def --env st [] {
-                source /home/hattivatt/.tfenv.nu
+                const f = (if ("/home/hattivatt/.tfenv.nu" | path exists) { "/home/hattivatt/.tfenv.nu" } else { null })
+                source $f
             }
             source ${config.sops.templates.nushell-aliases.path}
           '';

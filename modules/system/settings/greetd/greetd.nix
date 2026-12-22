@@ -9,7 +9,7 @@
         enable = true;
         useTextGreeter = true;
         settings = {
-          default_session.command = "${pkgs.tuigreet}/bin/tuigreet -r --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --remember-session --asterisks";
+          default_session.command = "${pkgs.tuigreet}/bin/tuigreet -r --sessions /run/current-system/sw/share/wayland-sessions --remember-session --asterisks";
         };
       };
     };

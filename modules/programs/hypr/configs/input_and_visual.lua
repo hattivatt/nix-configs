@@ -31,6 +31,8 @@ hl.config({
 		["kb_options"] = "grp:caps_toggle,grp_led:caps",
 		["kb_variant"] = "unieng,unirus",
 		["sensitivity"] = 0,
+		["repeat_rate"] = 40,
+		["repeat_delay"] = 250,
 		["touchpad"] = {
 			["natural_scroll"] = false,
 			["tap_to_click"] = true,
@@ -42,6 +44,21 @@ hl.config({
 		["focus_fit_method"] = 1,
 		["fullscreen_on_one_column"] = true,
 		["wrap_focus"] = true,
+	},
+	["binds"] = {
+		["hide_special_on_workspace_change"] = true,
+		["workspace_back_and_forth"] = true,
+	},
+	["misc"] = {
+		["disable_hyprland_logo"] = true,
+		["disable_splash_rendering"] = true,
+		["allow_session_lock_restore"] = true,
+		["mouse_move_enables_dpms"] = true,
+		["key_press_enables_dpms"] = true,
+	},
+	["ecosystem"] = {
+		["no_update_news"] = true,
+		["no_donation_nag"] = true,
 	},
 })
 

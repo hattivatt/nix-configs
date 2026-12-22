@@ -1,0 +1,14 @@
+--- a/lib/ui/ui.go
++++ b/lib/ui/ui.go
+@@ -185,6 +185,10 @@ func HandleEvent(event vaxis.Event) {
+ 		state.ctx = NewContext(state.vx, onPopover)
+ 		Invalidate()
+ 	case vaxis.Redraw:
+ 		Invalidate()
++	case vaxis.VisibilityUpdate:
++		if event.Visible {
++			Invalidate()
++		}
+ 	default:
+ 		// We never care about num or caps lock. Remove them so it
+ 		// doesn't interfere with key matching

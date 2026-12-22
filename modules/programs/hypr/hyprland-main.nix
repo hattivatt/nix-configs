@@ -55,6 +55,7 @@
           partOf = [ "graphical-session.target" ];
           serviceConfig = {
             ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
+            Restart = "on-failure";
           };
           wantedBy = [ "graphical-session.target" ];
         };

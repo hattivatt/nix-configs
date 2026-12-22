@@ -35,6 +35,13 @@
           def jpn [branch: string] {
               jj git push --named $"($branch)=@"
           }
+          $env.config.history.file_format = "sqlite"
+          $env.config.cursor_shape.vi_insert = "line"
+          $env.config.cursor_shape.vi_normal = "block"
+          $env.config.use_kitty_protocol = true
+          $env.config.completions.algorithm = "fuzzy"
+          $env.config.completions.persistent_menus = true
+          $env.config.max_last_result_size = 10mb
           $env.config.keybindings = ($env.config.keybindings | append [
               {
                   name: herdr-work
@@ -57,17 +64,22 @@
                   }
               }
           ])
-          $env.config.hooks.pre_prompt = ($env.config.hooks.pre_prompt | append [
-              { ||
-                  if (($env.CMD_DURATION_MS | into int) > 10000) {
-                      let status = if $env.LAST_EXIT_CODE == 0 { "done" } else { $"failed (($env.LAST_EXIT_CODE))" }
-                      print -n $"\e]777;notify;Command ($status);($env.PWD)\e\\"
+          $env.config.hooks.pre_execution = ($env.config.hooks.pre_execution | append { ||
+              $env._notify_armed = true
+          })
+          $env.config.hooks.pre_prompt = ($env.config.hooks.pre_prompt | append { ||
+              if ($env._notify_armed? | default false) {
+                  $env._notify_armed = false
+                  if ($ans.duration? | default 0sec) > 10sec {
+                      let exit_code = ($ans.exit_code? | default $env.LAST_EXIT_CODE)
+                      let status = if $exit_code == 0 { "done" } else { $"failed (($exit_code))" }
+                      let cmd = ($ans.command? | default "Command" | str trim | str substring 0..60)
+                      print -n $"\e]777;notify;($cmd) — ($status);($env.PWD)\e\\"
                   }
               }
-          ])
+          })
           alias vim = nvim;
           alias vimd = nvim -d;
-          alias wget = wget --hsts-file='$XDG_DATA_HOME/wget-hsts';
           alias vs = vaultsearch;
           alias tf = terraform;
           alias tg = terragrunt;

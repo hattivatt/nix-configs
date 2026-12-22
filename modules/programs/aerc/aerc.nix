@@ -15,7 +15,7 @@
     in
     {
       hjem.users.${user} = {
-        packages = [ pkgs.aerc ];
+        packages = [ pkgs.local.aerc ];
         xdg.config.files = {
           "aerc/stylesets/catppuccin-mocha".source = "${
             inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system}.aerc
